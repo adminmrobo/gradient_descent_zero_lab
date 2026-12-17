@@ -22,8 +22,9 @@ main{padding:24px 0 80px;min-width:0}
 .three .free{font-size:13.5px;color:var(--ink2);margin-top:8px}
 .cast{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:16px 0 28px}
 .cast div{border:1px solid var(--line);border-radius:var(--radius);padding:10px 12px;font-size:14px}
-.cast b{display:flex;align-items:center;gap:8px}
-.av{width:26px;height:26px;border-radius:50%;display:inline-grid;place-items:center;font-size:12px;font-weight:700;color:#fff;flex:none}
+.cast b{display:flex;align-items:center;gap:10px;margin-bottom:4px}
+.av{width:40px;height:40px;border-radius:50%;flex:none;object-fit:cover;border:2px solid #d8dee4;background:#fff}
+.cast .av{width:48px;height:48px}
 h1{font-size:26px}
 main h1:not(.hero h1){font-size:24px;margin:72px 0 4px;padding-top:12px;border-top:2px solid var(--ink)}
 main h2{font-size:21px;margin:64px 0 10px;scroll-margin-top:72px}

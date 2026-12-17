@@ -40,8 +40,24 @@ def figs_for(text):
     out = [s for s in FIGS if s[0] in text]
     return out
 
-SPEAKERS = {'시아': ('#D4537E', 0), '모아': ('#7F77DD', 0), '하루': ('#1D9E75', 0), '주판봇': ('#378ADD', 1),
-            '초파리': ('#D85A30', 1), '박사': ('#444444', 1), 'X1': ('#878787', 0), 'X2': ('#878787', 0), 'X3': ('#878787', 0)}
+SPEAKERS = {'시아': ('#D4537E', 0, 'sia'), '모아': ('#7F77DD', 0, 'moa'), '하루': ('#1D9E75', 0, 'haru'), '주판봇': ('#378ADD', 1, 'jupanbot'),
+            '초파리': ('#D85A30', 1, 'fruitfly'), '박사': ('#444444', 1, 'doctor'), 'X1': ('#878787', 0, 'x1'), 'X2': ('#878787', 0, 'x2'), 'X3': ('#878787', 0, 'x3')}
+
+def expression(who, text):
+    # 표정 라이브러리(fruitfly-lab-expressions)의 표정 ID를 대사에 맞춰 고른다
+    plain = re.sub('<[^>]+>', '', text)
+    if who.startswith('X'):
+        return 'E09' if '?' in plain else 'E04' if '!' in plain else 'E13'
+    answerer = SPEAKERS[who][1] == 1
+    if '?' in plain:
+        return 'E09'
+    if '!' in plain:
+        return 'E16' if answerer else 'E04'
+    return 'E07' if answerer else 'E10'
+
+def avatar(who, e, size=40):
+    col, _, key = SPEAKERS[who]
+    return f'<img class="av" src="images/chars/{key}_{e}.webp" alt="{who}" width="{size}" height="{size}" style="border-color:{col}">'
 
 def preprocess(md):
     lines, out, done = md.split('\n'), [], set()
@@ -66,8 +82,10 @@ def postprocess(h, dialogue):
     if dialogue:
         def bubble(m):
             who, text = m.group(1), m.group(2)
-            col, right = SPEAKERS.get(who, ('#878787', 0))
-            av = f'<span class="av" style="background:{col}">{html.escape(who[:2] if who.startswith("X") else who[0])}</span>'
+            if who not in SPEAKERS:
+                return m.group(0)
+            col, right, _ = SPEAKERS[who]
+            av = avatar(who, expression(who, text))
             return (f'<div class="say{" right" if right else ""}">{av}<div class="bub"><div class="who" style="color:{col}">{who}</div>'
                     f'<p>{text}</p></div></div>')
         h = re.sub(r'<p><strong>([^<]{1,4})</strong>: (.*?)</p>', bubble, h, flags=re.S)
@@ -108,7 +126,7 @@ def page(kind, files, title, desc, intro):
 <div class="wrap"><aside class="toc">{toc_html}</aside><main>{intro}{body}
 <div class="pager"><a href="index.html">← 처음으로</a><a href="{other}">같은 내용을 {other_name} 버전으로 →</a></div>
 <div class="pager"><span></span><a href="practice/index.html">마지막 장 · 실전 연습장 →</a></div></main></div>
-<footer>{AUTHOR}</footer>
+<footer>{AUTHOR}<br><small>캐릭터 그림: <a href="https://adminmrobo.github.io/fruitfly-lab-expressions/">Fruit Fly Lab · Expression Library</a></small></footer>
 <script>addEventListener('message',e=>{{const d=e.data;if(!d||!d.gdzFig)return;document.querySelectorAll('iframe[data-fig="'+d.gdzFig+'"]').forEach(f=>{{f.style.height=(d.h+4)+'px'}})}});</script>
 </body></html>'''
 
@@ -119,7 +137,7 @@ THREE = '''<section class="three"><h2>처음 오신 분께 — 이 페이지를 
 <p class="free">코드와 수식을 몰라도 됩니다. 모든 설명은 물고기 3마리 같은 작은 숫자로 먼저 보여 줍니다. 영어 약어 풀이: MSE = 평균 제곱 오차(이 페이지에서는 cost), GPU = 그래픽 처리 장치(대량 계산용 칩).</p></section>'''
 
 CAST = '''<div class="cast">''' + ''.join(
-    f'<div><b><span class="av" style="background:{c}">{(n[:2] if n.startswith("X") else n[0])}</span>{n}</b>{r}</div>'
+    f'<div><b>{avatar(n, "E13", 48)}{n}</b>{r}</div>'
     for n, c, r in [('시아', '#D4537E', '"왜 필요하지?"를 묻는다'), ('모아', '#7F77DD', '용어와 정의를 따진다'), ('하루', '#1D9E75', '숫자와 과정을 확인한다'),
                     ('주판봇', '#378ADD', '머신러닝 담당'), ('초파리', '#D85A30', '딥러닝 담당'), ('박사', '#444444', '정리와 용어 기준'),
                     ('X1', '#878787', '계산 담당'), ('X2', '#878787', '그림 담당'), ('X3', '#878787', '기록 담당')]) + '</div>'
