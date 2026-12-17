@@ -1,0 +1,12 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>그림 7. calibration 방법별 횟수</title><link rel="stylesheet" href="common.css">
+<style>.bar{display:grid;grid-template-columns:150px 1fr 110px;align-items:center;gap:10px;margin:8px 0}.bar .lab{font-size:14px}.bar .lab small{display:block;color:var(--ink3);font-size:12px}.track{height:22px;background:var(--soft);border-radius:4px;overflow:hidden}.fill{height:100%;background:var(--blue);border-radius:0 4px 4px 0}.num{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}.hl .fill{background:var(--orange)}@media(max-width:520px){.bar{grid-template-columns:110px 1fr 84px}}</style></head><body>
+<h1>그림 7. calibration 방법별로 cost를 재는 횟수</h1>
+<p class="sub">계수 5개, 계수마다 21가지(−10%~+10%, 1%씩)로 바꿀 때. 막대 길이는 자릿수(로그) 기준입니다.</p>
+<div id="bars"></div>
+<p class="note">주황 = 보고서가 고른 방법. 횟수가 많을수록 꼼꼼하지만, 그 데이터에만 맞는 계수를 고르기도 쉬워집니다.</p>
+<script src="common.js"></script>
+<script>
+const rows=[['전체 비율','5개를 같은 비율로',21,1],['하나씩','한 계수만 바꿈',105,0],['묶음별','길이 3개 / 높이·너비',441,0],['모든 조합','계수마다 따로',4084101,0]];
+const max=Math.log10(4084101);
+document.getElementById('bars').innerHTML=rows.map(r=>'<div class="bar'+(r[3]?' hl':'')+'"><div class="lab">'+r[0]+'<small>'+r[1]+'</small></div><div class="track"><div class="fill" style="width:'+(Math.log10(r[2])/max*100).toFixed(1)+'%"></div></div><div class="num">'+r[2].toLocaleString()+'번</div></div>').join('');
+</script></body></html>

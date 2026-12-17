@@ -1,0 +1,16 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>그림 9. 바닥에서는 기울기가 0</title><link rel="stylesheet" href="common.css"></head><body>
+<h1>그림 9. 바닥에서는 기울기가 0이다</h1>
+<p class="sub">선형 모델 무게 = w × 길이(물고기 3마리). 기울기 = −(2/3) × (97 − 14 × w)</p>
+<div class="row"><label for="w">w</label><input type="range" id="w" min="5.5" max="8.5" step="0.01" value="6"><b id="wo">6.00</b><button id="b">바닥(6.93)으로</button></div>
+<div class="cards"><div class="card"><div class="k">cost</div><div class="v" id="c"></div></div><div class="card"><div class="k">기울기</div><div class="v" id="g"></div></div><div class="card"><div class="k">읽는 법</div><div class="v" id="r" style="font-size:15px"></div></div></div>
+<div class="chart"><canvas id="cv" role="img" aria-label="w에 따른 cost 곡선과 접선"></canvas></div>
+<script src="../vendor/chart.umd.js"></script><script src="common.js"></script>
+<script>
+const curve=[];for(let i=0;i<=150;i++){const w=5.5+i*.02;curve.push({x:w,y:linCost(w)})}
+const ch=new Chart(document.getElementById('cv'),{type:'scatter',data:{datasets:[{data:curve,showLine:true,borderColor:COL.blue,borderWidth:2,pointRadius:0},{data:[],showLine:true,borderColor:COL.orange,borderWidth:3,pointRadius:0},{data:[],backgroundColor:COL.orange,pointRadius:7,pointBorderColor:'#fff',pointBorderWidth:2}]},
+options:{responsive:true,maintainAspectRatio:false,animation:false,plugins:{legend:{display:false},tooltip:{enabled:false}},scales:{x:{...AX,min:5.5,max:8.5,title:{display:true,text:'w',color:COL.ink}},y:{...AX,min:26,max:50,title:{display:true,text:'cost',color:COL.ink}}}}});
+const s=document.getElementById('w');
+function up(){const w=+s.value,c=linCost(w),g=linGrad(w),h=.4;wo.textContent=fmt(w,2);document.getElementById('c').textContent=fmt(c,2);document.getElementById('g').textContent=(g<0?'−':g>0?'+':'')+fmt(Math.abs(g),2);
+r.textContent=Math.abs(g)<.15?'0 → 바닥':g<0?'음수 → 늘린다':'양수 → 줄인다';ch.data.datasets[1].data=[{x:w-h,y:c-g*h},{x:w+h,y:c+g*h}];ch.data.datasets[2].data=[{x:w,y:c}];ch.update()}
+s.addEventListener('input',up);document.getElementById('b').onclick=()=>{s.value=(97/14).toFixed(2);up()};up();
+</script></body></html>

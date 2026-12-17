@@ -1,0 +1,137 @@
+"""기본서·대화 원고(markdown)를 HTML 페이지로 만든다. 실행: python3 build.py"""
+import re, html, markdown, pathlib
+
+ROOT = pathlib.Path(__file__).parent
+AUTHOR = '글 · 안상선 (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">소개</a>) · (주)M-Robo 대표'
+SKILL = '<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">'
+
+# 그림 자리 → 그림 파일 (키워드로 찾음)
+FIGS = [
+    ('01절 표본 흐름', 'report:s1', '원 보고서 01절 · 표본 흐름'),
+    ('02절 계수 배율', 'report:s2', '원 보고서 02절 · 계수 배율 실험기'),
+    ('02절 MSE', 'report:s2', '원 보고서 02절 · MSE ↔ δ 곡선'),
+    ('calibration 방법별', 'fig07_calib_methods.html', '그림 7. calibration 방법별 횟수', 300),
+    ('그림 1.', 'fig01_power_slider.html', '그림 1. w 지수 모델 슬라이더', 760),
+    ('모델 3종', 'fig08_model_types.html', '그림 8. 모델 3종 분류', 380),
+    ('선형 모델 cost 곡선', 'fig09_linear_slope.html', '그림 9. 바닥에서는 기울기가 0', 520),
+    ('학습률 3종', 'fig10_learning_rates.html', '그림 10. 학습률 3종 비교', 560),
+    ('그림 2.', 'fig02_slope_steps.html', '그림 2. 기울기 단계 그림', 640),
+    ('그림 4.', 'fig04_twelve_fish.html', '그림 4. 물고기 12마리 단계 표', 760),
+    ('그림 3.', 'fig03_full_vs_32.html', '그림 3. 1,241마리 전부 vs 32마리씩', 760),
+    ('03절 3-2', 'report:s3', '원 보고서 03절 · 3-2 배치 크기 그래프'),
+    ('그림 5.', 'fig05_small_nn.html', '그림 5. 작은 신경망 선 그림', 460),
+    ('그림 6.', 'fig06_resnet_layer.html', '그림 6. 사진 모델 첫 층', 480),
+    ('그림 11.', 'fig11_shuffle.html', '그림 11. 섞기 3가지 비교', 440),
+]
+
+def fig_html(spec):
+    src, title = spec[1], spec[2]
+    if src.startswith('report:'):
+        sec = src.split(':')[1]
+        url = f'assets/source/original_report.html#{sec}'
+        return (f'<div class="fig"><iframe src="{url}" title="{title}" loading="lazy" style="height:620px"></iframe>'
+                f'<div class="cap"><span>{title}</span><a href="{url}" target="_blank" rel="noopener">원 보고서를 새 창으로 열기</a></div></div>')
+    h = spec[3]
+    url = f'assets/figures/{src}'
+    return (f'<div class="fig"><iframe src="{url}" title="{title}" loading="lazy" style="height:{h}px" data-fig="{src}"></iframe>'
+            f'<div class="cap"><span>{title}</span><a href="{url}" target="_blank" rel="noopener">크게 보기</a></div></div>')
+
+def figs_for(text):
+    out = [s for s in FIGS if s[0] in text]
+    return out
+
+SPEAKERS = {'시아': ('#D4537E', 0), '모아': ('#7F77DD', 0), '하루': ('#1D9E75', 0), '주판봇': ('#378ADD', 1),
+            '초파리': ('#D85A30', 1), '박사': ('#444444', 1), 'X1': ('#878787', 0), 'X2': ('#878787', 0), 'X3': ('#878787', 0)}
+
+def preprocess(md):
+    lines, out, done = md.split('\n'), [], set()
+    for ln in lines:
+        if ln.startswith('> [그림'):
+            for s in figs_for(ln):
+                key = (s[1], s[2])
+                out.append('')
+                out.append(f'@@FIG{FIGS.index(s)}@@')
+                out.append('')
+            continue
+        out.append(ln)
+    return '\n'.join(out)
+
+def postprocess(h, dialogue):
+    h = re.sub(r'<p>@@FIG(\d+)@@</p>', lambda m: fig_html(FIGS[int(m.group(1))]), h)
+    # 코드 블록은 접기 상자로
+    h = re.sub(r'(<pre><code[^>]*>.*?</code></pre>)',
+               r'<details class="code"><summary>파이썬 코드로 보면 (몰라도 됩니다)</summary>\1</details>', h, flags=re.S)
+    # AI 판단 코너 상자
+    h = re.sub(r'(<h3>AI 판단 코너</h3>)(.*?)(?=<h3>|<h2>|<hr|$)', r'<div class="ai">\1\2</div>', h, flags=re.S)
+    if dialogue:
+        def bubble(m):
+            who, text = m.group(1), m.group(2)
+            col, right = SPEAKERS.get(who, ('#878787', 0))
+            av = f'<span class="av" style="background:{col}">{html.escape(who[:2] if who.startswith("X") else who[0])}</span>'
+            return (f'<div class="say{" right" if right else ""}">{av}<div class="bub"><div class="who" style="color:{col}">{who}</div>'
+                    f'<p>{text}</p></div></div>')
+        h = re.sub(r'<p><strong>([^<]{1,4})</strong>: (.*?)</p>', bubble, h, flags=re.S)
+    return h
+
+def slug_headings(h):
+    toc, n = [], [0]
+    def rep(m):
+        lvl, text = m.group(1), m.group(2)
+        n[0] += 1
+        hid = f's{n[0]}'
+        plain = re.sub('<[^>]+>', '', text)
+        toc.append((lvl, hid, plain))
+        return f'<h{lvl} id="{hid}">{text}</h{lvl}>'
+    h = re.sub(r'<h([12])>(.*?)</h\1>', rep, h)
+    return h, toc
+
+def page(kind, files, title, desc, intro):
+    body = ''
+    for f in files:
+        md = (ROOT / kind / f).read_text(encoding='utf-8')
+        md = preprocess(md)
+        body += markdown.markdown(md, extensions=['tables', 'fenced_code'])
+    body = postprocess(body, kind == 'dialogue')
+    body, toc = slug_headings(body)
+    toc_html = ''.join(
+        f'<a class="{"part" if l == "1" else ""}" href="#{i}">{html.escape(t)}</a>' for l, i, t in toc)
+    other = 'dialogue.html' if kind == 'textbook' else 'textbook.html'
+    other_name = '연구소 식구들의 대화' if kind == 'textbook' else '친절한 기본서'
+    return f'''<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{title}</title>{SKILL}<meta name="description" content="{desc}">
+<meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:image" content="images/og.png">
+<link rel="stylesheet" href="assets/site.css"></head><body>
+<header class="top"><div class="in"><b>제로부터 시작하는 경사하강법</b><nav>
+<a href="index.html">처음</a><a href="textbook.html" class="{"on" if kind == "textbook" else ""}">친절한 기본서</a>
+<a href="dialogue.html" class="{"on" if kind == "dialogue" else ""}">연구소 식구들의 대화</a><a href="practice/index.html">실전 연습장</a>
+<a href="assets/source/original_report.html">원 보고서</a></nav></div></header>
+<div class="wrap"><aside class="toc">{toc_html}</aside><main>{intro}{body}
+<div class="pager"><a href="index.html">← 처음으로</a><a href="{other}">같은 내용을 {other_name} 버전으로 →</a></div>
+<div class="pager"><span></span><a href="practice/index.html">마지막 장 · 실전 연습장 →</a></div></main></div>
+<footer>{AUTHOR}</footer>
+<script>addEventListener('message',e=>{{const d=e.data;if(!d||!d.gdzFig)return;document.querySelectorAll('iframe[data-fig="'+d.gdzFig+'"]').forEach(f=>{{f.style.height=(d.h+4)+'px'}})}});</script>
+</body></html>'''
+
+THREE = '''<section class="three"><h2>처음 오신 분께 — 이 페이지를 3줄로</h2><ol>
+<li><b>무엇을</b>: 물고기 무게 예측 과제 하나로 calibration → 기울기 → 학습률 → 배치·에포크까지 따라갑니다.</li>
+<li><b>왜 중요한가</b>: 계산식으로 답을 구할 수 없는 모델(신경망 등)은 모두 이 방법으로 학습합니다.</li>
+<li><b>업무에서는</b>: AI 학습 결과 그래프를 보고 "학습률이 너무 컸나, 배치를 바꿔야 하나"를 스스로 판단할 수 있습니다.</li></ol>
+<p class="free">코드와 수식을 몰라도 됩니다. 모든 설명은 물고기 3마리 같은 작은 숫자로 먼저 보여 줍니다. 영어 약어 풀이: MSE = 평균 제곱 오차(이 페이지에서는 cost), GPU = 그래픽 처리 장치(대량 계산용 칩).</p></section>'''
+
+CAST = '''<div class="cast">''' + ''.join(
+    f'<div><b><span class="av" style="background:{c}">{(n[:2] if n.startswith("X") else n[0])}</span>{n}</b>{r}</div>'
+    for n, c, r in [('시아', '#D4537E', '"왜 필요하지?"를 묻는다'), ('모아', '#7F77DD', '용어와 정의를 따진다'), ('하루', '#1D9E75', '숫자와 과정을 확인한다'),
+                    ('주판봇', '#378ADD', '머신러닝 담당'), ('초파리', '#D85A30', '딥러닝 담당'), ('박사', '#444444', '정리와 용어 기준'),
+                    ('X1', '#878787', '계산 담당'), ('X2', '#878787', '그림 담당'), ('X3', '#878787', '기록 담당')]) + '</div>'
+
+def hero(kind):
+    name = '친절한 기본서' if kind == 'textbook' else '연구소 식구들의 대화'
+    sub = ('장마다 질문 → 작은 숫자 → 원리 → 식 → 손계산 → 해석 → 확인 질문 순서로 설명합니다.' if kind == 'textbook'
+           else '시아·모아·하루가 묻고, 주판봇·초파리·박사가 답합니다. 기본서와 같은 장 번호, 같은 숫자, 같은 그림입니다.')
+    return f'<section class="hero"><div class="eyebrow">제로부터 시작하는 경사하강법 · {name}</div><h1>{name}</h1><p>{sub}</p></section>' + THREE + (CAST if kind == 'dialogue' else '')
+
+PARTS = ['00_start.md', '01_part1_calibration.md', '02_part2_no_formula.md', '03_part3_learning_rate.md', '04_part4_batch_epoch.md']
+for kind, title in [('textbook', '친절한 기본서 — 제로부터 시작하는 경사하강법'), ('dialogue', '연구소 식구들의 대화 — 제로부터 시작하는 경사하강법')]:
+    out = page(kind, PARTS, title, '물고기 무게 예측 과제로 calibration부터 경사하강법·학습률·배치·에포크까지 처음부터 배웁니다.', hero(kind))
+    (ROOT / f'{kind}.html').write_text(out, encoding='utf-8')
+    print('built', kind, len(out))

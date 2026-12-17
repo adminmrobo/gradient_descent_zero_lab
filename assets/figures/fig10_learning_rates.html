@@ -1,0 +1,17 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>그림 10. 학습률 3종 비교</title><link rel="stylesheet" href="common.css"></head><body>
+<h1>그림 10. 학습률에 따라 n이 움직이는 모습</h1>
+<p class="sub">같은 출발점(n = 2)에서 학습률만 바꿨습니다. 점선은 답(n ≈ 2.97)입니다.</p>
+<div class="row"><button id="step">한 번 고치기 →</button><button id="all">끝까지</button><button id="rst">처음으로</button><span class="sub" id="k" style="margin:0 0 0 auto"></span></div>
+<div class="legend"><span><i class="sw" style="border-top:2px dotted #878787;height:0"></i>0.0002 (너무 작음)</span><span><i class="sw" style="background:#257de0"></i>0.002 (적당함)</span><span><i class="sw" style="border-top:2px dashed #f47230;height:0"></i>0.006 (너무 큼)</span></div>
+<div class="chart"><canvas id="cv" role="img" aria-label="고친 횟수에 따른 n, 학습률 3종"></canvas></div>
+<table id="tb"><thead><tr><th style="text-align:left">학습률</th><th>지금 n</th><th>cost</th><th>상태</th></tr></thead><tbody></tbody></table>
+<script src="../vendor/chart.umd.js"></script><script src="common.js"></script>
+<script>
+const R=[[.0002,COL.gray,[2,3]],[.002,COL.blue,[]],[.006,COL.orange,[7,4]]],S=10;
+const paths=R.map(([e])=>{const p=[2];for(let i=0;i<S;i++)p.push(p[i]-e*powGrad(p[i]));return p});
+const ch=new Chart(document.getElementById('cv'),{type:'line',data:{labels:[...Array(S+1).keys()],datasets:[{data:Array(S+1).fill(2.973),borderColor:COL.ink,borderDash:[6,4],borderWidth:1.5,pointRadius:0}].concat(R.map(([e,c,d])=>({data:[],borderColor:c,borderDash:d,borderWidth:2,pointRadius:3,pointBackgroundColor:c})))},
+options:{responsive:true,maintainAspectRatio:false,animation:false,plugins:{legend:{display:false},tooltip:{enabled:false}},scales:{x:{...AX,title:{display:true,text:'고친 횟수',color:COL.ink}},y:{...AX,min:1.2,max:3.5,title:{display:true,text:'n',color:COL.ink}}}}});
+let k=0;function show(){R.forEach((r,i)=>ch.data.datasets[i+1].data=paths[i].slice(0,k+1));ch.update();document.getElementById('k').textContent='고친 횟수 '+k+' / '+S;
+document.querySelector('#tb tbody').innerHTML=R.map((r,i)=>{const n=paths[i][k],c=powCost(n),st=Math.abs(n-2.973)<.01?'도착':(i===2&&k>1?'지나쳤다 돌아옴':'가는 중');return '<tr><td style="text-align:left;color:'+r[1]+'">'+r[0]+'</td><td>'+fmt(n,3)+'</td><td>'+fmt(c,2)+'</td><td>'+st+'</td></tr>'}).join('');postHeight()}
+step.onclick=()=>{if(k<S){k++;show()}};all.onclick=()=>{k=S;show()};rst.onclick=()=>{k=0;show()};show();
+</script></body></html>

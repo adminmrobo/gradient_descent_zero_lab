@@ -12,13 +12,28 @@
 
 두 버전은 같은 장 번호(0~19장), 같은 숫자 예시, 같은 그림을 씁니다. 한쪽을 읽다 막히면 다른 버전의 같은 장으로 건너가 확인할 수 있습니다.
 
+## 페이지
+
+| 페이지 | 내용 |
+| --- | --- |
+| `index.html` | 처음 화면: 두 버전 고르기, 지도, 그림 모음 |
+| `textbook.html` | 친절한 기본서 (그림 16개 포함) |
+| `dialogue.html` | 연구소 식구들의 대화 (그림 16개 포함) |
+| `practice/index.html` | 마지막 장 · 실전 연습장 (미션 3개) |
+
+원고(`textbook/`, `dialogue/`의 markdown)를 고친 뒤 `python3 build.py`를 실행하면 두 페이지가 다시 만들어집니다. GitHub Pages를 켜면(Settings → Pages → main 브랜치 / 루트) 바로 공개 주소로 볼 수 있습니다.
+
 ## 폴더 구성
 
 ```
 plan/      1단계 기획안과 질의응답 원본 (76문항, 정정 메모 포함)
 textbook/  친절한 기본서 버전
 dialogue/  연구소 식구들의 대화 버전
-assets/    두 버전이 함께 쓰는 대시보드·인포그래픽
+assets/    두 버전이 함께 쓰는 그림과 스타일
+  figures/ 동적 그림 11종 (그림 1~11)
+  vendor/  Chart.js 4.4.1 (MIT)
+practice/  실전 연습장
+images/    그림 요청문과 공유 미리보기
   source/  출발 자료: 과제 1. 경사하강법 실습 보고서 원본 HTML
 ```
 
@@ -27,7 +42,8 @@ assets/    두 버전이 함께 쓰는 대시보드·인포그래픽
 - [x] 1단계: 상세 기획안 + 질의응답 원본 (`plan/01_plan_and_qa.md`)
 - [x] 2단계 ①: 친절한 기본서 원고 (`textbook/`)
 - [x] 2단계 ②: 연구소 식구 대화 원고 (`dialogue/`)
-- [ ] 3단계: 동적 대시보드·인포그래픽을 넣은 최종 콘텐츠
+- [x] 3단계: 그림을 넣은 최종 페이지 (`index.html`, `textbook.html`, `dialogue.html`, `practice/index.html`)
+- [ ] 픽셀아트 표지·장면 그림 (`images/PROMPTS.md` 요청문 준비됨)
 
 ## 장 구성 요약
 

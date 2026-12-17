@@ -1,0 +1,13 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>그림 11. 섞는 방식에 따른 경로</title><link rel="stylesheet" href="common.css"></head><body>
+<h1>그림 11. 같은 배치·같은 에포크, 섞는 방식만 다를 때</h1>
+<p class="sub">물고기 12마리, 4마리씩, 학습률 0.002, 출발 n = 2. 세로 점선은 에포크 경계, 가로 점선은 답(n ≈ 3.01)입니다.</p>
+<div class="legend"><span><i class="sw" style="background:#257de0"></i>섞기 ①</span><span><i class="sw" style="border-top:2px dashed #f47230;height:0"></i>섞기 ②</span><span><i class="sw" style="border-top:2px dotted #00a888;height:0"></i>섞기 ③</span></div>
+<div class="chart"><canvas id="cv" role="img" aria-label="섞기 세 가지의 n 경로"></canvas></div>
+<p class="note">중간 경로는 다르지만 3에포크 뒤 셋 다 3.00~3.02에 도착합니다.</p>
+<script src="../vendor/chart.umd.js"></script><script src="common.js"></script>
+<script>
+const P=[[2,2.25,2.373,2.526,2.685,2.794,2.946,3.037,3.011,3.006],[2,2.213,2.49,2.524,2.909,2.921,2.938,2.977,3.003,3.0],[2,2.136,2.223,2.538,2.83,2.932,2.939,2.94,3.066,3.016]];
+const C=[[COL.blue,[]],[COL.orange,[7,4]],[COL.aqua,[2,3]]];
+new Chart(document.getElementById('cv'),{type:'line',data:{labels:[...Array(10).keys()],datasets:[{data:Array(10).fill(3.013),borderColor:COL.ink,borderDash:[6,4],borderWidth:1.5,pointRadius:0}].concat(P.map((p,i)=>({data:p,borderColor:C[i][0],borderDash:C[i][1],borderWidth:2,pointRadius:3,pointBackgroundColor:C[i][0]})))},
+options:{responsive:true,maintainAspectRatio:false,animation:false,plugins:{legend:{display:false}},scales:{x:{...AX,title:{display:true,text:'고친 횟수 (3번 = 1에포크)',color:COL.ink},grid:{color:c=>[3,6,9].includes(c.tick&&c.tick.value)?'#b0b8c1':COL.grid}},y:{...AX,min:1.9,max:3.15,title:{display:true,text:'n',color:COL.ink}}}}});
+</script></body></html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>그림 1. w 지수 모델 슬라이더</title><link rel="stylesheet" href="common.css"></head><body>
+<h1>그림 1. 무게 = 길이<sup>w</sup> — w를 바꾸면</h1>
+<p class="sub">물고기 3마리(길이 1, 2, 3 / 무게 1, 9, 26). w를 움직이면 곡선이 휘는 정도와 cost가 함께 바뀝니다.</p>
+<div class="row"><label for="w">w</label><input type="range" id="w" min="1.5" max="4" step="0.01" value="2"><b id="wo">2.00</b></div>
+<div class="cards">
+<div class="card"><div class="k">모델</div><div class="v" id="m">무게 = 길이^2.00</div></div>
+<div class="card"><div class="k">예측 (길이 1, 2, 3)</div><div class="v" id="p">1, 4, 9</div></div>
+<div class="card"><div class="k">cost (MSE)</div><div class="v" id="c">104.7</div></div></div>
+<div class="legend"><span><i class="sw" style="background:#f47230;height:10px;width:10px;border-radius:50%"></i>실제 무게</span><span><i class="sw" style="background:#257de0"></i>지금 w의 곡선</span><span><i class="sw" style="border-top:2px dotted #878787;height:0"></i>w = 2, w = 3 참고선</span></div>
+<div class="chart"><canvas id="c1" role="img" aria-label="길이에 따른 무게 곡선과 실제 무게 세 점"></canvas></div>
+<p class="sub" style="margin-top:14px">w에 따른 cost — 점이 지금 w의 위치, 바닥은 w ≈ 2.97</p>
+<div class="chart" style="height:200px"><canvas id="c2" role="img" aria-label="w에 따른 cost 곡선"></canvas></div>
+<script src="../vendor/chart.umd.js"></script><script src="common.js"></script>
+<script>
+const curve=w=>{const p=[];for(let i=0;i<=64;i++){const x=i*3.2/64;p.push({x,y:Math.pow(x,w)})}return p};
+const base={responsive:true,maintainAspectRatio:false,animation:false,plugins:{legend:{display:false},tooltip:{enabled:false}}};
+const c1=new Chart(document.getElementById('c1'),{type:'scatter',data:{datasets:[
+{data:curve(2),showLine:true,borderColor:COL.gray,borderDash:[2,3],borderWidth:1.5,pointRadius:0},
+{data:curve(3),showLine:true,borderColor:COL.gray,borderDash:[2,3],borderWidth:1.5,pointRadius:0},
+{data:curve(2),showLine:true,borderColor:COL.blue,borderWidth:2,pointRadius:0},
+{data:FX.map((x,i)=>({x,y:FY[i]})),backgroundColor:COL.orange,pointRadius:6,pointBorderColor:'#fff',pointBorderWidth:2}]},
+options:{...base,scales:{x:{...AX,min:0,max:3.2,title:{display:true,text:'길이',color:COL.ink}},y:{...AX,min:0,max:40,title:{display:true,text:'무게',color:COL.ink}}}}});
+const ws=[];for(let i=0;i<=100;i++)ws.push(1.5+i*.025);
+const c2=new Chart(document.getElementById('c2'),{type:'scatter',data:{datasets:[
+{data:ws.map(w=>({x:w,y:powCost(w)})),showLine:true,borderColor:COL.blue,borderWidth:2,pointRadius:0},
+{data:[{x:2,y:powCost(2)}],backgroundColor:COL.blue,pointRadius:6,pointBorderColor:'#fff',pointBorderWidth:2}]},
+options:{...base,scales:{x:{...AX,min:1.5,max:4,title:{display:true,text:'w',color:COL.ink}},y:{...AX,min:0,max:200,title:{display:true,text:'cost',color:COL.ink}}}}});
+const s=document.getElementById('w');
+function up(){const w=+s.value;document.getElementById('wo').textContent=fmt(w,2);
+document.getElementById('m').textContent='무게 = 길이^'+fmt(w,2);
+document.getElementById('p').textContent=FX.map(x=>fmt(Math.pow(x,w),1)).join(', ');
+document.getElementById('c').textContent=fmt(powCost(w),1);
+c1.data.datasets[2].data=curve(w);c1.update();c2.data.datasets[1].data=[{x:w,y:Math.min(powCost(w),200)}];c2.update()}
+s.addEventListener('input',up);up();
+</script></body></html>

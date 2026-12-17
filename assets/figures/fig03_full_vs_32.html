@@ -1,0 +1,45 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>그림 3. 1,241마리 전부 vs 32마리씩</title><link rel="stylesheet" href="common.css">
+<style>.pnl{border:1px solid var(--line);border-radius:12px;padding:10px 12px}.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px;margin-bottom:12px}.strip{position:relative;height:20px;margin-top:6px}.strip canvas{position:absolute;inset:0;width:100%;height:100%}.say{font-size:13px;color:var(--ink2);min-height:40px;margin-top:6px}.mt{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}.mt .card .v{font-size:16px}</style></head><body>
+<h1>그림 3. 1,241마리 전부 보고 고치기 vs 32마리씩 보고 고치기</h1>
+<p class="sub">두 방법이 같은 속도로 물고기를 살펴봅니다. 가로축은 살펴본 물고기 누적 수, 곧 계산량입니다.</p>
+<div class="row"><button id="play">▶ 재생</button><button id="rst">처음으로</button><button id="s1" class="on">1×</button><button id="s3">3×</button><span id="clk" class="sub" style="margin:0 0 0 auto"></span></div>
+<div class="grid2">
+<div class="pnl"><b style="color:#257de0">■</b> <b>1,241마리 전부</b><div class="strip"><canvas id="stA"></canvas></div><div class="mt"><div class="card"><div class="k">에포크</div><div class="v" id="aE">1</div></div><div class="card"><div class="k">n을 고친 횟수</div><div class="v" id="aU">0</div></div><div class="card"><div class="k">지금 n</div><div class="v" id="aN"></div></div><div class="card"><div class="k">cost</div><div class="v" id="aM"></div></div></div><div class="say" id="aS"></div></div>
+<div class="pnl"><b style="color:#f47230">■</b> <b>32마리씩</b><div class="strip"><canvas id="stB"></canvas></div><div class="mt"><div class="card"><div class="k">에포크</div><div class="v" id="bE">1</div></div><div class="card"><div class="k">n을 고친 횟수</div><div class="v" id="bU">0</div></div><div class="card"><div class="k">지금 n</div><div class="v" id="bN"></div></div><div class="card"><div class="k">cost</div><div class="v" id="bM"></div></div></div><div class="say" id="bS"></div></div></div>
+<div class="legend"><span><i class="sw" style="background:#257de0"></i>1,241마리 전부</span><span><i class="sw" style="border-top:2px dotted #f47230;height:0"></i>32마리씩</span><span><i class="sw" style="border-top:1.5px dashed #57606a;height:0"></i>답(cost가 가장 작은 n)</span></div>
+<div class="chart"><canvas id="ch" role="img" aria-label="살펴본 물고기 누적 수에 따른 n 변화 비교"></canvas></div>
+<p class="note">가상 데이터(시뮬레이션): 길이 1~3인 물고기 1,241마리, 모델 무게 = 길이<sup>n</sup>, 출발 n = 2, 학습률 0.002. 원리를 보이기 위해 만든 값입니다.</p>
+<script src="../vendor/chart.umd.js"></script><script src="common.js"></script>
+<script>
+const N=1241,B=32,ETA=.002,EP=10,T=N*EP,r=mulberry32(50);
+const gs=()=>{let u=0,v=0;while(!u)u=r();while(!v)v=r();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)};
+const X=[],Y=[];for(let i=0;i<N;i++){const x=1+2*r();X.push(x);Y.push(Math.pow(x,3)*Math.exp(.08*gs()))}
+const LX=X.map(Math.log);
+const grad=(w,a,b)=>{let s=0;for(let i=a;i<b;i++){const p=Math.pow(X[i],w);s+=-2*(Y[i]-p)*p*LX[i]}return s/(b-a)};
+const mse=w=>{let s=0;for(let i=0;i<N;i++){const d=Y[i]-Math.pow(X[i],w);s+=d*d}return s/N};
+let best=3,bm=1e18;for(let w=2.8;w<=3.2;w+=.0005){const m=mse(w);if(m<bm){bm=m;best=w}}
+const evA=[{t:0,n:2}];{let w=2;for(let e=1;e<=EP;e++){w-=ETA*grad(w,0,N);evA.push({t:e*N,n:w})}}
+const evB=[{t:0,n:2}];{let w=2;for(let e=0;e<EP;e++)for(let s=0;s<N;s+=B){const b=Math.min(s+B,N);w-=ETA*grad(w,s,b);evB.push({t:e*N+b,n:w})}}
+const mA=evA.map(e=>mse(e.n)),mB=evB.map(e=>mse(e.n));
+const ch=new Chart(document.getElementById('ch'),{type:'scatter',data:{datasets:[
+{data:[{x:0,y:best},{x:T,y:best}],showLine:true,borderColor:COL.ink,borderDash:[6,4],borderWidth:1.5,pointRadius:0},
+{data:[],showLine:true,stepped:'before',borderColor:COL.blue,borderWidth:2,pointRadius:0},
+{data:[],showLine:true,borderColor:COL.orange,borderDash:[2,3],borderWidth:2,pointRadius:0}]},
+options:{responsive:true,maintainAspectRatio:false,animation:false,plugins:{legend:{display:false},tooltip:{enabled:false}},
+scales:{x:{...AX,type:'linear',min:0,max:T,title:{display:true,text:'살펴본 물고기 누적 수 (= 계산량)',color:COL.ink},ticks:{color:COL.ink,stepSize:N,callback:v=>v%N===0?(v/N)+'에포크':''}},y:{...AX,min:1.95,max:3.1,title:{display:true,text:'n',color:COL.ink}}}}});
+function strip(id,done,a,b,col){const c=document.getElementById(id),R=c.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);c.width=Math.round(R.width*d);c.height=Math.round(R.height*d);const g=c.getContext('2d');g.setTransform(d,0,0,d,0,0);g.fillStyle='#eef1f4';g.fillRect(0,0,R.width,R.height);g.globalAlpha=.3;g.fillStyle=col;g.fillRect(0,0,R.width*done/N,R.height);g.globalAlpha=1;g.fillRect(R.width*a/N,0,Math.max(2,R.width*(b-a)/N),R.height)}
+let t=0,run=false,spd=1;const last=(ev,t)=>{let k=0;while(k+1<ev.length&&ev[k+1].t<=t)k++;return k};
+function draw(){const ep=Math.min(EP,Math.floor(t/N)+1),inE=t>=T?N:t-(ep-1)*N,ka=last(evA,t),kb=last(evB,t);
+clk.textContent='살펴본 물고기 누적 '+Math.round(t).toLocaleString()+'마리';
+aE.textContent=bE.textContent=ep;aU.textContent=ka;bU.textContent=kb;aN.textContent=fmt(evA[ka].n,3);bN.textContent=fmt(evB[kb].n,3);aM.textContent=fmt(mA[ka],1);bM.textContent=fmt(mB[kb],1);
+strip('stA',inE,0,inE,COL.blue);const cb=Math.floor(Math.min(inE,N-1)/B)*B;strip('stB',inE,cb,Math.min(inE,N),COL.orange);
+if(t===0){aS.textContent='재생을 누르면 시작합니다.';bS.textContent=''}else if(t>=T){aS.textContent='10에포크 동안 n을 10번 고쳤습니다.';bS.textContent='같은 계산량으로 n을 '+(evB.length-1).toLocaleString()+'번 고쳤습니다. 첫 에포크 안에 이미 답 근처였습니다.'}
+else{aS.textContent=inE<N-1?Math.floor(inE).toLocaleString()+'마리째 살펴보는 중. 1,241마리를 다 볼 때까지 n을 고치지 않습니다.':'1,241마리를 다 봤습니다. n을 한 번 고칩니다.';bS.textContent=(cb+1)+'~'+Math.min(cb+B,N)+'번 물고기를 살펴보는 중. 32마리를 다 보면 바로 n을 고칩니다.'}
+ch.data.datasets[1].data=evA.slice(0,ka+1).map(e=>({x:e.t,y:e.n})).concat([{x:t,y:evA[ka].n}]);ch.data.datasets[2].data=evB.slice(0,kb+1).map(e=>({x:e.t,y:e.n}));ch.update()}
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;let lt=0;
+function loop(ts){if(run){const dt=Math.min(.05,(ts-lt)/1000);t=Math.min(T,t+dt*320*spd*(RM?4:1));if(t>=T){run=false;pb()}draw()}lt=ts;requestAnimationFrame(loop)}
+function pb(){play.textContent=run?'⏸ 일시정지':'▶ 재생'}
+play.onclick=()=>{if(t>=T)t=0;run=!run;pb()};rst.onclick=()=>{run=false;t=0;pb();draw()};
+s1.onclick=()=>{spd=1;s1.classList.add('on');s3.classList.remove('on')};s3.onclick=()=>{spd=3;s3.classList.add('on');s1.classList.remove('on')};
+addEventListener('resize',draw);requestAnimationFrame(t0=>{lt=t0;draw();requestAnimationFrame(loop)});
+</script></body></html>

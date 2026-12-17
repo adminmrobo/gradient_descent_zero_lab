@@ -1,0 +1,24 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>그림 4. 물고기 12마리 단계 표</title><link rel="stylesheet" href="common.css">
+<style>.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px}.pnl{border:1px solid var(--line);border-radius:12px;padding:10px 12px}tr td{color:var(--ink3)}tr.done td{color:var(--ink)}tr.now td{color:var(--ink);font-weight:600}.mt{display:flex;gap:6px;margin-top:8px}.mt .card{flex:1}.mt .card .v{font-size:16px}.st{font-size:13px;line-height:1.6;margin-top:8px;min-height:60px;color:var(--ink2)}</style></head><body>
+<h1>그림 4. 물고기 12마리로 보는 배치</h1>
+<p class="sub">"다음 4마리"를 누를 때마다 두 방법이 같은 물고기 4마리를 살펴봅니다. 세 번 누르면 12마리를 한 번씩 다 본 것, 곧 1에포크입니다.</p>
+<div class="row"><button id="nx">다음 4마리 →</button><button id="au">▶ 자동</button><button id="rs">처음으로</button><span id="ck" class="sub" style="margin:0 0 0 auto"></span></div>
+<div class="grid2"><div class="pnl" id="pA"></div><div class="pnl" id="pB"></div></div>
+<p class="note">가상 데이터 12마리 · 모델 무게 = 길이<sup>n</sup> · 출발 n = 2 · 학습률 0.002 · 굵은 줄 = 지금 살펴보는 물고기, 진한 줄 = 이번 에포크에 이미 본 물고기, 흐린 줄 = 아직 안 본 물고기</p>
+<script src="common.js"></script>
+<script>
+const L=[1.2,2.6,1.7,2.9,1.4,2.2,2.8,1.9,2.4,1.1,2.7,2.0],W=[1.8,17.0,5.1,25.0,2.6,10.9,22.5,6.6,13.4,1.3,20.3,8.2],N=12,K=4,ETA=.002;
+const pr=(x,n)=>Math.pow(x,n),gi=(i,n)=>{const p=pr(L[i],n);return -2*(W[i]-p)*p*Math.log(L[i])},mse=n=>L.reduce((s,x,i)=>s+(W[i]-pr(x,n))**2,0)/N;
+const mk=(name,col,bs)=>({name,col,bs,n:2,ups:0,seen:{},sl:[],msg:'아직 시작 전입니다.'});let A,Bm,step;
+function reset(){A=mk('12마리 전부 보고 고치기','#257de0',N);Bm=mk('4마리씩 보고 고치기','#f47230',K);step=0;render([])}
+function adv(S,idx){if((step*K)%N===0){S.seen={};S.sl=[]}idx.forEach(i=>{const p=pr(L[i],S.n);S.seen[i]={p,d:W[i]-p};S.sl.push(gi(i,S.n))});
+const got=S.sl.length;if(got>=S.bs){const g=S.sl.reduce((a,b)=>a+b,0)/got,o=S.n;S.n=o-ETA*g;S.ups++;S.msg=got+'마리를 다 봤습니다. 기울기 평균 '+fmt(g,1)+' → n을 '+fmt(o,3)+'에서 '+fmt(S.n,3)+'으로 고칩니다.';S.sl=[]}
+else S.msg='지금까지 '+got+'마리 봤습니다. '+S.bs+'마리를 다 볼 때까지 n = '+fmt(S.n,3)+' 그대로 기다립니다.'}
+function panel(S,now){let h='<b style="color:'+S.col+'">■</b> <b>'+S.name+'</b><div class="mt"><div class="card"><div class="k">지금 n</div><div class="v">'+fmt(S.n,3)+'</div></div><div class="card"><div class="k">고친 횟수</div><div class="v">'+S.ups+'</div></div><div class="card"><div class="k">cost</div><div class="v">'+fmt(mse(S.n),1)+'</div></div></div><table><thead><tr><th>물고기</th><th>길이</th><th>실제</th><th>예측</th><th>차이</th></tr></thead><tbody>';
+for(let i=0;i<N;i++){const s=S.seen[i],c=now.includes(i)?'now':(s?'done':'');h+='<tr class="'+c+'"'+(c==='now'?' style="background:'+S.col+'1f"':'')+'><td>'+(i+1)+'번</td><td>'+fmt(L[i],1)+'</td><td>'+fmt(W[i],1)+'</td><td>'+(s?fmt(s.p,1):'—')+'</td><td>'+(s?(s.d>=0?'+':'')+fmt(s.d,1):'—')+'</td></tr>'}
+return h+'</tbody></table><div class="st">'+S.msg+'</div>'}
+function render(now){pA.innerHTML=panel(A,now);pB.innerHTML=panel(Bm,now);ck.textContent='에포크 '+Math.max(1,Math.ceil(step*K/N))+' · 살펴본 물고기 누적 '+step*K+'마리';postHeight()}
+function next(){const s=(step*K)%N,idx=[s,s+1,s+2,s+3];adv(A,idx);adv(Bm,idx);step++;render(idx)}
+let tm=null;const stop=()=>{clearInterval(tm);tm=null;au.textContent='▶ 자동'};
+au.onclick=()=>{if(tm)stop();else{tm=setInterval(()=>{if(step>=27){stop();return}next()},1400);au.textContent='⏸ 멈춤'}};nx.onclick=next;rs.onclick=()=>{stop();reset()};reset();
+</script></body></html>
