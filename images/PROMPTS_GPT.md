@@ -1,0 +1,180 @@
+# 그림 요청문 — GPT 사이트용 (전체)
+
+표지 1장과 장면 7장입니다. 그림마다 **참고 그림을 먼저 올리고 요청문을 그대로 붙여 넣으면** 됩니다. 참고 그림은 [표정 라이브러리](https://adminmrobo.github.io/fruitfly-lab-expressions/)의 기준 표정(E13)입니다.
+
+순서: 표지를 먼저 받아 그림체를 확인한 뒤, 나머지 장면을 만들 때 받은 표지도 참고 그림으로 함께 올리면 그림체가 맞습니다.
+
+받은 그림 크기: 표지 1600×900 WebP(220 KB 이하), 장면 1200×800 WebP(180 KB 이하). 받으시면 저장 이름대로 올려 주세요. 줄이고 넣는 일은 제가 합니다.
+
+## 1. 표지 — cover.webp (16:9)
+
+표지 요청문은 [cover_prompt_gpt.md](cover_prompt_gpt.md)에 있습니다.
+
+## 2. 1장 · 계수를 왜 다시 맞추나 — scene_ch01.webp (3:2)
+
+주판봇이 파란 카드(계수)를 자신 있게 들고, 초파리가 조금 짧은 막대가 그려진 주황 카드를 내밀며 갸웃합니다. 가운데 저울 위 물고기, 뒤에서 박사가 턱을 괴고 지켜봅니다. 그림 안에 숫자를 넣을 수 없어 숫자 10과 9.8을 막대 길이 차이로 바꿨습니다.
+
+참고 그림으로 올릴 것:
+- 주판봇: https://adminmrobo.github.io/fruitfly-lab-expressions/images/jupanbot/E13_neutral.png
+- 초파리: https://adminmrobo.github.io/fruitfly-lab-expressions/images/fruitfly/E13_neutral.png
+- 박사: https://adminmrobo.github.io/fruitfly-lab-expressions/images/doctor/E13_neutral.png
+
+```text
+Create a 3:2 illustration. Detailed high-resolution 16-bit RPG pixel art, drawn natively at 1600 pixels wide or more, with small, dense pixels so that faces, hands and props are finely detailed. Do not draw on a small grid and upscale it; no large blocky pixels. Bright, tidy research lab with soft daylight, white and light-gray interior with accents of blue and orange.
+
+Use the attached reference images and keep each character's design, hair, outfit and colors exactly: Jupanbot (a small boxy robot with a green screen face, an abacus on its chest and tank treads); Chopari (a fruit-fly researcher with big red eyes, a blue helmet-like head and a lab coat); the professor (black-and-white swept hair, glasses, white lab coat, an adult man). Show humans as full adult figures in the scene, not as busts.
+
+Scene: Jupanbot proudly holds up a large blue card with a single bold bar mark on it, looking very sure of itself. Beside it, Chopari holds out an orange card whose bar mark is just slightly shorter, tilting its head with doubt. Between them sits a fish on a digital scale. The professor stands behind, hand on chin, watching with a kind, curious smile.
+
+Mood: curious, warm, focused teamwork.
+
+All characters are adults (women in their twenties unless stated) with adult faces and adult proportions of about 7 heads tall (horizontally longer eyes, a defined nose); never childlike. The professor is an adult man.
+Broadcast-safe, general TV level: natural adult body shapes and fitted everyday clothing are fine, in any pose or camera angle; no nudity, no underwear or lingerie, no see-through clothing, nothing explicit.
+No school uniforms or school clothing.
+Not resembling any real person or famous character; no text, letters, numbers or logos in the image.
+```
+
+## 3. 8장 · 공식으로 풀리지 않는 모델 — scene_ch08.webp (3:2)
+
+칠판에 작은·중간·큰 물고기 세 마리와 선 두 개(직선, 위로 휘는 선). 모아가 휘는 선을 가리키며 묻고, 시아는 공책을 들고 옆에 섭니다. 박사가 설명하려고 돌아봅니다.
+
+참고 그림으로 올릴 것:
+- 모아: https://adminmrobo.github.io/fruitfly-lab-expressions/images/moa/E13_neutral.png
+- 시아: https://adminmrobo.github.io/fruitfly-lab-expressions/images/sia/E13_neutral.png
+- 박사: https://adminmrobo.github.io/fruitfly-lab-expressions/images/doctor/E13_neutral.png
+
+```text
+Create a 3:2 illustration. Detailed high-resolution 16-bit RPG pixel art, drawn natively at 1600 pixels wide or more, with small, dense pixels so that faces, hands and props are finely detailed. Do not draw on a small grid and upscale it; no large blocky pixels. Bright, tidy research lab with soft daylight, white and light-gray interior with accents of blue and orange.
+
+Use the attached reference images and keep each character's design, hair, outfit and colors exactly: Moa (long light-brown hair with a white headpiece, brown maid-style intern outfit with a red bow); Sia (long straight black hair, black-and-white maid-style intern outfit); the professor (black-and-white swept hair, glasses, white lab coat, an adult man). Show humans as full adult figures in the scene, not as busts.
+
+Scene: A large chalkboard shows three fish drawn side by side, small, medium and large. Over them run two lines: one perfectly straight, one gently curving upward. Moa points at the curving line with one hand raised, asking a question with wide curious eyes. Sia stands next to her holding a notebook, and the professor turns from the board toward them, ready to explain.
+
+Mood: curious, warm, focused teamwork.
+
+All characters are adults (women in their twenties unless stated) with adult faces and adult proportions of about 7 heads tall (horizontally longer eyes, a defined nose); never childlike. The professor is an adult man.
+Broadcast-safe, general TV level: natural adult body shapes and fitted everyday clothing are fine, in any pose or camera angle; no nudity, no underwear or lingerie, no see-through clothing, nothing explicit.
+No school uniforms or school clothing.
+Not resembling any real person or famous character; no text, letters, numbers or logos in the image.
+```
+
+## 4. 10장 · 기울기 — scene_ch10.webp (3:2)
+
+화이트보드의 U자 곡선 한 점에 하루가 투명한 짧은 자를 대고 얼마나 기울었는지 살핍니다. 모아가 옆에서 들여다봅니다.
+
+참고 그림으로 올릴 것:
+- 하루: https://adminmrobo.github.io/fruitfly-lab-expressions/images/haru/E13_neutral.png
+- 모아: https://adminmrobo.github.io/fruitfly-lab-expressions/images/moa/E13_neutral.png
+
+```text
+Create a 3:2 illustration. Detailed high-resolution 16-bit RPG pixel art, drawn natively at 1600 pixels wide or more, with small, dense pixels so that faces, hands and props are finely detailed. Do not draw on a small grid and upscale it; no large blocky pixels. Bright, tidy research lab with soft daylight, white and light-gray interior with accents of blue and orange.
+
+Use the attached reference images and keep each character's design, hair, outfit and colors exactly: Haru (pink-and-blue hair in two buns, white lab coat over a lavender top); Moa (long light-brown hair with a white headpiece, brown maid-style intern outfit with a red bow). Show humans as full adult figures in the scene, not as busts.
+
+Scene: On a big whiteboard there is a smooth U-shaped curve. Haru holds a short transparent ruler against the curve so that it just touches the curve at one point, carefully checking how steeply it tilts. A small marker dot shows that touching point. Moa leans in from the side, watching closely with a pencil behind her ear.
+
+Mood: curious, warm, focused teamwork.
+
+All characters are adults (women in their twenties unless stated) with adult faces and adult proportions of about 7 heads tall (horizontally longer eyes, a defined nose); never childlike. The professor is an adult man.
+Broadcast-safe, general TV level: natural adult body shapes and fitted everyday clothing are fine, in any pose or camera angle; no nudity, no underwear or lingerie, no see-through clothing, nothing explicit.
+No school uniforms or school clothing.
+Not resembling any real person or famous character; no text, letters, numbers or logos in the image.
+```
+
+## 5. 14장 · 학습률을 세 가지로 — scene_ch14.webp (3:2)
+
+U자 곡선 세 개: 첫째는 점이 촘촘하고 위쪽에서 멈춤(X1이 가리킴), 둘째는 바닥 깃발에 닿음(하루가 가리킴), 셋째는 바닥 양옆을 오감(주판봇이 머리를 긁음). 학습률이 작을 때·알맞을 때·클 때입니다.
+
+참고 그림으로 올릴 것:
+- X1: https://adminmrobo.github.io/fruitfly-lab-expressions/images/x1/E13_neutral.png
+- 하루: https://adminmrobo.github.io/fruitfly-lab-expressions/images/haru/E13_neutral.png
+- 주판봇: https://adminmrobo.github.io/fruitfly-lab-expressions/images/jupanbot/E13_neutral.png
+
+```text
+Create a 3:2 illustration. Detailed high-resolution 16-bit RPG pixel art, drawn natively at 1600 pixels wide or more, with small, dense pixels so that faces, hands and props are finely detailed. Do not draw on a small grid and upscale it; no large blocky pixels. Bright, tidy research lab with soft daylight, white and light-gray interior with accents of blue and orange.
+
+Use the attached reference images and keep each character's design, hair, outfit and colors exactly: X1 (a dark silhouette helper with a pink ribbon in a ponytail; keep the face as a dark silhouette); Haru (pink-and-blue hair in two buns, white lab coat over a lavender top); Jupanbot (a small boxy robot with a green screen face, an abacus on its chest and tank treads). Show humans as full adult figures in the scene, not as busts.
+
+Scene: A wide whiteboard shows three identical U-shaped curves side by side, each with a trail of dots. On the first curve the dots are packed tightly and stop high up on one side, far from the bottom; X1 points at it. On the second curve the dots move down and reach the bottom, where a small flag stands; Haru points at it, pleased. On the third curve the dots jump back and forth across the bottom from one side to the other; Jupanbot scratches its head in confusion.
+
+Mood: curious, warm, focused teamwork.
+
+All characters are adults (women in their twenties unless stated) with adult faces and adult proportions of about 7 heads tall (horizontally longer eyes, a defined nose); never childlike. The professor is an adult man.
+Broadcast-safe, general TV level: natural adult body shapes and fitted everyday clothing are fine, in any pose or camera angle; no nudity, no underwear or lingerie, no see-through clothing, nothing explicit.
+No school uniforms or school clothing.
+Not resembling any real person or famous character; no text, letters, numbers or logos in the image.
+```
+
+## 6. 17장 · 배치와 에포크 — scene_ch17.webp (3:2)
+
+물고기 상자가 길게 줄지어 있습니다. 왼쪽 시아 팀은 상자를 다 본 뒤 큰 표시 하나, 오른쪽 모아 팀은 몇 상자마다 작은 표시를 붙입니다. 초파리가 초시계를 들고 두 팀을 비교합니다.
+
+참고 그림으로 올릴 것:
+- 시아: https://adminmrobo.github.io/fruitfly-lab-expressions/images/sia/E13_neutral.png
+- 모아: https://adminmrobo.github.io/fruitfly-lab-expressions/images/moa/E13_neutral.png
+- 초파리: https://adminmrobo.github.io/fruitfly-lab-expressions/images/fruitfly/E13_neutral.png
+
+```text
+Create a 3:2 illustration. Detailed high-resolution 16-bit RPG pixel art, drawn natively at 1600 pixels wide or more, with small, dense pixels so that faces, hands and props are finely detailed. Do not draw on a small grid and upscale it; no large blocky pixels. Bright, tidy research lab with soft daylight, white and light-gray interior with accents of blue and orange.
+
+Use the attached reference images and keep each character's design, hair, outfit and colors exactly: Sia (long straight black hair, black-and-white maid-style intern outfit); Moa (long light-brown hair with a white headpiece, brown maid-style intern outfit with a red bow); Chopari (a fruit-fly researcher with big red eyes, a blue helmet-like head and a lab coat). Show humans as full adult figures in the scene, not as busts.
+
+Scene: A long row of identical crates full of fish stretches across the lab floor. On the left side, Sia's team has checked every crate and puts a single big check mark sticker on a board at the very end. On the right side, Moa's team puts a small sticker on the board after every few crates, so their board has many small marks. Chopari hovers above the middle with a stopwatch, comparing the two teams.
+
+Mood: curious, warm, focused teamwork.
+
+All characters are adults (women in their twenties unless stated) with adult faces and adult proportions of about 7 heads tall (horizontally longer eyes, a defined nose); never childlike. The professor is an adult man.
+Broadcast-safe, general TV level: natural adult body shapes and fitted everyday clothing are fine, in any pose or camera angle; no nudity, no underwear or lingerie, no see-through clothing, nothing explicit.
+No school uniforms or school clothing.
+Not resembling any real person or famous character; no text, letters, numbers or logos in the image.
+```
+
+## 7. 18장 · 계산량 — scene_ch18.webp (3:2)
+
+초파리가 작은 신경망 모형(구슬과 철사)과 천장까지 닿을 듯한 사진 더미를 나란히 보여 줍니다. 옆의 계산 장치는 메모리가 가득 차 경고등이 깜박입니다. X1이 놀라 올려다보고 박사는 고개를 끄덕입니다.
+
+참고 그림으로 올릴 것:
+- 초파리: https://adminmrobo.github.io/fruitfly-lab-expressions/images/fruitfly/E13_neutral.png
+- X1: https://adminmrobo.github.io/fruitfly-lab-expressions/images/x1/E13_neutral.png
+- 박사: https://adminmrobo.github.io/fruitfly-lab-expressions/images/doctor/E13_neutral.png
+
+```text
+Create a 3:2 illustration. Detailed high-resolution 16-bit RPG pixel art, drawn natively at 1600 pixels wide or more, with small, dense pixels so that faces, hands and props are finely detailed. Do not draw on a small grid and upscale it; no large blocky pixels. Bright, tidy research lab with soft daylight, white and light-gray interior with accents of blue and orange.
+
+Use the attached reference images and keep each character's design, hair, outfit and colors exactly: Chopari (a fruit-fly researcher with big red eyes, a blue helmet-like head and a lab coat); X1 (a dark silhouette helper with a pink ribbon in a ponytail; keep the face as a dark silhouette); the professor (black-and-white swept hair, glasses, white lab coat, an adult man). Show humans as full adult figures in the scene, not as busts.
+
+Scene: Chopari presents two things side by side on a lab table. On the left, a tiny model of a neural network made of a few beads connected by thin wires. On the right, an enormous towering stack of photo prints, so tall it nearly reaches the ceiling, next to a computing unit whose rack of glowing memory modules is completely full, with small warning lights blinking. X1 stares up at the tower in surprise, and the professor nods calmly.
+
+Mood: curious, warm, focused teamwork.
+
+All characters are adults (women in their twenties unless stated) with adult faces and adult proportions of about 7 heads tall (horizontally longer eyes, a defined nose); never childlike. The professor is an adult man.
+Broadcast-safe, general TV level: natural adult body shapes and fitted everyday clothing are fine, in any pose or camera angle; no nudity, no underwear or lingerie, no see-through clothing, nothing explicit.
+No school uniforms or school clothing.
+Not resembling any real person or famous character; no text, letters, numbers or logos in the image.
+```
+
+## 8. 실전 연습장 · 물고기 저울 연구실 — scene_practice.webp (16:9)
+
+시아가 조작판(슬라이더 세 개와 다이얼)을 움직이고, 위 화면에서 점들이 곡선 바닥 깃발에 정확히 도착합니다. 하루는 엄지를 세우고, 주판봇은 두 팔을 들고, 초파리는 화면을 다시 확인하고, 박사는 뒤에서 웃습니다.
+
+참고 그림으로 올릴 것:
+- 시아: https://adminmrobo.github.io/fruitfly-lab-expressions/images/sia/E13_neutral.png
+- 하루: https://adminmrobo.github.io/fruitfly-lab-expressions/images/haru/E13_neutral.png
+- 주판봇: https://adminmrobo.github.io/fruitfly-lab-expressions/images/jupanbot/E13_neutral.png
+- 초파리: https://adminmrobo.github.io/fruitfly-lab-expressions/images/fruitfly/E13_neutral.png
+- 박사: https://adminmrobo.github.io/fruitfly-lab-expressions/images/doctor/E13_neutral.png
+
+```text
+Create a 16:9 illustration. Detailed high-resolution 16-bit RPG pixel art, drawn natively at 1600 pixels wide or more, with small, dense pixels so that faces, hands and props are finely detailed. Do not draw on a small grid and upscale it; no large blocky pixels. Bright, tidy research lab with soft daylight, white and light-gray interior with accents of blue and orange.
+
+Use the attached reference images and keep each character's design, hair, outfit and colors exactly: Sia (long straight black hair, black-and-white maid-style intern outfit); Haru (pink-and-blue hair in two buns, white lab coat over a lavender top); Jupanbot (a small boxy robot with a green screen face, an abacus on its chest and tank treads); Chopari (a fruit-fly researcher with big red eyes, a blue helmet-like head and a lab coat); the professor (black-and-white swept hair, glasses, white lab coat, an adult man). Show humans as full adult figures in the scene, not as busts.
+
+Scene: Sia stands at a control desk with three sliders and a big round knob, adjusting them with focus. A large monitor above the desk shows a U-shaped curve with a trail of dots arriving exactly at a small flag at the bottom, glowing softly to show success. Haru gives a thumbs-up beside her, Jupanbot raises both arms in celebration, Chopari peers at the monitor double-checking, and the professor smiles from behind.
+
+Mood: curious, warm, focused teamwork.
+
+All characters are adults (women in their twenties unless stated) with adult faces and adult proportions of about 7 heads tall (horizontally longer eyes, a defined nose); never childlike. The professor is an adult man.
+Broadcast-safe, general TV level: natural adult body shapes and fitted everyday clothing are fine, in any pose or camera angle; no nudity, no underwear or lingerie, no see-through clothing, nothing explicit.
+No school uniforms or school clothing.
+Not resembling any real person or famous character; no text, letters, numbers or logos in the image.
+```
