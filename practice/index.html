@@ -10,7 +10,7 @@
 .ctl .box.env{border-left:4px solid #1D9E75}.ctl .box.me{border-left:4px solid #257de0}
 .ctl label{display:flex;justify-content:space-between;font-size:14px;font-weight:600}
 .ctl input[type=range]{width:100%}
-.seg{display:flex;gap:6px;margin-top:6px}.seg button{flex:1}
+.seg{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}.seg button{flex:1;min-width:52px}
 button{font:inherit;font-size:14px;padding:6px 12px;border:1px solid var(--line);background:#fff;border-radius:8px;cursor:pointer}
 button.on{border-color:#257de0;color:#257de0;font-weight:600}
 .score{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
@@ -24,11 +24,46 @@ button.on{border-color:#257de0;color:#257de0;font-weight:600}
 .mis{border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:14px 0}
 .mis li{margin:6px 0}.mis .ok{color:#0F6E56;font-weight:600}.mis .wait{color:var(--ink3)}
 .wrapup{border:1px solid #f0c8a8;background:#fffaf5;border-radius:12px;padding:12px 16px;margin:18px 0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:18px 0 6px;position:sticky;top:68px;background:#fff;padding:8px 0;z-index:5;border-bottom:1px solid var(--line)}
+.tabs a{font-size:14px;padding:7px 12px;border:1px solid var(--line);border-radius:8px;text-decoration:none;color:var(--ink)}.tabs a.on{border-color:#257de0;color:#257de0;font-weight:600;background:#f3f8fe}
+.tab{display:none}.tab.on{display:block}.tab h2{margin:18px 0 6px}
+.quiz{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.fb{font-size:14px;margin:4px 0}
 </style></head><body>
 <header class="top"><div class="in"><b>제로부터 시작하는 경사하강법</b><nav><a href="../index.html">처음</a><a href="../textbook.html">친절한 기본서</a><a href="../dialogue.html">연구소 식구들의 대화</a><a href="index.html" class="on">실전 연습장</a></nav></div></header>
 <div class="pw">
 <figure class="cover"><img src="../images/scene_practice.webp" alt="시아가 조작판의 슬라이더를 움직이고, 화면의 점들이 곡선 바닥 깃발에 도착한다. 하루는 엄지를 세우고 주판봇은 두 팔을 들며, 초파리는 기록판으로 다시 확인하고 박사는 웃는다." width="1600" height="900"></figure><section class="hero"><div class="eyebrow">마지막 장</div><h1>실전 연습장 — 물고기 저울 연구실</h1>
-<p>배운 것을 직접 운영해 봅니다. 물고기 12마리 데이터로 "무게 = 길이<sup>n</sup>"의 n을 경사하강법으로 찾습니다. 학습률·배치·에포크를 바꿔 가며 세 가지 미션을 통과해 보세요.</p></section>
+<p>배운 것을 직접 운영해 봅니다. 장면 네 곳을 차례로 돌며 calibration, 학습률, 배치·에포크, 계산량을 직접 조작하고 미션을 통과해 보세요. 미션은 직접 조작한 뒤에만 「통과」로 바뀝니다.</p></section>
+<nav class="tabs" aria-label="장면"><a href="#calib" data-t="calib">① 계수 점검실</a><a href="#lr" data-t="lr">② 학습률 실험대</a><a href="#scale" data-t="scale">③ 물고기 저울 연구실</a><a href="#batch" data-t="batch">④ 배치 계산실</a></nav>
+<section class="tab" id="t-calib"><h2>① 계수 점검실 — 이미 구한 계수가 정말 바닥인가</h2>
+<div class="sit"><b>상황</b> — 회귀 모델이 훈련 데이터 1,241마리로 계수 5개를 구했습니다. 계수 5개를 같은 비율 δ로 바꿔 넣어 보며, 훈련 데이터와 테스트 데이터에서 cost가 가장 작은 자리를 찾아 보세요. (원 보고서 02절의 실제 값, 1~6장)</div>
+<div class="ctl"><div class="box env"><label>데이터 (환경)</label><p style="margin:6px 0 0;font-size:14px;color:var(--ink2)">훈련 1,241마리 · 테스트 313마리 · 절편은 그대로</p></div>
+<div class="box me"><label for="cd">변화 비율 δ <span id="cdV"></span></label><input type="range" id="cd" min="-10" max="10" step="1" value="5"></div></div>
+<div class="score"><div id="cS1"><div class="k">훈련 데이터 cost</div><div class="v" id="cTr"></div></div><div id="cS2"><div class="k">테스트 데이터 cost</div><div class="v" id="cTe"></div></div><div><div class="k">계수에 곱하는 수</div><div class="v" id="cM"></div></div><div><div class="k">Length1 계수</div><div class="v" id="cL1"></div></div></div>
+<div class="charts"><figure><figcaption>δ에 따른 cost (파랑 = 훈련, 주황 = 테스트, 세로 점선 = 지금 δ)</figcaption><svg id="cg" viewBox="0 0 420 260" width="100%" role="img" aria-label="δ에 따른 훈련·테스트 cost 곡선"></svg></figure></div>
+<div class="lines" id="cLines"></div>
+<div class="mis"><b>미션</b><ol>
+<li id="c1">훈련 데이터 cost가 가장 작은 δ 찾기 <span class="wait">— 아직</span></li>
+<li id="c2">테스트 데이터 cost가 가장 작은 δ(1% 단위) 찾기 <span class="wait">— 아직</span></li>
+<li id="c3">판단하기: 테스트 데이터의 바닥으로 계수를 바꿔 최종 모델로 써도 될까? <span class="wait">— 아직</span>
+<div class="quiz"><button data-q="y">예, 테스트에서 가장 좋으니 바꾼다</button><button data-q="n">아니요, 테스트 데이터는 점검에만 쓴다</button></div><div class="fb" id="cFb"></div></li></ol></div>
+<p>배운 곳 다시 보기: <a href="../textbook.html#ch2">기본서 2장</a> · <a href="../textbook.html#ch4">4장</a> · <a href="../dialogue.html#ch2">대화 2장</a></p>
+</section>
+<section class="tab" id="t-lr"><h2>② 학습률 실험대 — 물고기 3마리로 n 찾기</h2>
+<div class="sit"><b>상황</b> — 물고기 3마리(길이 1, 2, 3 / 무게 1, 9, 26)로 "무게 = 길이<sup>n</sup>"의 n을 찾습니다. 출발 n = 2, 답은 약 <b>2.973</b>입니다. 매번 3마리를 모두 보고 n을 고칩니다. 학습률과 고치는 횟수를 정해 보세요. (10~14장)</div>
+<div class="ctl"><div class="box me"><label>학습률</label><div class="seg" id="lrSeg"></div></div>
+<div class="box me"><label for="lk">고치는 횟수 <span id="lkV"></span></label><input type="range" id="lk" min="1" max="20" step="1" value="5"></div></div>
+<div class="score"><div id="lS1"><div class="k">마지막 n</div><div class="v" id="lN"></div></div><div id="lS2"><div class="k">답까지 거리</div><div class="v" id="lD"></div></div><div><div class="k">cost</div><div class="v" id="lC"></div></div><div><div class="k">답을 지나친 횟수</div><div class="v" id="lX"></div></div></div>
+<div class="charts"><figure><figcaption>고친 횟수에 따른 n (점선 = 답 2.973)</figcaption><svg id="lg" viewBox="0 0 420 260" width="100%" role="img" aria-label="고친 횟수에 따른 n"></svg></figure>
+<figure><figcaption>고친 과정 (처음 8번)</figcaption><div id="lTab" style="font-size:13px;overflow-x:auto"></div></figure></div>
+<div class="lines" id="lLines"></div>
+<div class="mis"><b>미션</b><ol>
+<li id="l1">7번 이하로 고쳐서 n을 답 ±0.01 안에 도착시키기 <span class="wait">— 아직</span></li>
+<li id="l2">발산하지 않으면서 답을 3번 이상 지나쳤다 돌아오는 학습률 찾기 <span class="wait">— 아직</span></li>
+<li id="l3">20번을 고쳐도 답에서 0.4 넘게 떨어져 있는 학습률 찾기 (너무 작은 학습률) <span class="wait">— 아직</span></li></ol></div>
+<p>배운 곳 다시 보기: <a href="../textbook.html#ch10">기본서 10장 기울기</a> · <a href="../textbook.html#ch14">14장 학습률</a> · <a href="../dialogue.html#ch14">대화 14장</a></p>
+</section>
+<section class="tab" id="t-scale"><h2>③ 물고기 저울 연구실 — 학습률·배치·에포크 함께 정하기</h2>
+
 <div class="sit"><b>상황</b> — 연구실 저울이 고장 나서, 길이만 재고 무게를 추정해야 합니다. 답(cost가 가장 작은 n)은 약 <b>3.013</b>입니다. 출발 n은 2입니다. 여러분이 정하는 것은 학습률, 배치 크기, 에포크 수입니다.</div>
 <div class="ctl">
 <div class="box env"><label>데이터 (환경)</label><p style="margin:6px 0 0;font-size:14px;color:var(--ink2)">물고기 12마리, 길이 1.1~2.9, 순서는 고정(섞지 않음)</p></div>
@@ -51,8 +86,25 @@ button.on{border-color:#257de0;color:#257de0;font-weight:600}
 <li id="m1">배치 12(전부)로, 에포크 10 이하에서 n을 답 ±0.02 안에 도착시키기 <span class="wait">— 아직</span></li>
 <li id="m2">학습률을 키워서 n이 답을 지나쳤다 돌아오기를 4번 이상 반복하는 모습 관찰하기 <span class="wait">— 아직</span></li>
 <li id="m3">배치를 4로 바꿔도 답 ±0.02 안에 도착하는 설정 찾기 <span class="wait">— 아직</span></li></ol></div>
-<div class="wrapup"><b>함께 생각해 보기</b> — 배치 1로 바꾸면 같은 학습률에서도 답에서 멀리 멈추는 경우가 있습니다(예: 학습률 0.002, 배치 1이면 약 3.065). 왜 그럴까요? 물고기 한 마리의 기울기는 평균보다 훨씬 들쭉날쭉하기 때문입니다(17장). 이 연습장의 숫자는 교육용 예시이며, 데이터 12마리·순서 고정이라는 단순한 가정 위에서 계산했습니다.</div>
-<p>배운 곳 다시 보기: <a href="../textbook.html">기본서 14장 학습률 · 17장 배치와 에포크</a> · <a href="../dialogue.html">대화 버전 같은 장</a></p>
+<p>배운 곳 다시 보기: <a href="../textbook.html#ch14">기본서 14장 학습률</a> · <a href="../textbook.html#ch17">17장 배치와 에포크</a> · <a href="../dialogue.html#ch17">대화 17장</a></p>
+</section>
+<section class="tab" id="t-batch"><h2>④ 배치 계산실 — 몇 번 고치고, 메모리에 들어가나</h2>
+<div class="sit"><b>상황</b> — 데이터 수, 모델, 배치 크기, 에포크를 정하면 n(파라미터)을 몇 번 고치는지와 한 묶음이 메모리를 얼마나 쓰는지 계산합니다. GPU 메모리는 24 GB로 둡니다. 사진 신경망의 메모리는 18장의 값(128장에 약 13 GB)에 비례한다고 단순하게 봤습니다. (16~18장)</div>
+<div class="ctl"><div class="box env"><label>데이터 수 (환경)</label><div class="seg" id="bN"><button data-v="1241" class="on">1,241</button><button data-v="10000">10,000</button><button data-v="100000">100,000</button></div></div>
+<div class="box env"><label>모델 (환경)</label><div class="seg" id="bM"><button data-v="fish" class="on">물고기 회귀</button><button data-v="photo">사진 신경망</button></div></div>
+<div class="box me"><label>배치 크기</label><div class="seg" id="bB"><button data-v="1">1</button><button data-v="8">8</button><button data-v="32" class="on">32</button><button data-v="128">128</button><button data-v="256">256</button><button data-v="0">전부</button></div></div>
+<div class="box me"><label for="bE">에포크 <span id="bEV"></span></label><input type="range" id="bE" min="1" max="20" step="1" value="5"></div></div>
+<div class="score"><div><div class="k">1에포크에 고치는 횟수</div><div class="v" id="bU"></div></div><div><div class="k">전체 고친 횟수</div><div class="v" id="bT"></div></div><div id="bS3"><div class="k">한 묶음 메모리</div><div class="v" id="bMem"></div></div><div id="bS4"><div class="k">24 GB에 들어가나</div><div class="v" id="bFit"></div></div></div>
+<div class="lines" id="bLines"></div>
+<div class="mis"><b>미션</b><ol>
+<li id="b1">사진 신경망, 데이터 1,241장에서 24 GB에 들어가는 가장 큰 배치 고르기 <span class="wait">— 아직</span></li>
+<li id="b2">물고기 회귀, 데이터 1,241마리, 에포크 10 이하로 n을 1,000번 이상 고치는 설정 찾기 <span class="wait">— 아직</span></li>
+<li id="b3">사진 신경망, 데이터 100,000장에서 메모리에 들어가면서 1에포크에 고치는 횟수가 1,000번 이하인 배치 찾기 <span class="wait">— 아직</span></li></ol></div>
+<p>배운 곳 다시 보기: <a href="../textbook.html#ch17">기본서 17장 배치와 에포크</a> · <a href="../textbook.html#ch18">18장 계산량</a> · <a href="../dialogue.html#ch18">대화 18장</a></p>
+</section>
+<div class="wrapup"><b>함께 생각해 보기</b> — 네 장면이 함께 묻는 질문: 「설정을 바꾸면 결과가 달라진다. 그렇다면 어떤 결과를 믿을까?」 ① 계수 점검실에서는 테스트 데이터로 고르지 않는 이유를, ② ③에서는 학습률·배치에 따라 같은 답에 도착하는지를, ④에서는 메모리 때문에 고를 수 있는 배치가 정해진다는 것을 확인했습니다.<br><br> — 배치 1로 바꾸면 같은 학습률에서도 답에서 멀리 멈추는 경우가 있습니다(예: 학습률 0.002, 배치 1이면 약 3.065). 왜 그럴까요? 물고기 한 마리의 기울기는 평균보다 훨씬 들쭉날쭉하기 때문입니다(17장). 이 연습장의 숫자는 교육용 예시이며, 데이터 12마리·순서 고정이라는 단순한 가정 위에서 계산했습니다.</div>
+
+
 </div>
 <footer>글 · 안상선 (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">소개</a>) · (주)M-Robo 대표<br><small>캐릭터 그림: <a href="https://adminmrobo.github.io/fruitfly-lab-expressions/">Fruit Fly Lab · Expression Library</a></small></footer>
 <script>
@@ -88,10 +140,73 @@ const L1=[['박사','#444444',blew?'doctor_E04':near?'doctor_E16':'doctor_E07',b
 ['주판봇','#378ADD','jupanbot_E16',st.eta>=.005?'학습률을 크게 하면 무조건 빨리 도착할 거야!':'에포크만 늘리면 결국 다 도착하겠지!']];
 document.getElementById('lines').innerHTML=L1.map(([w,c,img,t])=>`<div class="say${['주판봇','초파리','박사'].includes(w)?' right':''}"><img class="av" src="../images/chars/${img}.webp" alt="${w}" width="40" height="40" style="border-color:${c}"><div class="bub"><div class="who" style="color:${c}">${w}</div><p>${t}</p></div></div>`).join('');
 if(touched){if(st.B===12&&st.ep<=10&&near)done.m1=true;if(osc&&!blew)done.m2=true;if(st.B===4&&near)done.m3=true}
-['m1','m2','m3'].forEach(k=>{const s=document.querySelector('#'+k+' span');s.className=done[k]?'ok':'wait';s.textContent=done[k]?'— 통과':'— 아직'});
+['m1','m2','m3'].forEach(k=>{const s=document.querySelector('#'+k+' > span');s.className=done[k]?'ok':'wait';s.textContent=done[k]?'— 통과':'— 아직'});
 document.getElementById('etaV').textContent=st.eta;document.getElementById('epV').textContent=st.ep}
 document.getElementById('eta').addEventListener('input',e=>{st.eta=+e.target.value;touched=true;plot()});
 document.getElementById('ep').addEventListener('input',e=>{st.ep=+e.target.value;touched=true;plot()});
-document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{st.B=+b.dataset.b;touched=true;document.querySelectorAll('.seg button').forEach(x=>x.classList.toggle('on',x===b));plot()});
+document.querySelectorAll('#t-scale .seg button').forEach(b=>b.onclick=()=>{st.B=+b.dataset.b;touched=true;document.querySelectorAll('#t-scale .seg button').forEach(x=>x.classList.toggle('on',x===b));plot()});
 plot();
-</script></body></html>
+</script>
+<script>
+(function(){
+const say=(id,arr)=>{document.getElementById(id).innerHTML=arr.map(([w,c,img,t])=>`<div class="say${['주판봇','초파리','박사'].includes(w)?' right':''}"><img class="av" src="../images/chars/${img}.webp" alt="${w}" width="40" height="40" style="border-color:${c}"><div class="bub"><div class="who" style="color:${c}">${w}</div><p>${t}</p></div></div>`).join('')};
+const mark=(id,ok)=>{const s=document.querySelector('#'+id+' > span');s.className=ok?'ok':'wait';s.textContent=ok?'— 통과':'— 아직'};
+const ko=(v,d=0)=>Number(v).toLocaleString('ko-KR',{minimumFractionDigits:d,maximumFractionDigits:d});
+const D='#444444',H='#1D9E75',F='#D85A30',J='#378ADD';
+/* ① 계수 점검실 */
+const tr=d=>94886.39*d*d+14680.30,te=d=>91340.5*d*d+3836.30*d+16148.22;let cT=false,cQ=null;const cDone={c1:0,c2:0,c3:0};
+function calib(){const k=+document.getElementById('cd').value,d=k/100;
+ document.getElementById('cdV').textContent=(k>0?'+':'')+k+'%';document.getElementById('cTr').textContent=ko(tr(d),2);document.getElementById('cTe').textContent=ko(te(d),2);
+ document.getElementById('cM').textContent='× '+(1+d).toFixed(2);document.getElementById('cL1').textContent=(604.58*(1+d)).toFixed(2);
+ document.getElementById('cS1').className=k===0?'good':'';document.getElementById('cS2').className=k===-2?'good':'';
+ const sx=v=>40+(v+0.1)/0.2*370,sy=v=>230-(v-14300)/(17600-14300)*210;let a='',b='';for(let i=-10;i<=10;i++){a+=(i>-10?'L':'M')+sx(i/100).toFixed(1)+' '+sy(tr(i/100)).toFixed(1);b+=(i>-10?'L':'M')+sx(i/100).toFixed(1)+' '+sy(te(i/100)).toFixed(1)}
+ let ax='';for(let i=-10;i<=10;i+=5)ax+=`<text x="${sx(i/100)}" y="248" font-size="11" text-anchor="middle" fill="#57606a">${i>0?'+':''}${i}%</text>`;
+ document.getElementById('cg').innerHTML=`<line x1="40" y1="230" x2="410" y2="230" stroke="#c2c2c2"/><line x1="40" y1="20" x2="40" y2="230" stroke="#c2c2c2"/>${ax}<path d="${a}" fill="none" stroke="#257de0" stroke-width="2"/><path d="${b}" fill="none" stroke="#f47230" stroke-width="2"/><line x1="${sx(d)}" y1="20" x2="${sx(d)}" y2="230" stroke="#57606a" stroke-dasharray="4 4"/><circle cx="${sx(d)}" cy="${sy(tr(d))}" r="5" fill="#257de0"/><circle cx="${sx(d)}" cy="${sy(te(d))}" r="5" fill="#f47230"/>`;
+ say('cLines',[['박사',D,k===0?'doctor_E16':'doctor_E07',k===0?'처음 구한 계수 그대로예요. 훈련 데이터에서는 여기가 바닥이에요.':'δ = '+(k>0?'+':'')+k+'%에서 훈련 cost는 처음보다 '+ko(tr(d)-tr(0))+' 커졌어요. 훈련 데이터의 바닥은 어디일까요?'],
+  ['하루',H,'haru_E10','지금 훈련 '+ko(tr(d))+', 테스트 '+ko(te(d))+'이에요. 테스트는 '+(k===-2?'지금이 가장 낮아요.':'−2% 근처가 더 낮아요.')],
+  ['초파리',F,'fruitfly_E09','테스트 바닥이 0%가 아니라는 건, 모델이 훈련 데이터에 살짝 더 맞춰졌다는 뜻이야.'],
+  ['주판봇',J,'jupanbot_E16','그럼 테스트 바닥으로 계수를 바꾸면 끝이지!']]);
+ if(cT){if(k===0)cDone.c1=1;if(k===-2)cDone.c2=1}cDone.c3=cQ==='n'?1:0;['c1','c2','c3'].forEach(i=>mark(i,cDone[i]))}
+document.getElementById('cd').oninput=()=>{cT=true;calib()};
+document.querySelectorAll('#c3 .quiz button').forEach(b=>b.onclick=()=>{cQ=b.dataset.q;document.querySelectorAll('#c3 .quiz button').forEach(x=>x.classList.toggle('on',x===b));
+ document.getElementById('cFb').textContent=cQ==='n'?'맞아요. 테스트 데이터로 고르면 테스트가 더 이상 처음 보는 데이터가 아니에요. 고치려면 검증 데이터를 따로 씁니다(2장 AI 판단 코너).':'다시 생각해 봐요. 테스트 데이터를 보고 계수를 고르면, 테스트 cost는 더 이상 처음 보는 데이터에서의 성능이 아니에요.';calib()});
+/* ② 학습률 실험대 */
+const L3=[1,2,3],W3=[1,9,26],A3=2.9732;const g3=n=>L3.reduce((s,x,i)=>s+2*(Math.pow(x,n)-W3[i])*Math.pow(x,n)*Math.log(x),0)/3,c3=n=>L3.reduce((s,x,i)=>s+(Math.pow(x,n)-W3[i])**2,0)/3;
+const ETAS=[0.0002,0.0005,0.001,0.002,0.003,0.004,0.005,0.006,0.008];let lst={eta:0.001,k:5},lT=false;const lDone={l1:0,l2:0,l3:0};
+document.getElementById('lrSeg').innerHTML=ETAS.map(e=>`<button data-v="${e}"${e===0.001?' class="on"':''}>${e}</button>`).join('');
+function lr(){const p=[2];let n=2,blew=false;for(let i=0;i<lst.k;i++){n-=lst.eta*g3(n);if(!isFinite(n)||n<0||n>6){blew=true;break}p.push(n)}
+ let cross=0;for(let i=1;i<p.length;i++)if((p[i]-A3)*(p[i-1]-A3)<0)cross++;
+ const last=p[p.length-1],dd=Math.abs(last-A3);
+ document.getElementById('lkV').textContent=lst.k+'번';document.getElementById('lN').textContent=blew?'발산':last.toFixed(3);document.getElementById('lD').textContent=blew?'—':dd.toFixed(3);
+ document.getElementById('lC').textContent=blew?'—':c3(last).toFixed(2);document.getElementById('lX').textContent=cross+'번';
+ document.getElementById('lS1').className=document.getElementById('lS2').className=blew?'bad':dd<0.01?'good':'';
+ const K=20,ux=i=>40+i/K*370,uy=v=>230-(Math.max(1.3,Math.min(v,3.5))-1.3)/2.2*210;let pa='';p.forEach((v,i)=>pa+=(i?'L':'M')+ux(i).toFixed(1)+' '+uy(v).toFixed(1));
+ document.getElementById('lg').innerHTML=`<line x1="40" y1="230" x2="410" y2="230" stroke="#c2c2c2"/><line x1="40" y1="20" x2="40" y2="230" stroke="#c2c2c2"/><line x1="40" y1="${uy(A3)}" x2="410" y2="${uy(A3)}" stroke="#57606a" stroke-dasharray="4 4"/>`+[1.5,2,2.5,3,3.5].map(v=>`<text x="34" y="${uy(v)+4}" font-size="11" text-anchor="end" fill="#57606a">${v}</text>`).join('')+[0,5,10,15,20].map(v=>`<text x="${ux(v)}" y="248" font-size="11" text-anchor="middle" fill="#57606a">${v}</text>`).join('')+`<path d="${pa}" fill="none" stroke="#f47230" stroke-width="2"/>`+p.map((v,i)=>`<circle cx="${ux(i)}" cy="${uy(v)}" r="3" fill="#f47230"/>`).join('');
+ let tb='<table><thead><tr><th>번째</th><th>n</th><th>기울기</th><th>바뀐 양</th></tr></thead><tbody>';for(let i=0;i<Math.min(8,p.length-1);i++){const gg=g3(p[i]);tb+=`<tr><td>${i+1}</td><td>${p[i].toFixed(3)}</td><td>${gg.toFixed(1)}</td><td>${(-lst.eta*gg>0?'+':'')+(-lst.eta*gg).toFixed(3)}</td></tr>`}document.getElementById('lTab').innerHTML=tb+'</tbody></table>';
+ say('lLines',[['박사',D,blew?'doctor_E04':dd<0.01?'doctor_E16':'doctor_E07',blew?'n이 끝없이 멀어졌어요. 학습률이 너무 커요.':cross>=3?'답을 여러 번 지나쳤어요. 바닥 양옆을 오가는 모습이죠. 학습률이 큰 편이에요.':dd<0.01?'답에 도착했어요. 몇 번 만에 도착했는지도 보세요.':'아직 답에서 '+dd.toFixed(3)+' 떨어져 있어요. 학습률이나 횟수를 바꿔 볼까요?'],
+  ['하루',H,'haru_E10','새 n = 지금 n − '+lst.eta+' × 기울기를 '+(p.length-1)+'번 했어요.'],
+  ['초파리',F,'fruitfly_E09','오른쪽 표의 「바뀐 양」을 봐. 기울기가 커도 학습률이 작으면 조금만 움직여.'],
+  ['주판봇',J,'jupanbot_E16',lst.eta>=0.005?'학습률이 클수록 빨리 도착하는 거 아니야?':'횟수만 늘리면 결국 도착하겠지!']]);
+ if(lT){if(!blew&&dd<0.01&&lst.k<=7)lDone.l1=1;if(!blew&&cross>=3)lDone.l2=1;if(!blew&&lst.k===20&&dd>0.4)lDone.l3=1}['l1','l2','l3'].forEach(i=>mark(i,lDone[i]))}
+document.querySelectorAll('#lrSeg button').forEach(b=>b.onclick=()=>{lst.eta=+b.dataset.v;lT=true;document.querySelectorAll('#lrSeg button').forEach(x=>x.classList.toggle('on',x===b));lr()});
+document.getElementById('lk').oninput=e=>{lst.k=+e.target.value;lT=true;lr()};
+/* ④ 배치 계산실 */
+let bs={N:1241,M:'fish',B:32,E:5},bT=false;const bDone={b1:0,b2:0,b3:0};
+function seg(id,key,num){document.querySelectorAll('#'+id+' button').forEach(b=>b.onclick=()=>{bs[key]=num?+b.dataset.v:b.dataset.v;bT=true;document.querySelectorAll('#'+id+' button').forEach(x=>x.classList.toggle('on',x===b));batch()})}
+function batch(){const B=bs.B===0?bs.N:Math.min(bs.B,bs.N),U=Math.ceil(bs.N/B),T=U*bs.E,mem=bs.M==='photo'?13/128*B:0.00001*B,fit=mem<=24;
+ document.getElementById('bEV').textContent=bs.E;document.getElementById('bU').textContent=ko(U)+'번';document.getElementById('bT').textContent=ko(T)+'번';
+ document.getElementById('bMem').textContent=bs.M==='photo'?ko(mem,1)+' GB':'아주 적음';document.getElementById('bFit').textContent=fit?'들어감':'안 들어감';
+ document.getElementById('bS3').className=document.getElementById('bS4').className=fit?'good':'bad';
+ say('bLines',[['박사',D,fit?'doctor_E07':'doctor_E04',fit?'1에포크에 '+ko(U)+'번, '+bs.E+'에포크면 '+ko(T)+'번 고쳐요. 배치가 작을수록 자주 고치지만 한 번은 들쭉날쭉해요.':'한 묶음이 '+ko(mem,1)+' GB라 24 GB에 들어가지 않아요. 배치를 줄여야 해요.'],
+  ['하루',H,'haru_E10','데이터 '+ko(bs.N)+'개 ÷ 배치 '+ko(B)+' = '+(bs.N/B).toFixed(1)+' → 올려서 '+ko(U)+'번이에요.'],
+  ['초파리',F,'fruitfly_E09',bs.M==='photo'?'사진 모델은 중간 계산값이 커서 배치를 키우면 메모리가 같이 늘어나.':'물고기 회귀는 값이 5개라 메모리 걱정은 거의 없어. 대신 고치는 횟수를 봐.'],
+  ['주판봇',J,'jupanbot_E16','전부 한 번에 넣으면 제일 정확하니까 무조건 「전부」지!']]);
+ if(bT){if(bs.M==='photo'&&bs.N===1241&&bs.B===128)bDone.b1=1;if(bs.M==='fish'&&bs.N===1241&&bs.E<=10&&T>=1000)bDone.b2=1;if(bs.M==='photo'&&bs.N===100000&&fit&&U<=1000)bDone.b3=1}['b1','b2','b3'].forEach(i=>mark(i,bDone[i]))}
+seg('bN','N',true);seg('bM','M',false);seg('bB','B',true);document.getElementById('bE').oninput=e=>{bs.E=+e.target.value;bT=true;batch()};
+calib();lr();batch();
+/* 탭 */
+function show(){const t=(location.hash||'#calib').slice(1),ok=['calib','lr','scale','batch'].includes(t)?t:'calib';document.querySelectorAll('.tab').forEach(s=>s.classList.toggle('on',s.id==='t-'+ok));document.querySelectorAll('.tabs a').forEach(a=>a.classList.toggle('on',a.dataset.t===ok))}
+addEventListener('hashchange',show);show();
+})();
+</script>
+</body></html>

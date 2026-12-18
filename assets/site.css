@@ -56,3 +56,10 @@ footer{border-top:1px solid var(--line);margin-top:60px;padding:24px 20px;text-a
 
 .cover{margin:0 0 20px}.cover img,.scene img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line)}
 .scene{margin:12px 0 28px}
+
+details.ans{border:1px solid #cfe3d6;background:#f6fbf8;border-radius:var(--radius);margin:10px 0 18px;max-width:760px}
+details.ans summary{cursor:pointer;padding:8px 14px;font-size:14px;color:#1a7f4b;font-weight:600}
+details.ans p{margin:0 14px 12px}
+blockquote.rest{border-left:4px solid #9fd3b5;background:#f6fbf8}
+h2 a.alt{font-size:13px;font-weight:500;margin-left:10px;white-space:nowrap;color:var(--ink2)}
+.anc{display:block;position:relative;top:-70px;visibility:hidden}

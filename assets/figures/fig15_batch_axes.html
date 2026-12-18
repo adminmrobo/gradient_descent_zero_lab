@@ -9,7 +9,7 @@
 <tr><td>1마리씩</td><td>1,241</td><td>124,100</td><td>아니오</td></tr>
 <tr><td>32마리씩</td><td>39 (1,241 ÷ 32 = 38.8 → 올림)</td><td>3,900</td><td>아니오</td></tr>
 <tr><td>1,241마리 전부</td><td>1</td><td>100</td><td>예</td></tr></tbody></table>
-<p class="note">곡선은 원 보고서가 브라우저에서 재현한 방식(같은 계산 규칙, 섞는 순서 50번)으로 다시 계산한 교육용 그림입니다. 세로축은 cost를 10배 단위로 줄인 눈금입니다.</p>
+<p class="note">곡선은 원 보고서가 브라우저에서 쓴 재현 방식(같은 계산 규칙, 섞는 순서 50번)으로 다시 계산한 교육용 그림이라, 원 노트북 출력과 조금 다릅니다. 예: 32마리씩 1에포크 뒤 cost는 노트북 45,150, 이 그림 46,935. 노트북의 실제 값은 원 보고서 03절 3-2 표에 있습니다. 세로축은 10배 단위 눈금입니다.</p>
 <script src="../vendor/chart.umd.js"></script><script src="common.js"></script><script>
 const LR=14680.30,LAM=[8.2,1.45,.85,.002,.0012,2.0],E0=[92401,1300,700,300,185,143649],N=1241;
 function mb(seed){let a=seed>>>0;return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}

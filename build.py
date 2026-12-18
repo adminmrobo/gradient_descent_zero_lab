@@ -89,6 +89,11 @@ def postprocess(h, dialogue):
     # 코드 블록은 접기 상자로
     h = re.sub(r'(<pre><code[^>]*>.*?</code></pre>)',
                r'<details class="code"><summary>파이썬 코드로 보면 (몰라도 됩니다)</summary>\1</details>', h, flags=re.S)
+    # 확인 질문 답 → 접는 상자
+    h = re.sub(r'<blockquote>\s*<p><strong>답</strong>\s*(.*?)</p>\s*</blockquote>',
+               r'<details class="ans"><summary>답 보기</summary><p>\1</p></details>', h, flags=re.S)
+    # 쉬어 가도 괜찮아요 상자
+    h = re.sub(r'<blockquote>\s*<p><strong>쉬어 가도 괜찮아요</strong>', r'<blockquote class="rest"><p><strong>쉬어 가도 괜찮아요</strong>', h)
     # AI 판단 코너 상자
     h = re.sub(r'(<h3>AI 판단 코너</h3>)(.*?)(?=<h3>|<h2>|<hr|$)', r'<div class="ai">\1\2</div>', h, flags=re.S)
     if dialogue:
@@ -103,7 +108,7 @@ def postprocess(h, dialogue):
         h = re.sub(r'<p><strong>([^<]{1,4})</strong>: (.*?)</p>', bubble, h, flags=re.S)
     return h
 
-def slug_headings(h):
+def slug_headings(h, kind='textbook'):
     toc, n = [], [0]
     def rep(m):
         lvl, text = m.group(1), m.group(2)
@@ -111,8 +116,13 @@ def slug_headings(h):
         hid = f's{n[0]}'
         plain = re.sub('<[^>]+>', '', text)
         toc.append((lvl, hid, plain))
-        out = f'<h{lvl} id="{hid}">{text}</h{lvl}>'
         mm = re.match(r'(\d+)장\.', plain)
+        other, olabel = ('dialogue', '대화로 보기') if kind == 'textbook' else ('textbook', '기본서로 보기')
+        if lvl == '2' and mm:
+            text += f' <a class="alt" href="{other}.html#ch{mm.group(1)}">{olabel} →</a>'
+            out = f'<span id="ch{mm.group(1)}" class="anc"></span><h{lvl} id="{hid}">{text}</h{lvl}>'
+        else:
+            out = f'<h{lvl} id="{hid}">{text}</h{lvl}>'
         if lvl == '2' and mm and int(mm.group(1)) in SCENES:
             f, alt = SCENES[int(mm.group(1))]
             out += f'<figure class="scene"><img src="images/{f}.webp" alt="{alt}" width="1200" height="800" loading="lazy"></figure>'
@@ -127,7 +137,7 @@ def page(kind, files, title, desc, intro):
         md = preprocess(md)
         body += markdown.markdown(md, extensions=['tables', 'fenced_code'])
     body = postprocess(body, kind == 'dialogue')
-    body, toc = slug_headings(body)
+    body, toc = slug_headings(body, kind)
     toc_html = ''.join(
         f'<a class="{"part" if l == "1" else ""}" href="#{i}">{html.escape(t)}</a>' for l, i, t in toc)
     other = 'dialogue.html' if kind == 'textbook' else 'textbook.html'
@@ -144,6 +154,7 @@ def page(kind, files, title, desc, intro):
 <div class="pager"><a href="index.html">← 처음으로</a><a href="{other}">같은 내용을 {other_name} 버전으로 →</a></div>
 <div class="pager"><span></span><a href="practice/index.html">마지막 장 · 실전 연습장 →</a></div></main></div>
 <footer>{AUTHOR}<br><small>캐릭터 그림: <a href="https://adminmrobo.github.io/fruitfly-lab-expressions/">Fruit Fly Lab · Expression Library</a></small></footer>
+<script>(()=>{{let moved=false;addEventListener('wheel',()=>moved=true,{{once:true}});addEventListener('touchmove',()=>moved=true,{{once:true}});const go=()=>{{if(moved||!location.hash)return;const el=document.getElementById(location.hash.slice(1));if(el)el.scrollIntoView()}};addEventListener('load',()=>{{go();setTimeout(go,600);setTimeout(go,1500)}})}})();</script>
 <script>addEventListener('message',e=>{{const d=e.data;if(!d||!d.gdzFig)return;document.querySelectorAll('iframe[data-fig="'+d.gdzFig+'"]').forEach(f=>{{f.style.height=(d.h+4)+'px'}})}});</script>
 </body></html>'''
 

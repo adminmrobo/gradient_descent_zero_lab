@@ -178,3 +178,31 @@ Broadcast-safe, general TV level: natural adult body shapes and fitted everyday 
 No school uniforms or school clothing.
 Not resembling any real person or famous character; no text, letters, numbers or logos in the image.
 ```
+
+## 9. 한눈에 보기 8장면 — overview_8.webp (16:9, 4×2 장면)
+
+처음 화면 「한눈에 보기 — 경사하강법 8장면」에 들어갈 그림입니다. 받은 그림을 제가 8개로 잘라 카드마다 넣고, 한 줄 설명은 페이지 글자로 붙입니다. 그림 안에는 글자·숫자를 넣지 않습니다.
+
+참고 그림으로 올릴 것: 하루·시아·모아·박사·주판봇·초파리 기본 표정 6장(위 1번 표지와 같음) + 받은 표지 그림
+
+```text
+Create a 16:9 image divided into a clean grid of 8 equal panels, 4 across and 2 down, separated by thin white gutters, read left to right, top row then bottom row. Detailed high-resolution 16-bit RPG pixel art, drawn natively at 1600 pixels wide or more, with small, dense pixels so that faces, hands and props are finely detailed. Do not draw on a small grid and upscale it; no large blocky pixels. Same bright, tidy research lab in every panel, white and light-gray interior with blue and orange accents.
+
+Use the attached reference images and keep each character's design, hair, outfit and colors exactly: Haru (pink-and-blue hair in two buns, white lab coat over a lavender top), Sia (long straight black hair, black-and-white maid-style intern outfit), Moa (long light-brown hair with a white headpiece, brown maid-style intern outfit with a red bow), the professor (black-and-white swept hair, glasses, white lab coat, an adult man), Jupanbot (a small boxy robot with a green screen face, an abacus on its chest and tank treads), and Chopari (a fruit-fly researcher with big red eyes, a blue helmet-like head and a lab coat). Show humans as adult figures, mostly upper body to full body, consistent across panels.
+
+Panel 1: Haru measures a fish on a tray with a ruler while Sia writes on a clipboard; a digital scale stands beside them.
+Panel 2: Jupanbot holds up a blue card with a bar mark and Chopari holds an orange card with a slightly shorter bar, comparing them; the professor watches.
+Panel 3: Moa points at a chalkboard with three fish drawings and a line that curves upward, looking puzzled.
+Panel 4: Haru holds a short transparent ruler against a U-shaped curve on a whiteboard so it touches the curve at one point.
+Panel 5: Jupanbot nudges a small orange marker one short hop down the slope of a U-shaped curve on a whiteboard, toward the bottom.
+Panel 6: Three small U-shaped curves on a whiteboard: dots stopping high on the left, dots reaching a flag at the bottom, dots bouncing across the bottom; Haru points at the middle one.
+Panel 7: Rows of fish crates; Sia and Moa each put check stickers on two boards, Moa's board having many small checks; Chopari holds a stopwatch.
+Panel 8: The whole team cheers in front of a large screen where a trail of dots reaches a small orange flag at the bottom of a U-shaped curve.
+
+Mood: friendly, step-by-step, warm teamwork.
+
+All characters are adults (women in their twenties unless stated) with adult faces and adult proportions of about 7 heads tall (horizontally longer eyes, a defined nose); never childlike. The professor is an adult man.
+Broadcast-safe, general TV level: natural adult body shapes and fitted everyday clothing are fine, in any pose or camera angle; no nudity, no underwear or lingerie, no see-through clothing, nothing explicit.
+No school uniforms or school clothing.
+Not resembling any real person or famous character; no text, letters, numbers or logos in the image.
+```
