@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>15주차 기말 과제 2 — 특허로 보는 경사하강법 (스마트폰 플립 수명 예측 시스템)</title>
+<style>
+  @page {
+    size: A4;
+    margin: 15mm 15mm 15mm 15mm;
+  }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  body {
+    font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+    line-height: 1.55;
+    color: #1e293b;
+    background-color: #f8fafc;
+    padding: 20px;
+    font-size: 10.5pt;
+  }
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    background: #ffffff;
+    padding: 36px 44px;
+    border-radius: 10px;
+    box-shadow: 0 4px 20px rgba(15, 23, 42, 0.08);
+  }
+  header {
+    border-bottom: 3px solid #1e3a8a;
+    padding-bottom: 16px;
+    margin-bottom: 24px;
+  }
+  .badge {
+    display: inline-block;
+    background: #dbeafe;
+    color: #1e40af;
+    font-size: 9pt;
+    padding: 3px 10px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+  h1 {
+    font-size: 18pt;
+    color: #0f172a;
+    margin-bottom: 6px;
+    letter-spacing: -0.5px;
+  }
+  .meta-info {
+    font-size: 9.5pt;
+    color: #475569;
+  }
+  h2 {
+    font-size: 13.5pt;
+    color: #1e3a8a;
+    border-left: 4px solid #2563eb;
+    padding-left: 10px;
+    margin: 26px 0 12px 0;
+    background: #eff6ff;
+    padding-top: 6px;
+    padding-bottom: 6px;
+  }
+  h3 {
+    font-size: 11.5pt;
+    color: #0f172a;
+    margin: 18px 0 8px 0;
+    border-bottom: 1px solid #e2e8f0;
+    padding-bottom: 4px;
+  }
+  p {
+    margin-bottom: 10px;
+    text-align: justify;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0 18px 0;
+    font-size: 9.5pt;
+  }
+  th, td {
+    border: 1px solid #cbd5e1;
+    padding: 8px 10px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background-color: #f1f5f9;
+    color: #0f172a;
+    width: 18%;
+  }
+  .chart-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin: 16px 0;
+  }
+  .chart-card {
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 14px;
+    background: #ffffff;
+    text-align: center;
+  }
+  .chart-card.full {
+    grid-column: 1 / -1;
+  }
+  .chart-title {
+    font-size: 10pt;
+    color: #1e3a8a;
+    margin-bottom: 8px;
+  }
+  .chart-caption {
+    font-size: 8.5pt;
+    color: #64748b;
+    margin-top: 6px;
+  }
+  .qa-box {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    padding: 12px 15px;
+    margin-bottom: 12px;
+  }
+  .qa-q {
+    color: #0f172a;
+    margin-bottom: 6px;
+    font-size: 10pt;
+  }
+  .qa-a {
+    color: #334155;
+    font-size: 9.8pt;
+  }
+  .guide-note {
+    background: #fefce8;
+    border-left: 3px solid #eab308;
+    padding: 6px 10px;
+    font-size: 8.8pt;
+    color: #713f12;
+    margin-top: 6px;
+  }
+  .page-break {
+    page-break-before: always;
+    margin-top: 36px;
+    border-top: 2px dashed #cbd5e1;
+    padding-top: 24px;
+  }
+  .spec-item {
+    margin-bottom: 14px;
+  }
+  .spec-label {
+    display: inline-block;
+    background: #1e293b;
+    color: #ffffff;
+    font-size: 9.5pt;
+    padding: 2px 10px;
+    border-radius: 4px;
+    margin-bottom: 6px;
+  }
+  .claim-box {
+    border: 1px solid #cbd5e1;
+    background: #f8fafc;
+    padding: 14px;
+    border-radius: 6px;
+    margin-bottom: 10px;
+  }
+  ul, ol {
+    margin-left: 20px;
+    margin-bottom: 10px;
+  }
+  li {
+    margin-bottom: 4px;
+  }
+  svg {
+    max-width: 100%;
+    height: auto;
+  }
+  @media print {
+    body {
+      background: #ffffff;
+      padding: 0;
+    }
+    .container {
+      box-shadow: none;
+      padding: 0;
+      max-width: 100%;
+    }
+    .page-break {
+      border-top: none;
+      margin-top: 0;
+      padding-top: 0;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <header>
+    <span class="badge">기계학습 프로젝트 연구소 · 15주차 기말 과제 2 (제안서)</span>
+    <h1>특허로 보는 경사하강법: 폴더블 스마트폰 힌지·디스플레이 잔여 수명 예측 시스템</h1>
+    <div class="meta-info">
+      제출 양식: 과제 2 (1부 선행특허 분석 + 2부 비용 곡면·학습률 해석 + 3부 특허 출원 명세서 초안 및 도면/차트)
+    </div>
+  </header>
+
+  <!-- ==================== 1부 ==================== -->
+  <h2>1부. 관련 선행 특허 분석 (2쪽 이내)</h2>
+  <p>본 제안서는 경사하강법의 학습률 최적화 알고리즘을 다룬 선행특허 1(10-2610185)과 경사하강법 기반 불량률 비용 모델로 저장장치 수명을 예측하는 선행특허 2(10-2689776)를 분석하고, 이를 결합·발전시켜 폴더블 스마트폰 플립(Flip) 기기의 물리적 폴딩 수명 예측 기술로 확장한다.</p>
+
+  <h3>1. 선행특허 1: 배치 경사하강법의 학습률 조정 장치 및 방법</h3>
+  <table>
+    <tr>
+      <th>기본 정보</th>
+      <td>
+        • 출원번호: 10-2020-0054363 (등록번호: 10-2610185)<br>
+        • 출원인: 주식회사 하나금융티아이<br>
+        • 발명의 명칭: 배치 경사하강법의 학습률 조정 장치 및 방법<br>
+        • 출원일 / 등록여부: 2020년 05월 07일 / 등록 완료 (2023년 11월 30일)
+      </td>
+    </tr>
+    <tr>
+      <th>해결하려는 과제</th>
+      <td>종래 인공신경망 학습에서 학습률(Learning Rate) 설정과 스케줄링은 사람의 직관에 의존하거나 처음부터 끝까지 반복 학습하는 하이퍼파라미터 탐색이 필요하여 막대한 시간과 연산 자원이 소모되는 문제가 있었다.</td>
+    </tr>
+    <tr>
+      <th>해결 수단<br>(청구항 1 요약)</th>
+      <td>복수의 배치마다 가중치 업데이트 전후의 손실감소비율을 계산하여 손실감소비율이 감소하면 학습률을 높이고 증가하면 직전 학습률을 기본 학습률로 선택하는 학습률 탐색부와, 선택된 기본 학습률로 시작해 각 세대(epoch)의 손실감소비율 평균값 증감에 따라 학습률을 자동 조절하는 학습률 스케줄링부로 구성된다.</td>
+    </tr>
+    <tr>
+      <th>효과</th>
+      <td>단 한 번의 학습 과정 내에서 최적의 기본 학습률 탐색과 세대별 동적 스케줄링을 동시에 수행함으로써 학습률 탐색 시간을 대폭 단축하고 모델의 수렴 안정성과 예측 성능을 향상시킨다.</td>
+    </tr>
+    <tr>
+      <th>과제 1과의 연결</th>
+      <td>과제 1에서 실험한 학습률(η), 배치 크기(B), 에포크(Epoch), 그리고 비용 함수(MSE)의 감소 추이를 핵심 제어 변수로 활용한다. 특히 배치 단위 손실감소비율 비교는 지나치게 큰 학습률로 인한 발산을 방지하고, 세대 단위 스케줄링은 최적점 부근에서 정밀하게 수렴하도록 유도한다.</td>
+    </tr>
+  </table>
+
+  <h3>2. 선행특허 2: 경사하강법을 이용한 플래시 메모리 기반 저장 장치의 수명 예측 방법 및 시스템</h3>
+  <table>
+    <tr>
+      <th>기본 정보</th>
+      <td>
+        • 출원번호: 10-2022-0019052 (등록번호: 10-2689776)<br>
+        • 출원인: 백석대학교산학협력단<br>
+        • 발명의 명칭: 경사하강법을 이용한 플래시 메모리 기반 저장 장치의 수명 예측 방법 및 시스템<br>
+        • 출원일 / 등록여부: 2022년 02월 14일 / 등록 완료 (2024년 07월 25일)
+      </td>
+    </tr>
+    <tr>
+      <th>해결하려는 과제</th>
+      <td>기존 SSD 수명 예측은 제조사의 고정된 최대 쓰기 보증 횟수(DWPD)나 잔여 예비 블록 비율에만 의존하여, 보증 기간 이후 지수적으로 급증하는 실제 불량 발생 경향이나 사용 패턴별 예외 상황을 반영하지 못해 잔여 수명을 정확히 산출하기 어려웠다.</td>
+    </tr>
+    <tr>
+      <th>해결 수단<br>(청구항 1 요약)</th>
+      <td>다수의 샘플 메모리를 테스트해 처리 회차별 불량 개수와 최소·최대 비용 범위를 담은 비용 매트릭스를 구축하고, 실제 대상 메모리의 누적 처리 회차와 불량 개수로 산출한 비용을 비용 매트릭스와 대조하여 남은 회차 또는 가용 예비 블록 비율로 수명을 예측하되, 비용 범위를 벗어날 경우 회차와 비용을 반복 보정한다.</td>
+    </tr>
+    <tr>
+      <th>효과</th>
+      <td>고정 임계값 방식 대비 보증 횟수 이후에도 실제 물리적 열화 상태에 기반한 연장 사용 가능량(시뮬레이션 기준 약 13% 추가 활용)을 정밀하게 예측하고, 급격한 불량 증가 예외 상황에서도 동적 보정을 통해 예측 신뢰도를 높인다.</td>
+    </tr>
+    <tr>
+      <th>과제 1과의 연결</th>
+      <td>물고기의 길이·높이·두께 특성으로 무게(weight_g)를 예측하듯, 누적 처리 회차(x), 구간 발생 불량(r), 초기 불량(i)이라는 물리적 측정 특성을 입력받아 비용 함수 Cost(x) = w(r·x + i)로 열화 기울기를 모델링한다는 점에서 과제 1의 선형회귀 및 비용 함수 개념과 맞닿아 있다.</td>
+    </tr>
+  </table>
+
+  <!-- ==================== 2부 ==================== -->
+  <h2>2부. 제공된 그림 1~3 해석 및 차트 분석 (1쪽 이내)</h2>
+
+  <div class="chart-grid">
+    <!-- 그림 1 시각화 -->
+    <div class="chart-card">
+      <div class="chart-title">[시각화 분석 1] 표준화 모델의 3차원 비용 곡면 개념도 (그림 1 대응)</div>
+      <svg viewBox="0 0 360 210" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="bowlGrad" cx="50%" cy="55%" r="50%">
+            <stop offset="0%" stop-color="#2563eb" stop-opacity="0.25"/>
+            <stop offset="60%" stop-color="#60a5fa" stop-opacity="0.12"/>
+            <stop offset="100%" stop-color="#dbeafe" stop-opacity="0.05"/>
+          </radialGradient>
+        </defs>
+        <!-- 좌표축 -->
+        <line x1="40" y1="175" x2="320" y2="175" stroke="#94a3b8" stroke-width="1.2"/>
+        <line x1="60" y1="190" x2="60" y2="20" stroke="#94a3b8" stroke-width="1.2"/>
+        <text x="305" y="190" font-size="10" fill="#475569">w1 (Length3)</text>
+        <text x="20" y="25" font-size="10" fill="#475569">MSE</text>
+        <!-- 볼록 그릇 형태 곡면 -->
+        <path d="M 75 40 Q 190 245 305 40" fill="url(#bowlGrad)" stroke="#1d4ed8" stroke-width="2"/>
+        <ellipse cx="190" cy="40" rx="115" ry="18" fill="none" stroke="#93c5fd" stroke-width="1.2" stroke-dasharray="3,3"/>
+        <ellipse cx="190" cy="95" rx="75" ry="12" fill="none" stroke="#60a5fa" stroke-width="1.2"/>
+        <!-- 경사하강 경로 -->
+        <circle cx="95" cy="72" r="4" fill="#ef4444"/>
+        <text x="72" y="65" font-size="9" fill="#b91c1c">출발점 (0,0)</text>
+        <path d="M 95 72 L 122 108 L 152 131 L 176 140 L 190 142" fill="none" stroke="#ef4444" stroke-width="2" stroke-dasharray="4,2"/>
+        <circle cx="122" cy="108" r="3" fill="#ef4444"/>
+        <circle cx="152" cy="131" r="3" fill="#ef4444"/>
+        <circle cx="176" cy="140" r="3" fill="#ef4444"/>
+        <!-- 전역 최적점 -->
+        <polygon points="190,134 193,140 199,141 194,145 196,151 190,148 184,151 186,145 181,141 187,140" fill="#f59e0b" stroke="#b45309" stroke-width="0.8"/>
+        <text x="155" y="165" font-size="9.5" fill="#0f172a">전역 최적점 (기울기 = 0)</text>
+      </svg>
+      <div class="chart-caption">아래로 볼록한(Convex) 단일 최저점 구조와 경사하강 경로</div>
+    </div>
+
+    <!-- 그림 2 시각화 -->
+    <div class="chart-card">
+      <div class="chart-title">[시각화 분석 2] 전처리 및 상관관계별 등고선 비교 (그림 2 대응)</div>
+      <svg viewBox="0 0 360 210" xmlns="http://www.w3.org/2000/svg">
+        <!-- Case A -->
+        <rect x="8" y="12" width="108" height="175" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+        <text x="62" y="28" font-size="9.5" text-anchor="middle" fill="#1e3a8a">A. 표준화 전</text>
+        <ellipse cx="62" cy="105" rx="14" ry="58" fill="none" stroke="#64748b" stroke-width="1.2"/>
+        <ellipse cx="62" cy="105" rx="7" ry="30" fill="none" stroke="#64748b" stroke-width="1.2"/>
+        <polyline points="48,60 75,78 50,95 72,110 62,105" fill="none" stroke="#ef4444" stroke-width="1.5"/>
+        <text x="62" y="178" font-size="8.5" text-anchor="middle" fill="#475569">η=0.00354 (진동)</text>
+
+        <!-- Case B -->
+        <rect x="126" y="12" width="108" height="175" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+        <text x="180" y="28" font-size="9.5" text-anchor="middle" fill="#1e3a8a">B. 표준화 후</text>
+        <circle cx="180" cy="105" r="44" fill="none" stroke="#2563eb" stroke-width="1.2"/>
+        <circle cx="180" cy="105" r="24" fill="none" stroke="#2563eb" stroke-width="1.2"/>
+        <line x1="145" y1="70" x2="180" y2="105" stroke="#16a34a" stroke-width="2"/>
+        <circle cx="180" cy="105" r="3.5" fill="#f59e0b"/>
+        <text x="180" y="178" font-size="8.5" text-anchor="middle" fill="#475569">η=0.264 (직선 수렴)</text>
+
+        <!-- Case C -->
+        <rect x="244" y="12" width="108" height="175" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+        <text x="298" y="28" font-size="9.5" text-anchor="middle" fill="#1e3a8a">C. r=0.99 (협곡)</text>
+        <ellipse cx="298" cy="105" rx="46" ry="12" transform="rotate(-40 298 105)" fill="none" stroke="#9333ea" stroke-width="1.2"/>
+        <ellipse cx="298" cy="105" rx="28" ry="6" transform="rotate(-40 298 105)" fill="none" stroke="#9333ea" stroke-width="1.2"/>
+        <polyline points="268,78 278,96 286,102" fill="none" stroke="#ef4444" stroke-width="1.8"/>
+        <text x="298" y="178" font-size="8.5" text-anchor="middle" fill="#475569">100 에포크 미도달</text>
+      </svg>
+      <div class="chart-caption">척도 차이(A), 표준화 균형(B), 다중공선성 협곡(C)에 따른 수렴 경로 차이</div>
+    </div>
+
+    <!-- 그림 3 시각화 -->
+    <div class="chart-card full">
+      <div class="chart-title">[시각화 분석 3] 학습률(η) 크기에 따른 학습 곡선 비교 (그림 3 대응)</div>
+      <svg viewBox="0 0 720 190" xmlns="http://www.w3.org/2000/svg">
+        <line x1="60" y1="155" x2="680" y2="155" stroke="#64748b" stroke-width="1.5"/>
+        <line x1="60" y1="155" x2="60" y2="20" stroke="#64748b" stroke-width="1.5"/>
+        <text x="370" y="182" font-size="10" text-anchor="middle" fill="#334155">x축: 에포크 (Epoch, 0 ~ 200)</text>
+        <text x="22" y="90" font-size="10" text-anchor="middle" transform="rotate(-90 22 90)" fill="#334155">학습 MSE (로그 스케일)</text>
+
+        <!-- 기준선 -->
+        <line x1="60" y1="125" x2="680" y2="125" stroke="#0f172a" stroke-width="1.2" stroke-dasharray="5,4"/>
+        <text x="675" y="119" font-size="9" text-anchor="end" fill="#0f172a">LinearRegression 기준 최적 MSE</text>
+
+        <!-- η = 0.5 발산 -->
+        <path d="M 60 95 Q 110 70 155 22" fill="none" stroke="#dc2626" stroke-width="2.2"/>
+        <text x="162" y="30" font-size="9.5" fill="#dc2626">η = 0.5 (발산: 보폭 과다로 곡면 반대편 상승)</text>
+
+        <!-- η = 0.1 빠른 수렴 -->
+        <path d="M 60 95 Q 110 124 220 125 L 680 125" fill="none" stroke="#16a34a" stroke-width="2.2"/>
+        <text x="235" y="138" font-size="9.5" fill="#16a34a">η = 0.1 (적정 학습률: 신속 수렴)</text>
+
+        <!-- η = 0.01 중간 수렴 -->
+        <path d="M 60 95 Q 240 122 520 125 L 680 125" fill="none" stroke="#2563eb" stroke-width="2"/>
+        <text x="480" y="112" font-size="9.5" fill="#2563eb">η = 0.01</text>
+
+        <!-- η = 0.001 느린 하강 -->
+        <path d="M 60 95 Q 350 103 680 112" fill="none" stroke="#d97706" stroke-width="2.2"/>
+        <text x="675" y="103" font-size="9.5" text-anchor="end" fill="#d97706">η = 0.001 (200 에포크 후에도 하강 진행 중)</text>
+      </svg>
+      <div class="chart-caption">고정 학습률 사용 시 과대 설정(0.5)의 발산 위험과 과소 설정(0.001)의 수렴 지연 현상</div>
+    </div>
+  </div>
+
+  <div class="qa-box">
+    <div class="qa-q">질문 1. 그림 1에서 최적점은 곡면의 어디에 있고, 그 점에서 기울기는 얼마인가? 경사하강법이 도착한 점과 최적점은 같은가?</div>
+    <div class="qa-a">
+      선형회귀의 비용 함수(MSE)는 가중치에 대한 2차 함수로서 아래로 볼록한(Convex) 그릇 형태를 띠므로, 최적점은 비용 곡면의 가장 낮은 바닥 지점(전역 최솟값)에 위치한다. 이 최적점에서는 접평면이 수평을 이루기 때문에 모든 가중치 방향에 대한 편미분 기울기(Gradient)는 0이 된다. 그림 1에서 (0, 0)에서 출발한 경사하강법의 이동 경로가 수렴한 지점과 별표로 표시된 LinearRegression의 해석적 최적점은 사실상 일치하며, 이는 적절한 학습률과 충분한 에포크를 통해 전역 최적해에 도달했음을 보여준다.
+    </div>
+  </div>
+
+  <div class="qa-box">
+    <div class="qa-q">질문 2. 그림 2의 A와 B는 같은 두 특성(Length3, Height)인데, 발산하지 않는 학습률이 표준화 전 0.00354, 표준화 후 0.264로 약 75배 차이가 난다. 등고선 모양과 연결해 그 이유를 설명하라.</div>
+    <div class="qa-a">
+      표준화 전(A)에는 Length3와 Height의 물리적 단위 크기와 분산 차이로 인해 한쪽 축 방향의 곡률이 매우 가파르고 다른 쪽은 완만한 좁고 길쭉한 타원형 등고선이 형성된다. 이러한 지형에서는 가파른 축 방향으로 기울기가 과도하게 크게 계산되므로, 학습률을 조금만 키워도 반대편 벽면으로 튕겨 나가 발산하게 되어 최대 허용 학습률이 0.00354로 제한된다. 반면 표준화 후(B)에는 두 특성의 스케일이 평균 0, 표준편차 1로 균일해지면서 등고선이 원형에 가깝게 바뀌고, 모든 방향의 곡률이 완만해져 약 75배 큰 0.264의 학습률로도 발산 없이 중심을 향해 직선으로 빠르게 수렴할 수 있다.
+    </div>
+  </div>
+
+  <div class="qa-box">
+    <div class="qa-q">질문 3. 그림 2의 C는 100에포크가 지나도 최적점에 닿지 못했다. 두 특성(Length1, Length3)의 상관계수 0.99와 바닥의 모양을 연결해 설명하라.</div>
+    <div class="qa-a">
+      상관계수가 0.99에 달하는 Length1과 Length3는 거의 동일한 정보를 중복으로 가지고 있어 강한 다중공선성을 유발하며, 이로 인해 비용 곡면의 바닥은 한쪽 방향으로 길게 뻗은 좁고 평평한 협곡(골짜기) 형태를 띤다. 경사하강법은 초기 단계에서 협곡의 가파른 양쪽 벽면을 타고 바닥 중앙선까지는 빠르게 내려오지만, 일단 바닥에 도달한 이후에는 최적점 방향의 경사가 극도로 완만해져 기울기 크기가 0에 가까워진다. 그 결과 가중치 업데이트 보폭이 급격히 줄어들어 100에포크가 지나도록 협곡의 긴 바닥을 따라 최적점까지 전진하지 못하고 정체된다.
+    </div>
+  </div>
+
+  <div class="qa-box">
+    <div class="qa-q">질문 4. 그림 3에서 학습률 0.5는 왜 발산했고, 0.001은 왜 200에포크 뒤에도 아직 내려가는 중인가? 이 그림의 x축은 무엇인가?</div>
+    <div class="qa-a">
+      이 그림의 x축은 전체 학습 데이터를 1회 모두 사용하여 가중치를 갱신한 횟수를 나타내는 에포크(Epoch)이다. 학습률 0.5는 한 번에 이동하는 보폭이 비용 곡면의 폭보다 너무 커서 최솟값을 지나쳐 반대편의 더 높은 위치로 도약하는 현상이 매 에포크마다 증폭되었기 때문에 손실값이 무한대로 발산했다. 반대로 학습률 0.001은 보폭이 지나치게 작아 한 에포크당 감소하는 MSE의 폭이 매우 미미하므로, 200에포크를 반복하더라도 아직 전역 최적점에 도달하지 못하고 완만하게 하강하는 과정에 머물러 있다.
+    </div>
+  </div>
+
+  <!-- ==================== 3부 ==================== -->
+  <div class="page-break"></div>
+  <h2>3부. 특허 출원 명세서 초안 및 발명 구체화 차트</h2>
+
+  <div class="spec-item">
+    <div class="spec-label">발명의 명칭</div>
+    <p>동적 학습률 조정 기반 경사하강법과 다중 센서 데이터 보정을 이용한 폴더블 디바이스의 잔여 폴딩 수명 예측 장치 및 방법</p>
+  </div>
+
+  <div class="spec-item">
+    <div class="spec-label">기술분야</div>
+    <p>본 발명은 폴더블 스마트폰의 기계적·전기적 센싱 데이터를 경사하강법 기반 비용 모델에 적용하여 힌지 및 플렉서블 디스플레이의 잔여 폴딩 수명을 실시간으로 예측하는 디바이스 상태 진단 기술 분야에 관한 것이다.</p>
+  </div>
+
+  <div class="spec-item">
+    <div class="spec-label">배경기술</div>
+    <p>최근 화면을 접고 펼 수 있는 플립(Flip) 및 폴드 형태의 폴더블 스마트폰이 보급됨에 따라, 반복적인 폴딩(Folding) 동작으로 인한 힌지 기어 마모와 초박형 강화유리(UTG) 및 디스플레이 패널의 피로 누적 수명을 관리하는 기술이 중요해지고 있다.</p>
+    <p>종래의 폴더블 디바이스 수명 안내는 제조사가 실험실에서 설정한 고정된 보증 폴딩 횟수(예: 20만 회)에서 현재까지 홀 센서로 카운트된 누적 폴딩 횟수를 단순 차감하는 방식에 머물러 있어, 저온 환경에서의 개폐, 빠른 속도의 급격한 폴딩, 또는 초기 공정 편차에 따른 비선형적 열화 가속 현상을 반영하지 못하였다.</p>
+    <p>한편, 선행특허 1(출원번호 10-2020-0054363)은 배치 단위 손실감소비율을 이용해 학습률을 자동 탐색하고 스케줄링하는 기술을 개시하고 있으나 범용 인공신경망 학습에 한정되어 물리적 디바이스의 열화 센서 특성과 연계되지 못하였고, 선행특허 2(출원번호 10-2022-0019052)는 경사하강법 기반 비용 매트릭스로 플래시 메모리의 수명을 예측하고 예외 구간을 보정하는 기술을 제시하였으나 단순 쓰기 횟수(DWPD) 중심의 고정 학습 모델이어서 복합 물리 변수가 작용하는 폴더블 기구의 다중공선성 문제나 실시간 열화 속도 변화에 대응한 동적 학습률 제어가 미흡한 한계가 있다.</p>
+  </div>
+
+  <div class="spec-item">
+    <div class="spec-label">해결하려는 과제</div>
+    <p>본 발명은 상기와 같은 종래기술의 문제점을 해결하기 위해 안출된 것으로서, 폴더블 스마트폰에 내장된 복수의 물리 센서로부터 수집된 다차원 폴딩 특성 데이터를 표준화 전처리하여 비용 곡면의 왜곡과 발산을 방지하고, 배치별 손실감소비율 기반의 동적 학습률 조정을 결합한 경사하강법으로 사용자별 폴딩 습관과 환경에 따른 비선형 열화 비용 매트릭스를 구축함으로써, 보증 폴딩 횟수 이후의 잔여 수명 및 급격한 열화 예외 상황을 정밀하게 예측하는 장치 및 방법을 제공하는 것을 목적으로 한다.</p>
+  </div>
+
+  <div class="spec-item">
+    <div class="spec-label">과제의 해결 수단</div>
+    <p>상기와 같은 목적을 달성하기 위한 본 발명의 폴더블 디바이스 잔여 수명 예측 장치는 다음과 같은 하드웨어 및 처리 모듈로 구성된다.</p>
+    <ol>
+      <li><strong>센서 데이터 수집부(하드웨어 계층):</strong> 폴더블 단말의 힌지 각도 변화를 감지하는 홀(Hall) 센서, 폴딩 각속도 및 충격을 측정하는 6축 관성측정센서(IMU), 힌지 주변 온도를 측정하는 서미스터, 및 디스플레이 패널의 저항·전류 미세 변화를 검출하는 패널 진단 회로를 포함한다.</li>
+      <li><strong>전처리 및 특성 추출부:</strong> 수집된 누적 폴딩 회차(x), 회차당 폴딩 각속도 피크치, 저온 스트레스 지수, 및 패널 미세 열화 지표(r)를 표준화(Standardization)하여 특성 간 척도 차이로 인한 비용 곡면의 편향을 제거하고, 상관계수가 임계치(예: 0.95) 이상인 중복 센서 변수를 주성분 또는 단일 대표 변수로 결합하여 협곡형 비용 곡면 정체를 방지한다.</li>
+      <li><strong>적응형 경사하강 학습부:</strong> 샘플 단말들의 가속 수명 시험 데이터로부터 생성된 복수의 배치에 대해, 가중치 업데이트 전후의 손실감소비율(MSE 감소율)을 비교하여 기본 학습률을 자동 탐색하고 세대(Epoch)별 손실감소비율 평균값에 따라 학습률을 감쇠 스케줄링하면서 폴딩 열화 비용 함수 <em>Cost(x) = w · (r·x + i)</em>의 최적 가중치를 도출하여 회차별 최소·최대 허용 비용 매트릭스를 생성한다.</li>
+      <li><strong>수명 산출 및 예외 보정부:</strong> 실제 사용 중인 단말의 누적 폴딩 회차와 센서 측정값으로 산출된 현재 열화 비용이 비용 매트릭스의 해당 회차 허용 범위 내에 있으면 잔여 한계 폴딩 회차와 가용 피로 한계율로 잔여 수명을 산출하고, 급격한 충격이나 저온 사용 등으로 현재 비용이 허용 범위를 초과하면 비용 매트릭스에서 현재 비용을 포함하는 가장 가까운 상위 회차를 탐색해 보정 회차로 치환한 뒤 잔여 수명을 재산출하여 사용자 인터페이스(UI)로 경고 알림을 출력한다.</li>
+    </ol>
+  </div>
+
+  <div class="spec-item">
+    <div class="spec-label">발명의 효과</div>
+    <p>본 발명에 의하면, 첫째, 서로 다른 물리 단위를 갖는 힌지·온도·패널 센서 데이터를 표준화하고 다중공선성을 제거함으로써 경사하강법의 발산 없이 안정적이고 신속하게 열화 모델을 학습할 수 있다. 둘째, 배치별 손실감소비율 기반 동적 학습률 조정과 비용 매트릭스 예외 보정을 결합하여, 험하게 사용하는 사용자의 조기 힌지 결함 징후를 사전에 포착하는 동시에 안정적으로 사용하는 기기의 보증 횟수 이후 잔여 사용 수명을 정확히 안내할 수 있다.</p>
+  </div>
+
+  <div class="spec-item">
+    <div class="spec-label">도면의 간단한 설명</div>
+    <ul>
+      <li><strong>도 1</strong>은 본 발명에 따른 폴더블 디바이스 잔여 수명 예측 시스템의 하드웨어 및 모듈 구성 블록도이다.</li>
+      <li><strong>도 2</strong>는 본 발명의 동적 학습률 조정 기반 비용 매트릭스 생성 및 수명 보정 처리 흐름도이다.</li>
+      <li><strong>도 3</strong>은 폴딩 횟수 증가에 따른 비선형 열화 비용 곡선과 비용 매트릭스 기반 예외 보정(C → D) 원리를 나타낸 그래프이다.</li>
+    </ul>
+
+    <!-- 발명 구체화 통합 도면 차트 -->
+    <div class="chart-card full" style="margin-top: 12px;">
+      <div class="chart-title">[특허 출원 도면] 도 1(시스템 구성도) 및 도 3(폴딩 열화 비용 곡선과 수명 보정 원리)</div>
+      <svg viewBox="0 0 760 280" xmlns="http://www.w3.org/2000/svg">
+        <!-- 좌측: 도 1 시스템 구성도 -->
+        <rect x="10" y="10" width="365" height="260" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2"/>
+        <text x="192" y="30" font-size="10.5" text-anchor="middle" fill="#0f172a">[도 1] 폴더블 디바이스 수명 예측 시스템 블록도</text>
+
+        <!-- 단말부 -->
+        <rect x="25" y="45" width="145" height="145" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.3"/>
+        <text x="97" y="63" font-size="9.5" text-anchor="middle" fill="#1e40af">폴더블 단말기 (100)</text>
+        <rect x="35" y="72" width="125" height="22" rx="3" fill="#ffffff" stroke="#93c5fd"/>
+        <text x="97" y="86" font-size="8.5" text-anchor="middle" fill="#1e293b">홀 센서 / IMU 센서 (110)</text>
+        <rect x="35" y="100" width="125" height="22" rx="3" fill="#ffffff" stroke="#93c5fd"/>
+        <text x="97" y="114" font-size="8.5" text-anchor="middle" fill="#1e293b">온도 / 패널 진단회로 (120)</text>
+        <rect x="35" y="128" width="125" height="22" rx="3" fill="#ffffff" stroke="#93c5fd"/>
+        <text x="97" y="142" font-size="8.5" text-anchor="middle" fill="#1e293b">전처리·표준화 모듈 (130)</text>
+        <rect x="35" y="156" width="125" height="24" rx="3" fill="#dbeafe" stroke="#2563eb"/>
+        <text x="97" y="171" font-size="8.5" text-anchor="middle" fill="#1e3a8a">수명 알림 UI 출력부 (140)</text>
+
+        <!-- 화살표 단말 <-> 서버 -->
+        <line x1="170" y1="115" x2="205" y2="115" stroke="#334155" stroke-width="1.5"/>
+        <polygon points="205,112 211,115 205,118" fill="#334155"/>
+        <line x1="211" y1="168" x2="176" y2="168" stroke="#2563eb" stroke-width="1.5"/>
+        <polygon points="176,165 170,168 176,171" fill="#2563eb"/>
+
+        <!-- 예측 서버부 -->
+        <rect x="212" y="45" width="150" height="210" rx="6" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.3"/>
+        <text x="287" y="63" font-size="9.5" text-anchor="middle" fill="#166534">수명 예측 서버 (200)</text>
+        <rect x="222" y="74" width="130" height="32" rx="3" fill="#ffffff" stroke="#86efac"/>
+        <text x="287" y="88" font-size="8.2" text-anchor="middle" fill="#1e293b">동적 학습률 탐색·스케줄링</text>
+        <text x="287" y="100" font-size="8" text-anchor="middle" fill="#475569">(손실감소비율 기반 GD, 210)</text>
+
+        <rect x="222" y="114" width="130" height="32" rx="3" fill="#ffffff" stroke="#86efac"/>
+        <text x="287" y="128" font-size="8.2" text-anchor="middle" fill="#1e293b">폴딩 열화 비용 매트릭스</text>
+        <text x="287" y="140" font-size="8" text-anchor="middle" fill="#475569">생성 및 저장 DB (220)</text>
+
+        <rect x="222" y="154" width="130" height="36" rx="3" fill="#dcfce7" stroke="#16a34a"/>
+        <text x="287" y="169" font-size="8.2" text-anchor="middle" fill="#14532d">잔여 수명 산출 및</text>
+        <text x="287" y="182" font-size="8.2" text-anchor="middle" fill="#14532d">회차 예외 보정부 (230)</text>
+
+        <rect x="222" y="198" width="130" height="44" rx="3" fill="#ffffff" stroke="#cbd5e1"/>
+        <text x="287" y="213" font-size="8" text-anchor="middle" fill="#334155">비용 함수 모델:</text>
+        <text x="287" y="227" font-size="8.5" text-anchor="middle" fill="#0f172a">Cost(x) = w(r·x + i)</text>
+        <text x="287" y="238" font-size="7.5" text-anchor="middle" fill="#64748b">x: 폴딩회차, r: 열화지표, i: 초기편차</text>
+
+        <!-- 우측: 도 3 열화 비용 곡선 및 보정 그래프 -->
+        <rect x="385" y="10" width="365" height="260" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2"/>
+        <text x="567" y="30" font-size="10.5" text-anchor="middle" fill="#0f172a">[도 3] 폴딩 횟수별 열화 비용 곡선 및 예외 보정</text>
+
+        <!-- 축 -->
+        <line x1="425" y1="225" x2="725" y2="225" stroke="#475569" stroke-width="1.4"/>
+        <line x1="425" y1="225" x2="425" y2="50" stroke="#475569" stroke-width="1.4"/>
+        <text x="580" y="246" font-size="9" text-anchor="middle" fill="#334155">누적 폴딩 횟수 (단위: 만 회)</text>
+        <text x="403" y="140" font-size="9" text-anchor="middle" transform="rotate(-90 403 140)" fill="#334155">열화 비용 Cost(x)</text>
+
+        <!-- 눈금 -->
+        <text x="495" y="236" font-size="8" text-anchor="middle" fill="#64748b">20만(보증)</text>
+        <text x="565" y="236" font-size="8" text-anchor="middle" fill="#64748b">25만</text>
+        <text x="635" y="236" font-size="8" text-anchor="middle" fill="#64748b">30만</text>
+        <text x="700" y="236" font-size="8" text-anchor="middle" fill="#64748b">35만(한계)</text>
+
+        <!-- 보증구간 수직선 -->
+        <line x1="495" y1="225" x2="495" y2="65" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3,3"/>
+
+        <!-- 허용 비용 밴드 (음영) -->
+        <path d="M 425 212 L 495 208 Q 600 185 695 62 L 712 75 Q 615 205 495 216 L 425 218 Z" fill="#dbeafe" opacity="0.75"/>
+        <!-- 학습된 평균 열화 곡선 -->
+        <path d="M 425 215 L 495 212 Q 608 195 704 68" fill="none" stroke="#1d4ed8" stroke-width="2.2"/>
+        <text x="645" y="62" font-size="8.5" fill="#1e40af">학습된 평균 비용 곡선</text>
+
+        <!-- 정상 점 B -->
+        <circle cx="565" cy="186" r="4" fill="#16a34a"/>
+        <text x="568" y="200" font-size="8.5" fill="#15803d">B (정상 범위)</text>
+
+        <!-- 예외 이상치 점 C -> D 보정 -->
+        <circle cx="565" cy="128" r="4.5" fill="#dc2626"/>
+        <text x="556" y="121" font-size="8.5" text-anchor="end" fill="#b91c1c">C (급격 열화 감지)</text>
+        <line x1="570" y1="128" x2="646" y2="128" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="3,2"/>
+        <polygon points="646,125 652,128 646,131" fill="#dc2626"/>
+        <circle cx="655" cy="128" r="4.5" fill="#f59e0b" stroke="#b45309"/>
+        <text x="662" y="132" font-size="8.5" fill="#b45309">D (보정 회차: 31만회)</text>
+      </svg>
+    </div>
+  </div>
+
+  <div class="spec-item">
+    <div class="spec-label">청구범위</div>
+    <div class="claim-box">
+      <p><strong>【청구항 1】 (독립항 - 장치)</strong><br>
+      폴더블 디바이스의 잔여 수명을 예측하는 장치에 있어서,<br>
+      폴더블 디바이스의 힌지 개폐를 감지하는 홀 센서, 폴딩 각속도 및 충격을 검출하는 관성측정센서(IMU), 온도 센서 및 디스플레이 패널 진단 회로로부터 누적 폴딩 회차 및 물리적 열화 특성 데이터를 수신하는 센서 데이터 수집부;<br>
+      상기 수집된 다차원 물리적 열화 특성 데이터를 표준화(Standardization)하여 척도를 정규화하고, 특성 간 상관계수가 기설정된 임계치 이상인 중복 특성을 통합하여 비용 곡면의 왜곡을 방지하는 전처리부;<br>
+      샘플 폴더블 디바이스들의 가속 수명 시험 데이터로부터 생성된 복수의 배치마다 가중치 업데이트 전후의 평균제곱오차(MSE) 손실감소비율을 비교하여 기본 학습률을 탐색하고, 세대(Epoch)별 손실감소비율 평균값에 기초하여 학습률을 동적으로 감소 스케줄링하면서 경사하강법으로 회차별 허용 비용 범위를 포함하는 폴딩 열화 비용 매트릭스를 생성하는 적응형 학습부; 및<br>
+      예측 대상 폴더블 디바이스의 누적 폴딩 회차와 센서 측정값으로부터 산출된 현재 열화 비용이 상기 폴딩 열화 비용 매트릭스의 해당 회차 비용 범위 내에 속하면 잔여 한계 폴딩 회차에 기초하여 잔여 수명을 산출하고, 상기 비용 범위를 벗어나면 상기 폴딩 열화 비용 매트릭스에서 상기 현재 열화 비용을 포함하는 가장 가까운 회차를 보정 회차로 설정하여 잔여 수명을 재산출하는 수명 산출 및 보정부를 포함하는 것을 특징으로 하는 폴더블 디바이스의 잔여 수명 예측 장치.</p>
+    </div>
+
+    <div class="claim-box">
+      <p><strong>【청구항 2】 (종속항 - 비용 함수 구체화)</strong><br>
+      제1항에 있어서,<br>
+      상기 적응형 학습부는 폴더블 디바이스의 모델별 기구 설계 가중치(w), 누적 폴딩 회차(x), 직전 구간에서 검출된 힌지 및 패널의 미세 열화 지표(r), 및 출하 시 초기 공정 편차(i)를 반영한 열화 비용 함수 <em>Cost(x) = w · (r·x + i)</em>를 이용하여 각 회차별 최소 비용과 최대 비용을 산출하는 것을 특징으로 하는 폴더블 디바이스의 잔여 수명 예측 장치.</p>
+    </div>
+
+    <div class="claim-box">
+      <p><strong>【청구항 3】 (종속항 - 학습률 탐색 및 스케줄링 제어)</strong><br>
+      제1항에 있어서,<br>
+      상기 적응형 학습부는 초기 배치 학습 과정에서 현재 배치의 손실감소비율이 이전 배치보다 감소하면 학습률을 일정 비율 증가시키고 증가하면 직전 학습률을 기본 학습률로 확정하며, 이후 세대별 학습 과정에서는 현재 세대의 손실감소비율 평균값이 이전 세대보다 증가할 경우 학습률을 일정 비율 감쇠시켜 수명 예측 모델의 발산을 방지하는 것을 특징으로 하는 폴더블 디바이스의 잔여 수명 예측 장치.</p>
+    </div>
+
+    <div class="claim-box">
+      <p><strong>【청구항 4】 (종속항 - 단말 UI 연동 및 예외 알림)</strong><br>
+      제1항에 있어서,<br>
+      상기 수명 산출 및 보정부는 상기 현재 열화 비용이 상기 비용 매트릭스의 최대 비용을 초과하여 보정 회차가 상향 조정된 경우, 보정된 잔여 폴딩 횟수 및 힌지·패널 점검 권고 메시지를 상기 폴더블 디바이스의 디스플레이 화면에 출력하도록 제어신호를 전송하는 것을 특징으로 하는 폴더블 디바이스의 잔여 수명 예측 장치.</p>
+    </div>
+  </div>
+
+  <div class="spec-item">
+    <div class="spec-label">선행 특허 대비표</div>
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 16%;">비교 항목</th>
+          <th style="width: 28%;">선행특허 1<br>(10-2020-0054363)</th>
+          <th style="width: 28%;">선행특허 2<br>(10-2022-0019052)</th>
+          <th style="width: 28%;">본 발명 (출원 초안)<br>폴더블 수명 예측 장치</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th>적용 대상 및 하드웨어</th>
+          <td>범용 인공신경망 학습 컴퓨팅 장치</td>
+          <td>낸드 플래시 메모리(SSD) 기반 저장 장치</td>
+          <td>홀 센서·IMU·온도센서·패널 진단회로를 구비한 폴더블 스마트폰</td>
+        </tr>
+        <tr>
+          <th>입력 특성 및 전처리</th>
+          <td>일반 훈련 집합 배치 데이터 (별도 물리 센서 전처리 없음)</td>
+          <td>단일 누적 쓰기 횟수(DWPD) 및 불량 블록 개수</td>
+          <td>다차원 물리 센서값(폴딩 횟수, 각속도, 온도, 패널 저항)의 표준화 및 다중공선성 제거</td>
+        </tr>
+        <tr>
+          <th>경사하강법 학습률 제어</th>
+          <td>배치 손실감소비율 기반 기본 학습률 탐색 + 세대별 자동 스케줄링</td>
+          <td>고정된 경사하강 모델 기울기 적용 (동적 학습률 조정 없음)</td>
+          <td>배치 손실감소비율 기반 동적 학습률 탐색·스케줄링을 열화 비용 모델에 결합</td>
+        </tr>
+        <tr>
+          <th>수명 산출 및 예외 보정</th>
+          <td>수명 예측 기능 없음 (모델 학습 최적화에 한정)</td>
+          <td>비용 매트릭스 기반 잔여 DWPD 산출 및 범위 이탈 시 회차 보정</td>
+          <td>폴딩 열화 비용 매트릭스 기반 잔여 폴딩 횟수 산출 + 급격 열화 시 보정 회차 치환 및 UI 경고 출력</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="guide-note">
+    <strong>※ 과제 제출 전 최종 점검 체크리스트:</strong>
+    1) 본 HTML 파일을 브라우저에서 열어 인쇄(Ctrl+P) 미리보기를 통해 1부와 2부가 3페이지 이내로 배치되는지 확인하세요.
+    2) 과제 유의사항("AI는 자료 조사와 아이디어 구상까지만 쓰고 문장·표·도면은 직접 작성")에 맞춰 2부 답변과 3부 청구항의 세부 표현을 본인의 어조로 한 번 더 다듬어 제출하시기 바랍니다.
+  </div>
+
+</div>
+
+</body>
+</html>
