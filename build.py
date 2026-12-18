@@ -158,7 +158,7 @@ def page(kind, files, title, desc, intro):
 <link rel="stylesheet" href="assets/site.css"></head><body>
 <header class="top"><div class="in"><b>제로부터 시작하는 경사하강법</b><nav>
 <a href="index.html">처음</a><a href="textbook.html" class="{"on" if kind == "textbook" else ""}">친절한 기본서</a>
-<a href="dialogue.html" class="{"on" if kind == "dialogue" else ""}">연구소 식구들의 대화</a><a href="practice/index.html">실전 연습장</a>
+<a href="dialogue.html" class="{"on" if kind == "dialogue" else ""}">연구소 식구들의 대화</a><a href="index.html#applied">특허 활용편</a><a href="practice/index.html">실전 연습장</a>
 <a href="assets/source/original_report.html">원 보고서</a></nav></div></header>
 <div class="wrap"><aside class="toc">{toc_html}</aside><main>{intro}{body}
 <div class="pager"><a href="index.html">← 처음으로</a><a href="{other}">같은 내용을 {other_name} 버전으로 →</a></div>
