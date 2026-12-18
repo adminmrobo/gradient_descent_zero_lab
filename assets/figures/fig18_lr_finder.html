@@ -1,0 +1,41 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>그림 18. 학습률을 기계가 고르는 과정</title><link rel="stylesheet" href="common.css">
+<style>.wrap{display:grid;grid-template-columns:300px 1fr;gap:12px}@media(max-width:700px){.wrap{grid-template-columns:1fr}}
+.fl rect{fill:#fff;stroke:#c2c2c2;rx:6}.fl .on rect{fill:#e8f1fc;stroke:#257de0;stroke-width:2}.fl text{font-size:12px;fill:#1f2328}.fl .ph{font-size:12px;font-weight:600;fill:#57606a}</style></head><body>
+<h1>그림 18. 학습률을 기계가 스스로 고르는 과정 — 특허 10-2610185 방식을 물고기 12마리에</h1>
+<p class="sub">등록특허 10-2610185 도 3·도 4의 흐름을 다시 그리고, 본편의 물고기 12마리(무게 = 길이<sup>n</sup>, 4마리씩 배치 3개)에 그대로 적용했습니다. 「다음」을 누르면 한 단계씩 진행합니다.</p>
+<div class="row"><button id="first">처음으로</button><button id="next">다음 ▶</button><button id="auto">자동 재생</button><span id="pos" class="sub" style="margin:0"></span></div>
+<div class="wrap"><svg class="fl" viewBox="0 0 300 330" width="100%" role="img" aria-label="특허의 두 단계 흐름도">
+<text class="ph" x="8" y="16">① 기본 학습률 찾기 (배치마다)</text>
+<g id="b1"><rect x="8" y="24" width="284" height="34"/><text x="18" y="46">배치 하나로 n을 한 번 고친다</text></g>
+<g id="b2"><rect x="8" y="64" width="284" height="34"/><text x="18" y="86">비율 = 고친 뒤 cost ÷ 고치기 전 cost</text></g>
+<g id="b3"><rect x="8" y="104" width="138" height="40"/><text x="16" y="122">비율이 더 작아졌다</text><text x="16" y="138">→ 학습률 × 2</text></g>
+<g id="b4"><rect x="154" y="104" width="138" height="40"/><text x="162" y="122">비율이 커졌다 → 직전</text><text x="162" y="138">학습률이 기본 학습률</text></g>
+<text class="ph" x="8" y="176">② 학습률 조절 (2에포크마다)</text>
+<g id="b5"><rect x="8" y="184" width="284" height="34"/><text x="18" y="206">같은 학습률로 2에포크 고친다</text></g>
+<g id="b6"><rect x="8" y="224" width="284" height="34"/><text x="18" y="246">비율의 평균을 직전 2에포크와 비교</text></g>
+<g id="b7"><rect x="8" y="264" width="138" height="40"/><text x="16" y="282">평균이 커졌다</text><text x="16" y="298">→ 학습률 × 0.5</text></g>
+<g id="b8"><rect x="154" y="264" width="138" height="40"/><text x="162" y="282">평균이 작아졌다</text><text x="162" y="298">→ 그대로</text></g>
+</svg>
+<div><div class="cards"><div class="card"><div class="k">지금 학습률</div><div class="v" id="lr"></div></div><div class="card"><div class="k">n</div><div class="v" id="n"></div></div><div class="card"><div class="k">비율 (작을수록 많이 줄었다)</div><div class="v" id="r"></div></div><div class="card"><div class="k">전체 12마리 cost</div><div class="v" id="c"></div></div></div>
+<p class="msg" id="msg"></p>
+<div class="chart" style="height:230px"><canvas id="cv" role="img" aria-label="단계별 n과 학습률"></canvas></div></div></div>
+<p class="note">학습률 처음 값 0.0001, 키울 때 2배, 줄일 때 0.5배는 특허 실시예가 든 방식(처음 값은 10⁻⁶, 배율은 "예를 들어 2배·0.5배")을 이 데이터 크기에 맞춘 예시입니다. 답은 n ≈ 3.013 (cost 0.119)입니다.</p>
+<script src="../vendor/chart.umd.js"></script><script src="common.js"></script><script>
+const L=[1.2,2.6,1.7,2.9,1.4,2.2,2.8,1.9,2.4,1.1,2.7,2.0],W=[1.8,17.0,5.1,25.0,2.6,10.9,22.5,6.6,13.4,1.3,20.3,8.2],B=[[0,1,2,3],[4,5,6,7],[8,9,10,11]],ALL=[...Array(12).keys()];
+const cost=(n,ix)=>ix.reduce((s,i)=>s+(L[i]**n-W[i])**2,0)/ix.length,grad=(n,ix)=>ix.reduce((s,i)=>s+2*(L[i]**n-W[i])*L[i]**n*Math.log(L[i]),0)/ix.length;
+const S=[];let n=2,lr=1e-4,prev=null,k=0;
+while(true){const b=B[k%3],c0=cost(n,b),n1=n-lr*grad(n,b),r=cost(n1,b)/c0;n=n1;
+ if(prev!==null&&r>prev){S.push({ph:1,box:'b4',lr,n,r,msg:`배치 ${k+1}: 비율 ${r.toFixed(3)}이 직전 ${prev.toFixed(3)}보다 커졌습니다. 학습률 ${lr}은 너무 커서 n이 답을 넘어 ${n.toFixed(3)}까지 튀었습니다. 직전 학습률 ${lr/2}를 기본 학습률로 정합니다.`});lr/=2;break}
+ S.push({ph:1,box:'b3',lr,n,r,msg:`배치 ${k+1}: 학습률 ${lr}로 고쳤더니 비율 ${r.toFixed(3)}${prev===null?'':' (직전 '+prev.toFixed(3)+'보다 작음)'}. 더 크게 고쳐도 되겠다고 보고 학습률을 2배로 키웁니다.`});prev=r;lr*=2;k++}
+let pavg=null;for(let p=0;p<10;p++){const rs=[];for(let e=0;e<2;e++)for(const b of B){const c0=cost(n,b);n=n-lr*grad(n,b);rs.push(cost(n,b)/c0)}
+ const avg=rs.reduce((a,b)=>a+b)/rs.length,up=pavg!==null&&avg>pavg;S.push({ph:2,box:up?'b7':'b8',lr,n,r:avg,ep:(p+1)*2,msg:`에포크 ${p*2+1}~${p*2+2}: 학습률 ${lr}로 고친 뒤 비율 평균 ${avg.toFixed(3)}${pavg===null?' (처음이라 비교 없음)':up?' — 직전 '+pavg.toFixed(3)+'보다 커져서 학습률을 절반으로 줄입니다.':' — 직전 '+pavg.toFixed(3)+'보다 작아서 그대로 둡니다.'}`});if(up)lr/=2;pavg=avg}
+let i=0,tm=null;const ch=new Chart(document.getElementById('cv'),{type:'line',data:{labels:S.map((s,j)=>s.ph===1?'배치'+(j+1):'에포크'+s.ep),datasets:[{label:'n',data:[],borderColor:COL.orange,backgroundColor:COL.orange,yAxisID:'y',pointRadius:3},{label:'학습률',data:[],borderColor:COL.blue,backgroundColor:COL.blue,yAxisID:'y2',pointRadius:3,stepped:true}]},
+options:{responsive:true,maintainAspectRatio:false,animation:false,plugins:{legend:{labels:{color:COL.ink,boxWidth:12}}},scales:{x:{...AX,ticks:{...AX.ticks,maxRotation:60,font:{size:10}}},y:{...AX,min:1.9,max:3.4,title:{display:true,text:'n',color:COL.ink}},y2:{...AX,position:'right',type:'logarithmic',min:5e-5,max:0.02,grid:{display:false},title:{display:true,text:'학습률',color:COL.ink},ticks:{...AX.ticks,callback:v=>[1e-4,1e-3,1e-2].includes(v)?v:''}}}}});
+function show(){const s=S[i];['b1','b2','b3','b4','b5','b6','b7','b8'].forEach(id=>document.getElementById(id).classList.toggle('on',s.ph===1?['b1','b2',s.box].includes(id):['b5','b6',s.box].includes(id)));
+ document.getElementById('lr').textContent=s.lr;document.getElementById('n').textContent=s.n.toFixed(3);document.getElementById('r').textContent=s.r.toFixed(3);document.getElementById('c').textContent=cost(s.n,ALL).toFixed(3);
+ document.getElementById('msg').textContent=s.msg;document.getElementById('pos').textContent=(i+1)+' / '+S.length;
+ ch.data.datasets[0].data=S.map((x,j)=>j<=i?x.n:null);ch.data.datasets[1].data=S.map((x,j)=>j<=i?x.lr:null);ch.update();postHeight()}
+document.getElementById('next').onclick=()=>{if(i<S.length-1){i++;show()}};document.getElementById('first').onclick=()=>{i=0;show()};
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.getElementById('auto').onclick=()=>{clearInterval(tm);if(RM){i=S.length-1;show();return}i=0;show();tm=setInterval(()=>{if(i>=S.length-1){clearInterval(tm);return}i++;show()},900)};show();
+</script></body></html>

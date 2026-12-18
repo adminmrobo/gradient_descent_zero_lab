@@ -1560,6 +1560,550 @@
    "page": "gdz-a_textbook"
   },
   {
+   "id": "lab:concept/cost-bowl",
+   "type": "Concept",
+   "label": {
+    "ko": "계수 두 개의 cost 그릇",
+    "en": "Two-parameter cost surface"
+   },
+   "anchor": "#ch21",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "definition": {
+    "ko": "계수가 두 개면 cost는 바닥이 하나인 그릇 모양이고, 바닥에서 두 방향 기울기가 모두 0이다."
+   },
+   "family": "optimization",
+   "page": "gdz-a_textbook"
+  },
+  {
+   "id": "lab:concept/standardization",
+   "type": "Concept",
+   "label": {
+    "ko": "표준화 (값의 크기 맞추기)",
+    "en": "Standardization"
+   },
+   "anchor": "#ch22",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "definition": {
+    "ko": "평균을 빼고 흩어진 정도로 나눠 값의 크기를 맞추면 그릇이 둥글어져 더 큰 학습률을 쓸 수 있다(상한 0.00786 → 0.5876)."
+   },
+   "family": "ml-basics",
+   "page": "gdz-a_textbook"
+  },
+  {
+   "id": "lab:concept/collinear-valley",
+   "type": "Concept",
+   "label": {
+    "ko": "거의 같은 두 값이 만드는 골짜기",
+    "en": "Collinearity valley"
+   },
+   "anchor": "#ch23",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "definition": {
+    "ko": "상관 0.99인 두 값을 쓰면 바닥이 길고 평평한 골짜기가 되어 도착이 늦고(639에포크) 개별 계수가 불안정하다."
+   },
+   "family": "optimization",
+   "altLabel": {
+    "ko": [
+     "다중공선성"
+    ]
+   },
+   "page": "gdz-a_textbook"
+  },
+  {
+   "id": "lab:method/lr-range-search",
+   "type": "Method",
+   "label": {
+    "ko": "기본 학습률 찾기 (2배씩 키우기)",
+    "en": "Learning-rate search"
+   },
+   "anchor": "#ch25",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "definition": {
+    "ko": "배치마다 '고친 뒤 cost ÷ 고치기 전 cost'가 작아지면 학습률을 2배로, 커지면 직전 학습률을 기본 학습률로 정한다."
+   },
+   "family": "optimization",
+   "page": "gdz-a_textbook"
+  },
+  {
+   "id": "lab:method/lr-scheduling-ratio",
+   "type": "Method",
+   "label": {
+    "ko": "학습률 조절 (2에포크마다 0.5배)",
+    "en": "Ratio-based LR scheduling"
+   },
+   "anchor": "#ch25",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "definition": {
+    "ko": "2에포크마다 비율 평균이 직전보다 커지면 학습률을 절반으로 줄인다."
+   },
+   "family": "optimization",
+   "page": "gdz-a_textbook"
+  },
+  {
+   "id": "lab:metric/loss-reduction-ratio",
+   "type": "Metric",
+   "label": {
+    "ko": "손실감소비율",
+    "en": "Loss reduction ratio"
+   },
+   "anchor": "#ch25",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "definition": {
+    "ko": "고친 뒤 cost ÷ 고치기 전 cost. 작을수록 많이 줄었다는 뜻."
+   },
+   "family": "optimization",
+   "page": "gdz-a_textbook"
+  },
+  {
+   "id": "lab:method/cost-matrix-lifetime",
+   "type": "Method",
+   "label": {
+    "ko": "비용 매트릭스 수명 예측",
+    "en": "Cost-matrix lifetime prediction"
+   },
+   "anchor": "#ch26",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "definition": {
+    "ko": "표본 메모리로 회차별 cost 범위표를 만들고, 대상의 cost가 드는 회차로 남은 수명을 읽으며 범위 밖이면 가장 가까운 회차로 고친다."
+   },
+   "family": "systems",
+   "page": "gdz-a_textbook"
+  },
+  {
+   "id": "lab:task/flash-lifetime",
+   "type": "Task",
+   "label": {
+    "ko": "플래시 메모리 수명 예측",
+    "en": "Flash memory lifetime prediction"
+   },
+   "anchor": "#ch26",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "definition": {
+    "ko": "보증 회차 뒤 불량 추세로 남은 쓰기 회차와 예비 블록을 예측하는 과제."
+   },
+   "family": "systems",
+   "page": "gdz-a_textbook"
+  },
+  {
+   "id": "lab:task/foldable-lifetime",
+   "type": "Task",
+   "label": {
+    "ko": "폴더블 폰 잔여 폴딩 수명 예측",
+    "en": "Foldable device lifetime prediction"
+   },
+   "anchor": "#ch27",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "definition": {
+    "ko": "과제 2 예시 제안서: 센서 → 표준화 → 학습률 자동 조절 → 비용 매트릭스 → 수명 읽기·보정 → 화면 알림."
+   },
+   "family": "systems",
+   "page": "gdz-a_textbook"
+  },
+  {
+   "id": "lab:claim/patent1-lr-search",
+   "type": "Claim",
+   "label": {
+    "ko": "특허 1은 배치별 손실감소비율로 기본 학습률을 찾고 세대별 평균으로 학습률을 조절한다",
+    "en": "Patent 10-2610185 claim 1"
+   },
+   "anchor": "#ch25",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "family": "optimization",
+   "source": [
+    {
+     "ref": "kr2610185",
+     "loc": ""
+    }
+   ],
+   "page": "gdz-a_textbook"
+  },
+  {
+   "id": "lab:claim/patent2-not-optimizer",
+   "type": "Claim",
+   "label": {
+    "ko": "특허 2의 경사하강법은 최적값을 찾는 목적이 아니라 불량률 곡선 학습과 수명 예측에 쓰인다",
+    "en": "Patent 10-2689776 [0050]"
+   },
+   "anchor": "#ch26",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "family": "systems",
+   "source": [
+    {
+     "ref": "kr2689776",
+     "loc": ""
+    }
+   ],
+   "page": "gdz-a_textbook"
+  },
+  {
+   "id": "lab:claim/patent2-13pct",
+   "type": "Claim",
+   "label": {
+    "ko": "특허 2 시뮬레이션에서 고정 방식 1000 대비 1130 회차까지 사용(약 13%)",
+    "en": "Patent 10-2689776 simulation"
+   },
+   "anchor": "#ch26",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "family": "systems",
+   "source": [
+    {
+     "ref": "kr2689776",
+     "loc": ""
+    }
+   ],
+   "page": "gdz-a_textbook"
+  },
+  {
+   "id": "lab:sim/gdz-fig16-cost-bowl",
+   "type": "Simulation",
+   "label": {
+    "ko": "그림 16. 계수 두 개의 cost 그릇",
+    "en": "그림 16. 계수 두 개의 cost 그릇"
+   },
+   "anchor": "#ch21",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "family": "optimization",
+   "page": "gdz-a_textbook"
+  },
+  {
+   "id": "lab:sim/gdz-fig17-lr-sweep",
+   "type": "Simulation",
+   "label": {
+    "ko": "그림 17. 학습률 다섯 가지",
+    "en": "그림 17. 학습률 다섯 가지"
+   },
+   "anchor": "#ch24",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "family": "optimization",
+   "page": "gdz-a_textbook"
+  },
+  {
+   "id": "lab:sim/gdz-fig18-lr-finder",
+   "type": "Simulation",
+   "label": {
+    "ko": "그림 18. 학습률 자동 탐색",
+    "en": "그림 18. 학습률 자동 탐색"
+   },
+   "anchor": "#ch25",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "family": "optimization",
+   "page": "gdz-a_textbook"
+  },
+  {
+   "id": "lab:sim/gdz-fig19-defect-curve",
+   "type": "Simulation",
+   "label": {
+    "ko": "그림 19. 보증 뒤 불량 곡선",
+    "en": "그림 19. 보증 뒤 불량 곡선"
+   },
+   "anchor": "#ch26",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "family": "optimization",
+   "page": "gdz-a_textbook"
+  },
+  {
+   "id": "lab:sim/gdz-fig20-cost-matrix",
+   "type": "Simulation",
+   "label": {
+    "ko": "그림 20. 비용 매트릭스",
+    "en": "그림 20. 비용 매트릭스"
+   },
+   "anchor": "#ch26",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "family": "optimization",
+   "page": "gdz-a_textbook"
+  },
+  {
+   "id": "lab:sim/gdz-fig21-foldable",
+   "type": "Simulation",
+   "label": {
+    "ko": "그림 21. 폴더블 폰 수명 예측",
+    "en": "그림 21. 폴더블 폰 수명 예측"
+   },
+   "anchor": "#ch27",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "family": "optimization",
+   "page": "gdz-a_textbook"
+  },
+  {
+   "id": "lab:quiz/pgdz-ch20-1",
+   "type": "QuizItem",
+   "label": {
+    "ko": "특허의 권리 범위는 어디서 확인하나",
+    "en": "Check question ch20"
+   },
+   "anchor": "#ch20",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "family": "optimization",
+   "page": "gdz-a_textbook"
+  },
+  {
+   "id": "lab:quiz/pgdz-ch21-1",
+   "type": "QuizItem",
+   "label": {
+    "ko": "바닥 도착 뒤 w₁, w₂는 어떻게 되나",
+    "en": "Check question ch21"
+   },
+   "anchor": "#ch21",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "family": "optimization",
+   "page": "gdz-a_textbook"
+  },
+  {
+   "id": "lab:quiz/pgdz-ch22-1",
+   "type": "QuizItem",
+   "label": {
+    "ko": "둥근 그릇과 길쭉한 그릇 중 곧게 가는 쪽",
+    "en": "Check question ch22"
+   },
+   "anchor": "#ch22",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "family": "optimization",
+   "page": "gdz-a_textbook"
+  },
+  {
+   "id": "lab:quiz/pgdz-ch23-1",
+   "type": "QuizItem",
+   "label": {
+    "ko": "C에서 바닥에 닿으려면 무엇을 늘리나",
+    "en": "Check question ch23"
+   },
+   "anchor": "#ch23",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "family": "optimization",
+   "page": "gdz-a_textbook"
+  },
+  {
+   "id": "lab:quiz/pgdz-ch24-1",
+   "type": "QuizItem",
+   "label": {
+    "ko": "학습률 0.5에서 먼저 튀는 방향",
+    "en": "Check question ch24"
+   },
+   "anchor": "#ch24",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "family": "optimization",
+   "page": "gdz-a_textbook"
+  },
+  {
+   "id": "lab:quiz/pgdz-ch25-1",
+   "type": "QuizItem",
+   "label": {
+    "ko": "비율이 0.95에서 0.70이면 학습률은",
+    "en": "Check question ch25"
+   },
+   "anchor": "#ch25",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "family": "optimization",
+   "page": "gdz-a_textbook"
+  },
+  {
+   "id": "lab:quiz/pgdz-ch26-1",
+   "type": "QuizItem",
+   "label": {
+    "ko": "1100회차 cost 3은 몇 회차로 읽나",
+    "en": "Check question ch26"
+   },
+   "anchor": "#ch26",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "family": "optimization",
+   "page": "gdz-a_textbook"
+  },
+  {
+   "id": "lab:quiz/pgdz-ch27-1",
+   "type": "QuizItem",
+   "label": {
+    "ko": "크기 맞추기를 빼면 생기는 일",
+    "en": "Check question ch27"
+   },
+   "anchor": "#ch27",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "family": "optimization",
+   "page": "gdz-a_textbook"
+  },
+  {
    "id": "lab:work/ahn2026fish",
    "type": "Work",
    "label": {
@@ -1691,6 +2235,42 @@
    "label": {
     "ko": "kushalvyas convnet-burden ResNet-50",
     "en": "convnet-burden ResNet-50"
+   },
+   "page": "gdz-a_textbook",
+   "anchor": "#export",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:work/kr2610185",
+   "type": "Work",
+   "label": {
+    "ko": "주식회사 하나금융티아이 (2023) 배치 경사하강법의 학습률 조정 장치 및 방법 (등록특허 10-261018",
+    "en": "배치 경사하강법의 학습률 조정 장치 및 방법 (등록특허 10-2610185)"
+   },
+   "page": "gdz-a_textbook",
+   "anchor": "#export",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:work/kr2689776",
+   "type": "Work",
+   "label": {
+    "ko": "백석대학교산학협력단 (2024) 경사하강법을 이용한 플래시 메모리 기반 저장 장치의 수명 예측 방법 및 ",
+    "en": "경사하강법을 이용한 플래시 메모리 기반 저장 장치의 수명 예측 방법 및 시스템 (등록특허 10-2689776)"
    },
    "page": "gdz-a_textbook",
    "anchor": "#export",
@@ -2116,6 +2696,48 @@
    "confidence": "high"
   },
   {
+   "s": "lab:concept/cost-bowl",
+   "p": "lab:demonstratedBy",
+   "o": "lab:sim/gdz-fig16-cost-bowl",
+   "anchor": "#ch21",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:limitation/lr-too-large",
+   "p": "lab:demonstratedBy",
+   "o": "lab:sim/gdz-fig17-lr-sweep",
+   "anchor": "#ch24",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/lr-range-search",
+   "p": "lab:demonstratedBy",
+   "o": "lab:sim/gdz-fig18-lr-finder",
+   "anchor": "#ch25",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:task/flash-lifetime",
+   "p": "lab:demonstratedBy",
+   "o": "lab:sim/gdz-fig19-defect-curve",
+   "anchor": "#ch26",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/cost-matrix-lifetime",
+   "p": "lab:demonstratedBy",
+   "o": "lab:sim/gdz-fig20-cost-matrix",
+   "anchor": "#ch26",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:task/foldable-lifetime",
+   "p": "lab:demonstratedBy",
+   "o": "lab:sim/gdz-fig21-foldable",
+   "anchor": "#ch27",
+   "confidence": "high"
+  },
+  {
    "s": "lab:quiz/pgdz-ch0-1",
    "p": "lab:assesses",
    "o": "lab:concept/train-optimum",
@@ -2253,6 +2875,181 @@
    "p": "lab:assesses",
    "o": "lab:concept/time-series-split",
    "anchor": "#ch19",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/slope",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/cost-bowl",
+   "anchor": "#ch21",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/cost-bowl",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/standardization",
+   "anchor": "#ch22",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/standardization",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/collinear-valley",
+   "anchor": "#ch23",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/learning-rate",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:method/lr-range-search",
+   "anchor": "#ch25",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:metric/loss-reduction-ratio",
+   "p": "lab:partOf",
+   "o": "lab:method/lr-range-search",
+   "anchor": "#ch25",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/lr-scheduling-ratio",
+   "p": "lab:partOf",
+   "o": "lab:method/lr-range-search",
+   "anchor": "#ch25",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:limitation/lr-too-large",
+   "p": "lab:addressedBy",
+   "o": "lab:method/lr-range-search",
+   "anchor": "#ch25",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:limitation/lr-too-large",
+   "p": "lab:addressedBy",
+   "o": "lab:concept/standardization",
+   "anchor": "#ch22",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/cost-matrix-lifetime",
+   "p": "lab:partOf",
+   "o": "lab:task/flash-lifetime",
+   "anchor": "#ch26",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:metric/mse",
+   "p": "lab:relatedTo",
+   "o": "lab:method/cost-matrix-lifetime",
+   "anchor": "#ch26",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/lr-range-search",
+   "p": "lab:partOf",
+   "o": "lab:task/foldable-lifetime",
+   "anchor": "#ch27",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/cost-matrix-lifetime",
+   "p": "lab:partOf",
+   "o": "lab:task/foldable-lifetime",
+   "anchor": "#ch27",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/standardization",
+   "p": "lab:partOf",
+   "o": "lab:task/foldable-lifetime",
+   "anchor": "#ch27",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/cost-matrix-lifetime",
+   "p": "lab:contrastsWith",
+   "o": "lab:method/gradient-descent",
+   "anchor": "#ch26",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:claim/patent1-lr-search",
+   "p": "lab:supports",
+   "o": "lab:method/lr-range-search",
+   "anchor": "#ch25",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:claim/patent2-not-optimizer",
+   "p": "lab:supports",
+   "o": "lab:method/cost-matrix-lifetime",
+   "anchor": "#ch26",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:claim/patent2-13pct",
+   "p": "lab:supports",
+   "o": "lab:task/flash-lifetime",
+   "anchor": "#ch26",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:quiz/pgdz-ch20-1",
+   "p": "lab:assesses",
+   "o": "lab:task/foldable-lifetime",
+   "anchor": "#ch20",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:quiz/pgdz-ch21-1",
+   "p": "lab:assesses",
+   "o": "lab:concept/cost-bowl",
+   "anchor": "#ch21",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:quiz/pgdz-ch22-1",
+   "p": "lab:assesses",
+   "o": "lab:concept/standardization",
+   "anchor": "#ch22",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:quiz/pgdz-ch23-1",
+   "p": "lab:assesses",
+   "o": "lab:concept/collinear-valley",
+   "anchor": "#ch23",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:quiz/pgdz-ch24-1",
+   "p": "lab:assesses",
+   "o": "lab:limitation/lr-too-large",
+   "anchor": "#ch24",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:quiz/pgdz-ch25-1",
+   "p": "lab:assesses",
+   "o": "lab:method/lr-range-search",
+   "anchor": "#ch25",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:quiz/pgdz-ch26-1",
+   "p": "lab:assesses",
+   "o": "lab:method/cost-matrix-lifetime",
+   "anchor": "#ch26",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:quiz/pgdz-ch27-1",
+   "p": "lab:assesses",
+   "o": "lab:concept/standardization",
+   "anchor": "#ch27",
    "confidence": "high"
   },
   {
@@ -2543,6 +3340,62 @@
    "confidence": "high"
   },
   {
+   "s": "lab:concept/cost-bowl",
+   "p": "lab:broader",
+   "o": "lab:topic/gradient-descent",
+   "anchor": "#ch21",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/cost-bowl",
+   "p": "lab:broader",
+   "o": "lab:topic/calculus-optimization-math",
+   "anchor": "#ch21",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/standardization",
+   "p": "lab:broader",
+   "o": "lab:topic/feature-engineering",
+   "anchor": "#ch22",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/collinear-valley",
+   "p": "lab:broader",
+   "o": "lab:topic/calculus-optimization-math",
+   "anchor": "#ch23",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/lr-range-search",
+   "p": "lab:broader",
+   "o": "lab:topic/learning-rate-schedule",
+   "anchor": "#ch25",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/lr-scheduling-ratio",
+   "p": "lab:broader",
+   "o": "lab:topic/learning-rate-schedule",
+   "anchor": "#ch25",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:metric/loss-reduction-ratio",
+   "p": "lab:broader",
+   "o": "lab:topic/loss-function",
+   "anchor": "#ch25",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/cost-matrix-lifetime",
+   "p": "lab:broader",
+   "o": "lab:topic/loss-function",
+   "anchor": "#ch26",
+   "confidence": "high"
+  },
+  {
    "s": "lab:claim/lr-definition",
    "p": "lab:assertedIn",
    "o": "lab:work/ibm2024learning",
@@ -2588,6 +3441,27 @@
    "s": "lab:claim/resnet50-compute",
    "p": "lab:assertedIn",
    "o": "lab:work/convnet2018burden",
+   "anchor": "#export",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:claim/patent1-lr-search",
+   "p": "lab:assertedIn",
+   "o": "lab:work/kr2610185",
+   "anchor": "#export",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:claim/patent2-not-optimizer",
+   "p": "lab:assertedIn",
+   "o": "lab:work/kr2689776",
+   "anchor": "#export",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:claim/patent2-13pct",
+   "p": "lab:assertedIn",
+   "o": "lab:work/kr2689776",
    "anchor": "#export",
    "confidence": "high"
   },

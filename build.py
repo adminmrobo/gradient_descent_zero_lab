@@ -22,6 +22,12 @@ FIGS = [
     ('그림 5.', 'fig05_small_nn.html', '그림 5. 작은 신경망 선 그림', 460),
     ('그림 6.', 'fig06_resnet_layer.html', '그림 6. 사진 모델 첫 층', 480),
     ('그림 11.', 'fig11_shuffle.html', '그림 11. 섞기 3가지 비교', 440),
+    ('그림 16.', 'fig16_cost_bowl.html', '그림 16. 계수 두 개의 cost 그릇 (원 보고서 04절)', 640, 's4'),
+    ('그림 17.', 'fig17_lr_sweep.html', '그림 17. 학습률 다섯 가지 (원 보고서 03절 3-1)', 640, 's3'),
+    ('그림 18.', 'fig18_lr_finder.html', '그림 18. 학습률 자동 탐색 (특허 10-2610185 도 3·4)', 700),
+    ('그림 19.', 'fig19_defect_curve.html', '그림 19. 보증 뒤 불량 곡선 (특허 10-2689776 도 10)', 600),
+    ('그림 20.', 'fig20_cost_matrix.html', '그림 20. 비용 매트릭스 (특허 10-2689776 도 7·8)', 720),
+    ('그림 21.', 'fig21_foldable_system.html', '그림 21. 폴더블 폰 수명 예측 (과제 2 제안서 도 1·3)', 620),
 ]
 
 def fig_html(spec):
@@ -176,7 +182,7 @@ def hero(kind):
            else '시아·모아·하루가 묻고, 주판봇·초파리·박사가 답합니다. 기본서와 같은 장 번호, 같은 숫자, 같은 그림입니다.')
     return f'<figure class="cover"><img src="images/cover.webp" alt="{COVER_ALT}" width="1600" height="900"></figure><section class="hero"><div class="eyebrow">제로부터 시작하는 경사하강법 · {name}</div><h1>{name}</h1><p>{sub}</p></section>' + THREE + (CAST if kind == 'dialogue' else '')
 
-PARTS = ['00_start.md', '01_part1_calibration.md', '02_part2_no_formula.md', '03_part3_learning_rate.md', '04_part4_batch_epoch.md']
+PARTS = ['00_start.md', '01_part1_calibration.md', '02_part2_no_formula.md', '03_part3_learning_rate.md', '04_part4_batch_epoch.md', '05_part5_applied.md']
 for kind, title in [('textbook', '친절한 기본서 — 제로부터 시작하는 경사하강법'), ('dialogue', '연구소 식구들의 대화 — 제로부터 시작하는 경사하강법')]:
     out = page(kind, PARTS, title, '물고기 무게 예측 과제로 calibration부터 경사하강법·학습률·배치·에포크까지 처음부터 배웁니다.', hero(kind))
     (ROOT / f'{kind}.html').write_text(out, encoding='utf-8')

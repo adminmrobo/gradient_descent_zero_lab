@@ -1,0 +1,19 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>그림 19. 보증 뒤에 늘어나는 불량</title><link rel="stylesheet" href="common.css"></head><body>
+<h1>그림 19. 보증 회차 뒤에 빨리 늘어나는 불량 — 고정 방식과 특허 방식</h1>
+<p class="sub">등록특허 10-2689776 도 10의 시뮬레이션 숫자를 다시 그렸습니다. 가로축은 처리 회차(1회차 = 하루 쓰기 양 1번, DWPD), 세로축은 그때까지 쌓인 불량 블록 수입니다. 막대를 움직여 회차를 골라 보세요.</p>
+<div class="row"><label for="x">회차</label><input id="x" type="range" min="0" max="16" value="7"><b id="xv" style="min-width:70px"></b></div>
+<div class="chart" style="height:300px"><canvas id="cv" role="img" aria-label="회차별 누적 불량 수"></canvas></div>
+<div class="cards" style="margin-top:10px"><div class="card"><div class="k">쌓인 불량</div><div class="v" id="d"></div></div><div class="card"><div class="k">이번 10회차의 cost</div><div class="v" id="c"></div></div><div class="card"><div class="k">남은 예비 블록 (200개 중)</div><div class="v" id="s"></div></div><div class="card"><div class="k">고정 방식의 판단</div><div class="v" id="f" style="font-size:15px"></div></div></div>
+<p class="msg" id="msg"></p>
+<p class="note">특허의 가정: 보증 1000회차, 예비 블록 200개, 초기 불량 18개, 1000회차 뒤 10회차마다 새 불량이 2, 4, 6, … 개씩 늘어남. 특허 표의 cost는 "이번 10회차 새 불량 + 초기 불량 18"로 계산되어 있습니다(예: 1010회차 2 + 18 = 20). 쌓인 불량이 예비 블록 200개에 닿는 1130회차까지 쓸 수 있어, 1000회차에서 멈추는 고정 방식보다 약 13% 더 씁니다.</p>
+<script src="../vendor/chart.umd.js"></script><script src="common.js"></script><script>
+const X=[960,970,980,990,1000,1010,1020,1030,1040,1050,1060,1070,1080,1090,1100,1110,1120,1130],D=[18,18,18,18,18,20,24,30,38,48,60,74,90,108,128,150,174,200],C=[0,0,0,0,0,20,22,24,26,28,30,32,34,36,38,40,42,44];
+const sl=document.getElementById('x');sl.max=X.length-1;
+const vl={id:'v',afterDatasetsDraw(c){const i=+sl.value,x=c.scales.x.getPixelForValue(X[i]),a=c.chartArea,g=c.ctx;g.save();g.strokeStyle='#57606a';g.setLineDash([4,4]);g.beginPath();g.moveTo(x,a.top);g.lineTo(x,a.bottom);g.stroke();g.restore()}};
+const ch=new Chart(document.getElementById('cv'),{type:'scatter',plugins:[vl],data:{datasets:[{label:'쌓인 불량',data:X.map((x,i)=>({x,y:D[i]})),showLine:true,borderColor:COL.orange,backgroundColor:COL.orange,pointRadius:3},{label:'예비 블록 200개',data:[{x:960,y:200},{x:1140,y:200}],showLine:true,borderColor:COL.red,borderDash:[6,4],pointRadius:0,borderWidth:1.2},{label:'보증 1000회차',data:[{x:1000,y:0},{x:1000,y:220}],showLine:true,borderColor:COL.gray,borderDash:[3,3],pointRadius:0,borderWidth:1.2}]},
+options:{responsive:true,maintainAspectRatio:false,animation:false,plugins:{legend:{labels:{color:COL.ink,boxWidth:12}}},scales:{x:{...AX,min:955,max:1140,title:{display:true,text:'처리 회차 (DWPD)',color:COL.ink}},y:{...AX,min:0,max:220,title:{display:true,text:'쌓인 불량 블록 수',color:COL.ink}}}}});
+function show(){const i=+sl.value;document.getElementById('xv').textContent=X[i]+'회차';document.getElementById('d').textContent=D[i];document.getElementById('c').textContent=C[i];document.getElementById('s').textContent=Math.max(0,200-D[i]);
+ document.getElementById('f').textContent=X[i]<1000?'사용 가능':'수명 끝 (보증 지남)';
+ document.getElementById('msg').textContent=X[i]<=1000?'보증 회차까지는 초기 불량 18개 그대로입니다.':X[i]<1130?`보증은 지났지만 예비 블록이 ${200-D[i]}개 남아 아직 쓸 수 있습니다. 고정 방식은 이미 "끝"이라고 판단합니다.`:'쌓인 불량이 예비 블록 200개에 닿았습니다. 여기가 실제 수명 끝(1130회차)입니다.';ch.update();postHeight()}
+sl.oninput=show;show();
+</script></body></html>

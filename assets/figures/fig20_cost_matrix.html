@@ -1,0 +1,29 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>그림 20. 비용 매트릭스로 남은 수명 읽기</title><link rel="stylesheet" href="common.css"></head><body>
+<h1>그림 20. 비용 매트릭스로 남은 수명 읽기 — 범위 안이면 그대로, 밖이면 회차를 고쳐서</h1>
+<p class="sub">등록특허 10-2689776 도 7·도 8을 다시 그렸습니다. 표본 메모리 여러 개를 시험해 회차마다 cost가 나온 범위(최소~최대)를 표로 만들어 두고, 검사할 메모리의 cost가 어느 회차 범위에 드는지 찾습니다.</p>
+<div class="row"><label>지금 회차</label><span id="rs"></span></div>
+<div class="row"><label for="cc">이번 cost</label><input id="cc" type="range" min="0" max="20" value="5"><b id="ccv" style="min-width:30px"></b><label for="dd">지금까지 불량</label><input id="dd" type="range" min="0" max="40" value="5"><b id="ddv" style="min-width:30px"></b></div>
+<svg id="sv" viewBox="0 0 560 230" width="100%" role="img" aria-label="회차별 cost 범위와 검사할 메모리의 cost"></svg>
+<div class="cards"><div class="card"><div class="k">판정</div><div class="v" id="j" style="font-size:15px"></div></div><div class="card"><div class="k">읽을 회차</div><div class="v" id="u"></div></div><div class="card"><div class="k">남은 회차 (최대 1600까지)</div><div class="v" id="rm"></div></div><div class="card"><div class="k">남을 예비 블록 (100개 중)</div><div class="v" id="sp"></div></div></div>
+<p class="msg" id="msg"></p>
+<table><thead><tr><th>회차</th><th>최대 불량</th><th>최소 cost</th><th>최대 cost</th><th>평균 cost</th></tr></thead><tbody><tr><td>1000</td><td>8</td><td>0</td><td>8</td><td>3</td></tr><tr><td>1100</td><td>15</td><td>6</td><td>15</td><td>7</td></tr><tr><td>1200</td><td>25</td><td>13</td><td>19</td><td>12</td></tr></tbody></table>
+<p class="note">표의 숫자와 예시(회차 1000, cost 5 → 남은 600회차·예비 블록 90%, cost 11 → 1100회차로 고쳐 읽음)는 특허 [0083]~[0097]과 도 7의 값입니다. 예비 블록 추정 = 100 − (지금까지 불량 + 이번 cost). cost를 "곧 생길 불량 수"로 보기 때문입니다.</p>
+<script src="common.js"></script><script>
+const M=[{x:1000,mn:0,mx:8},{x:1100,mn:6,mx:15},{x:1200,mn:13,mx:19}];let ri=0;
+document.getElementById('rs').innerHTML=M.map((m,i)=>`<button data-i="${i}"${i?'':' class="on"'}>${m.x}</button>`).join(' ');
+document.querySelectorAll('#rs button').forEach(b=>b.onclick=()=>{ri=+b.dataset.i;document.querySelectorAll('#rs button').forEach(x=>x.classList.toggle('on',x===b));show()});
+const xs=i=>110+i*170,ys=v=>200-v*8.5;
+function show(){const c=+document.getElementById('cc').value,d=+document.getElementById('dd').value,m=M[ri];document.getElementById('ccv').textContent=c;document.getElementById('ddv').textContent=d;
+ const inR=c>=m.mn&&c<=m.mx;let ui=ri;if(!inR){let best=null;M.forEach((q,k)=>{if(c>=q.mn&&c<=q.mx&&(best===null||Math.abs(k-ri)<Math.abs(best-ri)))best=k});ui=best}
+ let s='<line x1="60" y1="200" x2="540" y2="200" stroke="#c2c2c2"/><text x="10" y="20" font-size="12" fill="#57606a">cost</text>';
+ for(let v=0;v<=20;v+=5)s+=`<text x="52" y="${ys(v)+4}" font-size="11" text-anchor="end" fill="#57606a">${v}</text><line x1="56" y1="${ys(v)}" x2="540" y2="${ys(v)}" stroke="#f0f0f0"/>`;
+ M.forEach((q,k)=>{s+=`<rect x="${xs(k)-22}" y="${ys(q.mx)}" width="44" height="${ys(q.mn)-ys(q.mx)}" rx="5" fill="${k===ui&&ui!==null?'#cfe3f8':'#eef2f6'}" stroke="${k===ri?'#257de0':'#c2c2c2'}"/><text x="${xs(k)}" y="220" font-size="12" text-anchor="middle" fill="#1f2328">${q.x}회차</text>`});
+ s+=`<circle cx="${xs(ri)}" cy="${ys(c)}" r="7" fill="${inR?'#00a888':'#dc3c3d'}"/><text x="${xs(ri)+12}" y="${ys(c)+4}" font-size="12" fill="${inR?'#00a888':'#dc3c3d'}">C (cost ${c})</text>`;
+ if(!inR&&ui!==null)s+=`<line x1="${xs(ri)+8}" y1="${ys(c)}" x2="${xs(ui)-10}" y2="${ys(c)}" stroke="#f47230" stroke-width="2" stroke-dasharray="5 3"><animate attributeName="x2" from="${xs(ri)+8}" to="${xs(ui)-10}" dur=".8s" fill="freeze"/></line><circle cx="${xs(ui)}" cy="${ys(c)}" r="7" fill="#f47230"/><text x="${xs(ui)+12}" y="${ys(c)-8}" font-size="12" fill="#f47230">D</text>`;
+ document.getElementById('sv').innerHTML=s;
+ document.getElementById('j').textContent=inR?'범위 안':ui===null?'표에 맞는 범위 없음':'범위 밖 → 회차 보정';
+ const ux=ui===null?null:M[ui].x;document.getElementById('u').textContent=ux===null?'—':ux;document.getElementById('rm').textContent=ux===null?'—':(1600-ux);
+ const sp=100-(d+c);document.getElementById('sp').textContent=sp+'개 ('+sp+'%)';
+ document.getElementById('msg').textContent=inR?`cost ${c}은 ${m.x}회차 범위 ${m.mn}~${m.mx} 안입니다. 그대로 ${m.x}회차로 읽어 남은 회차는 ${1600-m.x}입니다.`:ui===null?'이 cost를 담는 회차가 표에 없습니다(이 그림은 표의 세 회차만 씁니다).':`cost ${c}은 ${m.x}회차 범위 ${m.mn}~${m.mx} 밖입니다. 이 cost를 담는 가장 가까운 회차 ${ux}로 고쳐 읽어, 남은 회차는 ${1600-ux}입니다. ${ux>m.x?'불량이 예상보다 빨리 늘어 수명이 줄어든 셈입니다.':'불량이 예상보다 적어 수명이 늘어난 셈입니다.'}`;postHeight()}
+document.getElementById('cc').oninput=show;document.getElementById('dd').oninput=show;show();
+</script></body></html>

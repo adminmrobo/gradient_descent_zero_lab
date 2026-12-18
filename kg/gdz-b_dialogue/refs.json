@@ -168,5 +168,78 @@
    "checkedBy": "페이지 출처 목록에서 옮김 (외부 대조 안 함)",
    "checkedSource": "page"
   }
+ },
+ {
+  "id": "kr2610185",
+  "type": "patent",
+  "title": "배치 경사하강법의 학습률 조정 장치 및 방법 (등록특허 10-2610185)",
+  "author": [
+   {
+    "literal": "주식회사 하나금융티아이"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2023
+    ]
+   ]
+  },
+  "URL": "assets/source/applied/KR10-2610185B1.pdf",
+  "lab": {
+   "work": "lab:work/kr2610185",
+   "role": "primary",
+   "supports": [
+    "lab:claim/patent1-lr-search"
+   ],
+   "locs": [],
+   "verified": {
+    "title": true,
+    "author": true,
+    "year": true,
+    "container": false,
+    "pages": false,
+    "doi": false
+   },
+   "checkedBy": "페이지 출처 목록에서 옮김 (외부 대조 안 함)",
+   "checkedSource": "page"
+  }
+ },
+ {
+  "id": "kr2689776",
+  "type": "patent",
+  "title": "경사하강법을 이용한 플래시 메모리 기반 저장 장치의 수명 예측 방법 및 시스템 (등록특허 10-2689776)",
+  "author": [
+   {
+    "literal": "백석대학교산학협력단"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2024
+    ]
+   ]
+  },
+  "URL": "assets/source/applied/KR10-2689776B1.pdf",
+  "lab": {
+   "work": "lab:work/kr2689776",
+   "role": "primary",
+   "supports": [
+    "lab:claim/patent2-not-optimizer",
+    "lab:claim/patent2-13pct"
+   ],
+   "locs": [],
+   "verified": {
+    "title": true,
+    "author": true,
+    "year": true,
+    "container": false,
+    "pages": false,
+    "doi": false
+   },
+   "checkedBy": "페이지 출처 목록에서 옮김 (외부 대조 안 함)",
+   "checkedSource": "page"
+  }
  }
 ]

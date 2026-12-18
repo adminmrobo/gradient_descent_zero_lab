@@ -1,0 +1,25 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>그림 17. 학습률 다섯 가지</title><link rel="stylesheet" href="common.css"></head><body>
+<h1>그림 17. 학습률 다섯 가지로 200에포크 — 물고기 1,241마리 전체</h1>
+<p class="sub">원 보고서 03절 3-1을 다시 그렸습니다. 전체 데이터로 한 번에 고치고, 학습률만 0.001 / 0.01 / 0.05 / 0.1 / 0.5로 바꿨습니다. 버튼을 눌러 선을 켜고 끌 수 있습니다. 세로축은 10배 단위 눈금입니다.</p>
+<div class="row" id="seg"></div>
+<div class="chart" style="height:320px"><canvas id="cv" role="img" aria-label="학습률별 cost 곡선"></canvas></div>
+<table style="margin-top:10px"><thead><tr><th style="text-align:left">학습률</th><th>판정</th><th>200에포크 뒤 cost</th><th style="text-align:left">읽는 법</th></tr></thead><tbody id="tb"></tbody></table>
+<p class="note">곡선은 원 보고서가 노트북과 같은 설정으로 브라우저에서 다시 계산한 방식 그대로입니다. 0.1의 200에포크 뒤 값 15,160.23은 노트북 출력값입니다. 점선은 회귀가 계산식으로 구한 cost 14,680.30입니다.</p>
+<script src="../vendor/chart.umd.js"></script><script src="common.js"></script><script>
+const LR_MSE=14680.30, LAM=[8.2,1.45,.85,.002,.0012,2.0], E0=[92401,1300,700,300,185,143649];
+const N_TR=1241;
+function fullCurve(eta,epochs){const out=[];let div=false;
+  for(let t=1;t<=epochs;t++){let m=LR_MSE;for(let i=0;i<6;i++){const r=1-eta*LAM[i];m+=E0[i]*Math.pow(r*r,t);}
+    if(!isFinite(m)||m>1e15){div=true;break;}out.push([t,m]);}
+  return{pts:out,diverged:div};}
+
+const ETAS=[.001,.01,.05,.1,.5],CL=[COL.gray,COL.blue,COL.aqua,'#7F77DD',COL.red];const on=[1,1,1,1,1];
+const R=ETAS.map(e=>fullCurve(e,200));
+const READ={.001:'200에포크 뒤에도 아직 내려가는 중',.01:'천천히 내려가 바닥에 가까워짐',.05:'빠르게 내려감',.1:'가장 빨리 바닥 근처 (노트북 15,160.23)',.5:'바닥 양옆으로 점점 크게 튀어 멀어짐 → 발산'};
+document.getElementById('tb').innerHTML=ETAS.map((e,i)=>`<tr><td style="text-align:left;color:${CL[i]}"><b>${e}</b></td><td>${R[i].diverged?'발산':'수렴'}</td><td>${R[i].diverged?'—':(e===.1?'15,160.23':Math.round(R[i].pts.at(-1)[1]).toLocaleString('ko-KR'))}</td><td style="text-align:left">${READ[e]}</td></tr>`).join('');
+const ch=new Chart(document.getElementById('cv'),{type:'scatter',data:{datasets:[]},options:{responsive:true,maintainAspectRatio:false,animation:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.dataset.label+' · '+Math.round(c.parsed.x)+'에포크 · cost '+Math.round(c.parsed.y).toLocaleString('ko-KR')}}},
+scales:{x:{...AX,min:0,max:200,title:{display:true,text:'에포크',color:COL.ink}},y:{...AX,type:'logarithmic',min:1e4,max:1e9,ticks:{...AX.ticks,callback:v=>[1e4,1e5,1e6,1e7,1e8,1e9].includes(v)?v.toLocaleString('ko-KR'):''},title:{display:true,text:'cost (훈련 데이터)',color:COL.ink}}}}});
+function draw(){ch.data.datasets=ETAS.map((e,i)=>({label:'학습률 '+e,data:on[i]?R[i].pts.filter(p=>p[1]<1e9).map(p=>({x:p[0],y:p[1]})):[],showLine:true,borderColor:CL[i],backgroundColor:CL[i],pointRadius:0,borderWidth:e===.1?2.6:1.8,borderDash:e===.001?[4,4]:[]})).concat([{label:'회귀의 답',data:[{x:0,y:LR_MSE},{x:200,y:LR_MSE}],showLine:true,borderColor:COL.ink,borderDash:[6,4],borderWidth:1,pointRadius:0}]);ch.update();postHeight()}
+document.getElementById('seg').innerHTML=ETAS.map((e,i)=>`<button class="on" data-i="${i}" style="color:${CL[i]}">${e}</button>`).join('');
+document.querySelectorAll('#seg button').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;on[i]=!on[i];b.classList.toggle('on',!!on[i]);b.style.opacity=on[i]?1:.45;draw()});draw();
+</script></body></html>

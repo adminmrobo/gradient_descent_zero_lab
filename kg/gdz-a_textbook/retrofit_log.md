@@ -1,6 +1,6 @@
 # 개조 기록 — textbook.html
 - 날짜: 2026-12-18 · 도구: retrofit.py (build.py가 빌드 끝에 자동 실행) · AI: Claude Opus 5.5
-- 결과: 노드 82 · 관계 126 · 문헌 9 · 점검 오류 0 · 경고 1
+- 결과: 노드 110 · 관계 168 · 문헌 11 · 점검 오류 0 · 경고 1
 ## 뼈대 밖 항목 (맞는 주제가 없어 broader를 걸지 않음)
 - lab:task/fish-weight-regression, lab:dataset/fish-market-x10 — 과제·데이터라 주제 대신 evaluatedOn으로 연결
 ## 발견한 문제 (고치지 않음)

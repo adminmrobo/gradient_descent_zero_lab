@@ -1,5 +1,5 @@
 {
- "note": "KG_00_registry에 더할 새 ID (제로부터 시작하는 경사하강법)",
+ "note": "KG_00_registry에 더할 새 ID (제로부터 시작하는 경사하강법, 5부 활용편 포함)",
  "entries": [
   {
    "id": "lab:task/fish-weight-regression",
@@ -700,6 +700,266 @@
    ]
   },
   {
+   "id": "lab:concept/cost-bowl",
+   "type": "Concept",
+   "label_ko": "계수 두 개의 cost 그릇",
+   "label_en": "Two-parameter cost surface",
+   "pages": [
+    "gdz-a_textbook",
+    "gdz-b_dialogue"
+   ]
+  },
+  {
+   "id": "lab:concept/standardization",
+   "type": "Concept",
+   "label_ko": "표준화 (값의 크기 맞추기)",
+   "label_en": "Standardization",
+   "pages": [
+    "gdz-a_textbook",
+    "gdz-b_dialogue"
+   ]
+  },
+  {
+   "id": "lab:concept/collinear-valley",
+   "type": "Concept",
+   "label_ko": "거의 같은 두 값이 만드는 골짜기",
+   "label_en": "Collinearity valley",
+   "pages": [
+    "gdz-a_textbook",
+    "gdz-b_dialogue"
+   ]
+  },
+  {
+   "id": "lab:method/lr-range-search",
+   "type": "Method",
+   "label_ko": "기본 학습률 찾기 (2배씩 키우기)",
+   "label_en": "Learning-rate search",
+   "pages": [
+    "gdz-a_textbook",
+    "gdz-b_dialogue"
+   ]
+  },
+  {
+   "id": "lab:method/lr-scheduling-ratio",
+   "type": "Method",
+   "label_ko": "학습률 조절 (2에포크마다 0.5배)",
+   "label_en": "Ratio-based LR scheduling",
+   "pages": [
+    "gdz-a_textbook",
+    "gdz-b_dialogue"
+   ]
+  },
+  {
+   "id": "lab:metric/loss-reduction-ratio",
+   "type": "Metric",
+   "label_ko": "손실감소비율",
+   "label_en": "Loss reduction ratio",
+   "pages": [
+    "gdz-a_textbook",
+    "gdz-b_dialogue"
+   ]
+  },
+  {
+   "id": "lab:method/cost-matrix-lifetime",
+   "type": "Method",
+   "label_ko": "비용 매트릭스 수명 예측",
+   "label_en": "Cost-matrix lifetime prediction",
+   "pages": [
+    "gdz-a_textbook",
+    "gdz-b_dialogue"
+   ]
+  },
+  {
+   "id": "lab:task/flash-lifetime",
+   "type": "Task",
+   "label_ko": "플래시 메모리 수명 예측",
+   "label_en": "Flash memory lifetime prediction",
+   "pages": [
+    "gdz-a_textbook",
+    "gdz-b_dialogue"
+   ]
+  },
+  {
+   "id": "lab:task/foldable-lifetime",
+   "type": "Task",
+   "label_ko": "폴더블 폰 잔여 폴딩 수명 예측",
+   "label_en": "Foldable device lifetime prediction",
+   "pages": [
+    "gdz-a_textbook",
+    "gdz-b_dialogue"
+   ]
+  },
+  {
+   "id": "lab:claim/patent1-lr-search",
+   "type": "Claim",
+   "label_ko": "특허 1은 배치별 손실감소비율로 기본 학습률을 찾고 세대별 평균으로 학습률을 조절한다",
+   "label_en": "Patent 10-2610185 claim 1",
+   "pages": [
+    "gdz-a_textbook",
+    "gdz-b_dialogue"
+   ]
+  },
+  {
+   "id": "lab:claim/patent2-not-optimizer",
+   "type": "Claim",
+   "label_ko": "특허 2의 경사하강법은 최적값을 찾는 목적이 아니라 불량률 곡선 학습과 수명 예측에 쓰인다",
+   "label_en": "Patent 10-2689776 [0050]",
+   "pages": [
+    "gdz-a_textbook",
+    "gdz-b_dialogue"
+   ]
+  },
+  {
+   "id": "lab:claim/patent2-13pct",
+   "type": "Claim",
+   "label_ko": "특허 2 시뮬레이션에서 고정 방식 1000 대비 1130 회차까지 사용(약 13%)",
+   "label_en": "Patent 10-2689776 simulation",
+   "pages": [
+    "gdz-a_textbook",
+    "gdz-b_dialogue"
+   ]
+  },
+  {
+   "id": "lab:sim/gdz-fig16-cost-bowl",
+   "type": "Simulation",
+   "label_ko": "그림 16. 계수 두 개의 cost 그릇",
+   "label_en": "그림 16. 계수 두 개의 cost 그릇",
+   "pages": [
+    "gdz-a_textbook",
+    "gdz-b_dialogue"
+   ]
+  },
+  {
+   "id": "lab:sim/gdz-fig17-lr-sweep",
+   "type": "Simulation",
+   "label_ko": "그림 17. 학습률 다섯 가지",
+   "label_en": "그림 17. 학습률 다섯 가지",
+   "pages": [
+    "gdz-a_textbook",
+    "gdz-b_dialogue"
+   ]
+  },
+  {
+   "id": "lab:sim/gdz-fig18-lr-finder",
+   "type": "Simulation",
+   "label_ko": "그림 18. 학습률 자동 탐색",
+   "label_en": "그림 18. 학습률 자동 탐색",
+   "pages": [
+    "gdz-a_textbook",
+    "gdz-b_dialogue"
+   ]
+  },
+  {
+   "id": "lab:sim/gdz-fig19-defect-curve",
+   "type": "Simulation",
+   "label_ko": "그림 19. 보증 뒤 불량 곡선",
+   "label_en": "그림 19. 보증 뒤 불량 곡선",
+   "pages": [
+    "gdz-a_textbook",
+    "gdz-b_dialogue"
+   ]
+  },
+  {
+   "id": "lab:sim/gdz-fig20-cost-matrix",
+   "type": "Simulation",
+   "label_ko": "그림 20. 비용 매트릭스",
+   "label_en": "그림 20. 비용 매트릭스",
+   "pages": [
+    "gdz-a_textbook",
+    "gdz-b_dialogue"
+   ]
+  },
+  {
+   "id": "lab:sim/gdz-fig21-foldable",
+   "type": "Simulation",
+   "label_ko": "그림 21. 폴더블 폰 수명 예측",
+   "label_en": "그림 21. 폴더블 폰 수명 예측",
+   "pages": [
+    "gdz-a_textbook",
+    "gdz-b_dialogue"
+   ]
+  },
+  {
+   "id": "lab:quiz/pgdz-ch20-1",
+   "type": "QuizItem",
+   "label_ko": "특허의 권리 범위는 어디서 확인하나",
+   "label_en": "Check question ch20",
+   "pages": [
+    "gdz-a_textbook",
+    "gdz-b_dialogue"
+   ]
+  },
+  {
+   "id": "lab:quiz/pgdz-ch21-1",
+   "type": "QuizItem",
+   "label_ko": "바닥 도착 뒤 w₁, w₂는 어떻게 되나",
+   "label_en": "Check question ch21",
+   "pages": [
+    "gdz-a_textbook",
+    "gdz-b_dialogue"
+   ]
+  },
+  {
+   "id": "lab:quiz/pgdz-ch22-1",
+   "type": "QuizItem",
+   "label_ko": "둥근 그릇과 길쭉한 그릇 중 곧게 가는 쪽",
+   "label_en": "Check question ch22",
+   "pages": [
+    "gdz-a_textbook",
+    "gdz-b_dialogue"
+   ]
+  },
+  {
+   "id": "lab:quiz/pgdz-ch23-1",
+   "type": "QuizItem",
+   "label_ko": "C에서 바닥에 닿으려면 무엇을 늘리나",
+   "label_en": "Check question ch23",
+   "pages": [
+    "gdz-a_textbook",
+    "gdz-b_dialogue"
+   ]
+  },
+  {
+   "id": "lab:quiz/pgdz-ch24-1",
+   "type": "QuizItem",
+   "label_ko": "학습률 0.5에서 먼저 튀는 방향",
+   "label_en": "Check question ch24",
+   "pages": [
+    "gdz-a_textbook",
+    "gdz-b_dialogue"
+   ]
+  },
+  {
+   "id": "lab:quiz/pgdz-ch25-1",
+   "type": "QuizItem",
+   "label_ko": "비율이 0.95에서 0.70이면 학습률은",
+   "label_en": "Check question ch25",
+   "pages": [
+    "gdz-a_textbook",
+    "gdz-b_dialogue"
+   ]
+  },
+  {
+   "id": "lab:quiz/pgdz-ch26-1",
+   "type": "QuizItem",
+   "label_ko": "1100회차 cost 3은 몇 회차로 읽나",
+   "label_en": "Check question ch26",
+   "pages": [
+    "gdz-a_textbook",
+    "gdz-b_dialogue"
+   ]
+  },
+  {
+   "id": "lab:quiz/pgdz-ch27-1",
+   "type": "QuizItem",
+   "label_ko": "크기 맞추기를 빼면 생기는 일",
+   "label_en": "Check question ch27",
+   "pages": [
+    "gdz-a_textbook",
+    "gdz-b_dialogue"
+   ]
+  },
+  {
    "id": "lab:work/ahn2026fish",
    "type": "Work",
    "label_ko": "안상선 (2026) 과제 1. 알고리즘 — 경사하강법 실습 보고서",
@@ -774,6 +1034,26 @@
    "label_en": "convnet-burden ResNet-50",
    "pages": [
     "gdz-a_textbook"
+   ]
+  },
+  {
+   "id": "lab:work/kr2610185",
+   "type": "Work",
+   "label_ko": "주식회사 하나금융티아이 (2023) 배치 경사하강법의 학습률 조정 장치 및 방법 (등록특허 10-261018",
+   "label_en": "배치 경사하강법의 학습률 조정 장치 및 방법 (등록특허 10-2610185)",
+   "pages": [
+    "gdz-a_textbook",
+    "gdz-b_dialogue"
+   ]
+  },
+  {
+   "id": "lab:work/kr2689776",
+   "type": "Work",
+   "label_ko": "백석대학교산학협력단 (2024) 경사하강법을 이용한 플래시 메모리 기반 저장 장치의 수명 예측 방법 및 ",
+   "label_en": "경사하강법을 이용한 플래시 메모리 기반 저장 장치의 수명 예측 방법 및 시스템 (등록특허 10-2689776)",
+   "pages": [
+    "gdz-a_textbook",
+    "gdz-b_dialogue"
    ]
   },
   {

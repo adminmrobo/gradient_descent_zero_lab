@@ -1,0 +1,21 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>그림 21. 두 특허를 합친 폴더블 수명 예측</title><link rel="stylesheet" href="common.css">
+<style>.st rect{fill:#fff;stroke:#c2c2c2}.st .on rect{fill:#e8f1fc;stroke:#257de0;stroke-width:2}.st text{font-size:12px;fill:#1f2328}.st .s{font-size:11px;fill:#57606a}</style></head><body>
+<h1>그림 21. 두 특허를 합친 폴더블 폰 수명 예측 — 과제 2 제안서의 구성</h1>
+<p class="sub">과제 2 제안서의 도 1(구성)과 도 3(보정)을 다시 그렸습니다. 「다음」을 누르면 데이터가 한 단계씩 흘러가고, 단계마다 본편·활용편의 어느 장과 같은지 보여 줍니다.</p>
+<div class="row"><button id="prev">◀ 이전</button><button id="next">다음 ▶</button><span id="pos" class="sub" style="margin:0"></span></div>
+<svg class="st" viewBox="0 0 640 140" width="100%" role="img" aria-label="수명 예측 6단계 흐름"><g id="g"></g></svg>
+<p class="msg" id="msg"></p>
+<svg id="cv" viewBox="0 0 640 250" width="100%" role="img" aria-label="폴딩 횟수에 따른 열화 cost와 보정"></svg>
+<p class="note">20만 회 보증, 35만 회 한계, 상관 0.95 기준, 31만 회 보정 같은 숫자는 제안서가 든 예시 값이며 측정 자료에서 나온 값이 아닙니다.</p>
+<script src="common.js"></script><script>
+const ST=[['센서 모으기','홀·관성·온도·패널','폴딩 횟수, 접는 속도, 온도, 패널 저항을 모읍니다.','—'],['크기 맞추기','표준화·겹친 값 합치기','단위가 다른 값을 같은 크기로 맞추고, 거의 같은 값(상관 0.95 이상)은 하나로 합칩니다. 그릇을 둥글게 만들어 발산을 막는 단계입니다.','22·23장'],['학습률 자동 조절','특허 1 방식','고친 뒤 cost ÷ 고치기 전 cost로 학습률을 2배씩 키우다 되돌리고, 에포크마다 줄입니다. 경사하강법이 실제로 반복 계산을 하는 곳은 여기입니다.','14·17·25장'],['비용 매트릭스','특허 2 방식','시험 기기들로 폴딩 회차마다 cost 범위(최소~최대)를 표로 만듭니다.','26장'],['수명 읽기·보정','범위 안/밖','지금 cost가 범위 안이면 그 회차로, 밖이면 가장 가까운 회차로 고쳐 남은 폴딩 횟수를 읽습니다.','26장'],['화면 알림','UI','보정으로 수명이 줄면 점검 권고를 화면에 띄웁니다.','—']];
+let i=0;function draw(){let s='';ST.forEach((t,k)=>{const x=6+k*106;s+=`<g class="${k===i?'on':''}"><rect x="${x}" y="20" width="96" height="70" rx="8"/><text x="${x+48}" y="48" text-anchor="middle">${t[0]}</text><text class="s" x="${x+48}" y="68" text-anchor="middle">${t[1]}</text></g>`+(k<5?`<text x="${x+101}" y="60" text-anchor="middle" fill="#8b949e">›</text>`:'')+`<text class="s" x="${x+48}" y="112" text-anchor="middle">${t[3]}</text>`});
+ document.getElementById('g').innerHTML=s;document.getElementById('msg').textContent=(i+1)+'. '+ST[i][0]+' — '+ST[i][2];document.getElementById('pos').textContent=(i+1)+' / 6';
+ const X=v=>60+(v-150000)/220000*560,Y=v=>220-v*2;let c='<line x1="60" y1="220" x2="620" y2="220" stroke="#c2c2c2"/><line x1="60" y1="20" x2="60" y2="220" stroke="#c2c2c2"/><text x="340" y="246" font-size="12" text-anchor="middle" fill="#57606a">누적 폴딩 횟수</text><text x="14" y="16" font-size="12" fill="#57606a">열화 cost</text>';
+ [[200000,'20만(보증)'],[250000,'25만'],[300000,'30만'],[350000,'35만(한계)']].forEach(([v,l])=>c+=`<text x="${X(v)}" y="236" font-size="11" text-anchor="middle" fill="#57606a">${l}</text>`);
+ c+=`<line x1="${X(200000)}" y1="20" x2="${X(200000)}" y2="220" stroke="#c2c2c2" stroke-dasharray="3 3"/>`;let p='',lo='',hi='';for(let v=150000;v<=355000;v+=5000){const m=v<200000?5:5+((v-200000)/150000)**2*85;p+=(p?'L':'M')+X(v)+' '+Y(m);lo+=(lo?'L':'M')+X(v)+' '+Y(m*.8);hi+=(hi?'L':'M')+X(v)+' '+Y(m*1.25+2)}
+ c+=`<path d="${hi}" fill="none" stroke="#cfe3f8" stroke-width="10" opacity=".9"/><path d="${p}" fill="none" stroke="#257de0" stroke-width="2"/><text x="${X(330000)}" y="${Y(70)}" font-size="11" fill="#257de0">학습된 평균 cost</text>`;
+ if(i>=4){const mB=5+((250000-200000)/150000)**2*85,mC=5+((310000-200000)/150000)**2*85,xD=200000+Math.sqrt((mC-5)/85)*150000;c+=`<circle cx="${X(250000)}" cy="${Y(mB)}" r="6" fill="#00a888"/><text x="${X(250000)+8}" y="${Y(mB)+16}" font-size="11" fill="#00a888">B 정상</text><circle cx="${X(250000)}" cy="${Y(mC)}" r="6" fill="#dc3c3d"/><text x="${X(250000)-8}" y="${Y(mC)-8}" font-size="11" text-anchor="end" fill="#dc3c3d">C 급격한 열화</text><line x1="${X(250000)+8}" y1="${Y(mC)}" x2="${X(xD)-8}" y2="${Y(mC)}" stroke="#f47230" stroke-width="2" stroke-dasharray="5 3"><animate attributeName="x2" from="${X(250000)+8}" to="${X(xD)-8}" dur=".8s" fill="freeze"/></line><circle cx="${X(xD)}" cy="${Y(mC)}" r="6" fill="#f47230"/><text x="${X(xD)+8}" y="${Y(mC)+4}" font-size="11" fill="#f47230">D 보정 회차 약 ${Math.round(xD/10000)}만</text>`}
+ document.getElementById('cv').innerHTML=c;postHeight()}
+document.getElementById('next').onclick=()=>{if(i<5){i++;draw()}};document.getElementById('prev').onclick=()=>{if(i>0){i--;draw()}};draw();
+</script></body></html>
