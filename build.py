@@ -181,3 +181,13 @@ for kind, title in [('textbook', '친절한 기본서 — 제로부터 시작하
     out = page(kind, PARTS, title, '물고기 무게 예측 과제로 calibration부터 경사하강법·학습률·배치·에포크까지 처음부터 배웁니다.', hero(kind))
     (ROOT / f'{kind}.html').write_text(out, encoding='utf-8')
     print('built', kind, len(out))
+
+
+# 지식 색인(#kg)·꾸러미(#export) 붙이기 — ai-lab-retrofit 도구 (kg/ 폴더의 JSON이 원본)
+import subprocess, os
+for name, slug in (() if os.environ.get('NO_KG') else (('textbook', 'gdz-a_textbook'), ('dialogue', 'gdz-b_dialogue'))):
+    subprocess.run(['python3', 'tools/kg/retrofit.py', f'{name}.html', '--kg', f'kg/{slug}/kg.json', '--refs', f'kg/{slug}/refs.json',
+                    '--meta', f'kg/{slug}/meta.json', '--backbone', 'tools/kg/backbone_ai.json', '--js', 'assets/js/kgx.js'], cwd=ROOT, check=True)
+    bak = ROOT / f'{name}.html.bak'
+    if bak.exists():
+        bak.unlink()
