@@ -72,6 +72,16 @@ def preprocess(md):
         out.append(ln)
     return '\n'.join(out)
 
+SCENES = {
+    1: ('scene_ch01', '주판봇이 파란 카드를 자신 있게 들고, 초파리가 조금 짧은 막대가 그려진 주황 카드를 내밀며 갸웃한다. 가운데 저울 위에 물고기, 왼쪽에서 박사가 지켜본다.'),
+    8: ('scene_ch08', '칠판에 작은·중간·큰 물고기와 직선·위로 휘는 선. 모아가 휘는 선을 가리키며 묻고, 시아는 공책을 들고, 박사가 설명하려 손을 내민다.'),
+    10: ('scene_ch10', '하루가 화이트보드의 U자 곡선 한 점에 투명한 자를 대고 기울어진 정도를 살피고, 모아가 옆에서 들여다본다.'),
+    14: ('scene_ch14', 'U자 곡선 세 개. 점이 촘촘하게 위에서 멈춘 곡선을 X1이, 점이 바닥 깃발에 닿은 곡선을 하루가 가리키고, 점이 바닥 양옆을 오가는 곡선 앞에서 주판봇이 머리를 긁는다.'),
+    17: ('scene_ch17', '물고기 상자 두 줄. 왼쪽 시아는 모두 본 뒤 큰 체크 하나를, 오른쪽 모아는 몇 상자마다 작은 체크를 붙이고, 초파리가 초시계를 들고 비교한다.'),
+    18: ('scene_ch18', '초파리가 작은 신경망 모형과 천장 가까이 쌓인 사진 더미를 보여 주고, 옆의 계산 장치에 경고등이 켜졌다. X1이 놀라고 박사는 끄덕인다.'),
+}
+COVER_ALT = '밝은 연구실. 하루가 물고기를 자로 재고, 시아·모아가 기록판을 보며, 화이트보드의 U자 곡선 바닥 깃발을 주판봇이 가리키고 초파리가 갸웃한다. 박사는 문가에서 머그잔을 들고 지켜본다.'
+
 def postprocess(h, dialogue):
     h = re.sub(r'<p>@@FIG(\d+)@@</p>', lambda m: fig_html(FIGS[int(m.group(1))]), h)
     # 코드 블록은 접기 상자로
@@ -99,7 +109,12 @@ def slug_headings(h):
         hid = f's{n[0]}'
         plain = re.sub('<[^>]+>', '', text)
         toc.append((lvl, hid, plain))
-        return f'<h{lvl} id="{hid}">{text}</h{lvl}>'
+        out = f'<h{lvl} id="{hid}">{text}</h{lvl}>'
+        mm = re.match(r'(\d+)장\.', plain)
+        if lvl == '2' and mm and int(mm.group(1)) in SCENES:
+            f, alt = SCENES[int(mm.group(1))]
+            out += f'<figure class="scene"><img src="images/{f}.webp" alt="{alt}" width="1200" height="800" loading="lazy"></figure>'
+        return out
     h = re.sub(r'<h([12])>(.*?)</h\1>', rep, h)
     return h, toc
 
@@ -117,7 +132,7 @@ def page(kind, files, title, desc, intro):
     other_name = '연구소 식구들의 대화' if kind == 'textbook' else '친절한 기본서'
     return f'''<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title}</title>{SKILL}<meta name="description" content="{desc}">
-<meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:image" content="images/og.png">
+<meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:image" content="images/og.jpg">
 <link rel="stylesheet" href="assets/site.css"></head><body>
 <header class="top"><div class="in"><b>제로부터 시작하는 경사하강법</b><nav>
 <a href="index.html">처음</a><a href="textbook.html" class="{"on" if kind == "textbook" else ""}">친절한 기본서</a>
@@ -146,7 +161,7 @@ def hero(kind):
     name = '친절한 기본서' if kind == 'textbook' else '연구소 식구들의 대화'
     sub = ('장마다 질문 → 작은 숫자 → 원리 → 식 → 손계산 → 해석 → 확인 질문 순서로 설명합니다.' if kind == 'textbook'
            else '시아·모아·하루가 묻고, 주판봇·초파리·박사가 답합니다. 기본서와 같은 장 번호, 같은 숫자, 같은 그림입니다.')
-    return f'<section class="hero"><div class="eyebrow">제로부터 시작하는 경사하강법 · {name}</div><h1>{name}</h1><p>{sub}</p></section>' + THREE + (CAST if kind == 'dialogue' else '')
+    return f'<figure class="cover"><img src="images/cover.webp" alt="{COVER_ALT}" width="1600" height="900"></figure><section class="hero"><div class="eyebrow">제로부터 시작하는 경사하강법 · {name}</div><h1>{name}</h1><p>{sub}</p></section>' + THREE + (CAST if kind == 'dialogue' else '')
 
 PARTS = ['00_start.md', '01_part1_calibration.md', '02_part2_no_formula.md', '03_part3_learning_rate.md', '04_part4_batch_epoch.md']
 for kind, title in [('textbook', '친절한 기본서 — 제로부터 시작하는 경사하강법'), ('dialogue', '연구소 식구들의 대화 — 제로부터 시작하는 경사하강법')]:

@@ -10,7 +10,7 @@
     - 주판봇: https://adminmrobo.github.io/fruitfly-lab-expressions/images/jupanbot/E13_neutral.png
     - 초파리: https://adminmrobo.github.io/fruitfly-lab-expressions/images/fruitfly/E13_neutral.png
 2. 아래 요청문을 그대로 붙여 넣는다.
-3. 받은 그림은 1600×900 WebP(220 KB 이하)로 줄여 `images/cover.webp`로 저장한다. 공유 미리보기 `images/og.png`도 이 표지에서 1200×630으로 잘라 바꾼다.
+3. 받은 그림은 1600×900 WebP(220 KB 이하)로 줄여 `images/cover.webp`로 저장한다. 공유 미리보기 `images/og.jpg`도 이 표지에서 1200×630으로 잘라 바꾼다.
 
 ## 요청문
 

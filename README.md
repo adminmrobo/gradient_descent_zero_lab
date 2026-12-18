@@ -33,7 +33,7 @@ assets/    두 버전이 함께 쓰는 그림과 스타일
   figures/ 동적 그림 11종 (그림 1~11)
   vendor/  Chart.js 4.4.1 (MIT)
 practice/  실전 연습장
-images/    그림 요청문과 공유 미리보기
+images/    표지·장면 그림(WebP), 캐릭터 표정(chars/), 그림 요청문, 공유 미리보기(og.jpg)
   source/  출발 자료: 과제 1. 경사하강법 실습 보고서 원본 HTML
 ```
 
@@ -43,7 +43,7 @@ images/    그림 요청문과 공유 미리보기
 - [x] 2단계 ①: 친절한 기본서 원고 (`textbook/`)
 - [x] 2단계 ②: 연구소 식구 대화 원고 (`dialogue/`)
 - [x] 3단계: 그림을 넣은 최종 페이지 (`index.html`, `textbook.html`, `dialogue.html`, `practice/index.html`)
-- [ ] 픽셀아트 표지·장면 그림 (`images/PROMPTS.md` 요청문 준비됨)
+- [x] 픽셀아트 표지·장면 그림 8장 (표지, 1·8·10·14·17·18장, 실전 연습장) — 요청문은 `images/PROMPTS_GPT.md`
 
 ## 장 구성 요약
 
