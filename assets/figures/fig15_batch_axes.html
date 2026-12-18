@@ -1,0 +1,28 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>그림 15. 배치 크기와 두 가지 가로축</title><link rel="stylesheet" href="common.css"><style>td:first-child,th:first-child{text-align:left}</style></head><body>
+<h1>그림 15. 배치 크기 3가지 — 같은 결과를 두 가지 가로축으로 보기</h1>
+<p class="sub">원 보고서 03절 3-2의 그래프 2개를 다시 그렸습니다. 학습률 0.01, 100에포크로 같고 배치 크기만 1 / 32 / 1,241(전부)로 다릅니다. 버튼으로 가로축을 바꿔 보세요.</p>
+<div class="row"><button id="b1" class="on">가로축 = 에포크 (전체를 몇 번 훑었나)</button><button id="b2">가로축 = n을 고친 횟수</button></div>
+<div class="legend"><span><i class="sw" style="background:#878787"></i>1마리씩 (배치 1)</span><span><i class="sw" style="background:#257de0"></i>32마리씩 (배치 32)</span><span><i class="sw" style="background:#f47230"></i>1,241마리 전부</span><span><i class="sw" style="border-top:2px dashed #57606a;height:0"></i>계산식으로 구한 답의 cost 14,680</span></div>
+<div class="chart" style="height:300px"><canvas id="cv" role="img" aria-label="배치 크기별 cost 곡선"></canvas></div>
+<p class="msg" id="msg"></p>
+<table><thead><tr><th>배치 크기</th><th>1에포크에 n을 고치는 횟수</th><th>100에포크 동안 고친 횟수</th><th>두 가로축이 같나</th></tr></thead><tbody>
+<tr><td>1마리씩</td><td>1,241</td><td>124,100</td><td>아니오</td></tr>
+<tr><td>32마리씩</td><td>39 (1,241 ÷ 32 = 38.8 → 올림)</td><td>3,900</td><td>아니오</td></tr>
+<tr><td>1,241마리 전부</td><td>1</td><td>100</td><td>예</td></tr></tbody></table>
+<p class="note">곡선은 원 보고서가 브라우저에서 재현한 방식(같은 계산 규칙, 섞는 순서 50번)으로 다시 계산한 교육용 그림입니다. 세로축은 cost를 10배 단위로 줄인 눈금입니다.</p>
+<script src="../vendor/chart.umd.js"></script><script src="common.js"></script><script>
+const LR=14680.30,LAM=[8.2,1.45,.85,.002,.0012,2.0],E0=[92401,1300,700,300,185,143649],N=1241;
+function mb(seed){let a=seed>>>0;return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function gf(r){let s=null;return()=>{if(s!==null){const v=s;s=null;return v}let u=0,v=0;while(u===0)u=r();while(v===0)v=r();const m=Math.sqrt(-2*Math.log(u)),a=2*Math.PI*v;s=m*Math.sin(a);return m*Math.cos(a)}}
+function run(B){const g=gf(mb(50)),full=B>=N,per=Math.ceil(N/B),sig=full?0:320/Math.sqrt(B),e=LAM.map((l,i)=>Math.sqrt(2*E0[i]/l)),out=[];let u=0;
+ for(let ep=1;ep<=100;ep++){for(let k=0;k<per;k++){for(let i=0;i<6;i++)e[i]=e[i]*(1-.01*LAM[i])+.01*sig*g();u++}let m=LR;for(let i=0;i<6;i++)m+=.5*LAM[i]*e[i]*e[i];out.push([ep,m,u])}return out}
+const R=[[1,COL.gray],[32,COL.blue],[N,COL.orange]].map(([b,c])=>({b,c,p:run(b)}));
+let mode=1;const ch=new Chart(document.getElementById('cv'),{type:'scatter',data:{datasets:[]},options:{responsive:true,maintainAspectRatio:false,animation:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.dataset.label+' · '+(mode===1?'에포크 ':'고친 횟수 ')+Math.round(c.parsed.x).toLocaleString('ko-KR')+' · cost '+Math.round(c.parsed.y).toLocaleString('ko-KR')}}},
+ scales:{x:{...AX,type:'linear'},y:{...AX,type:'logarithmic',min:1.2e4,max:3e5,ticks:{...AX.ticks,callback:v=>[1e4,2e4,5e4,1e5,2e5].includes(v)?v.toLocaleString('ko-KR'):''},title:{display:true,text:'cost (훈련 데이터)',color:COL.ink}}}}});
+function draw(){const x=mode===1?0:2;ch.data.datasets=R.map(r=>({label:r.b===N?'전부':r.b+'마리씩',data:r.p.map(q=>({x:q[x],y:q[1]})),showLine:true,borderColor:r.c,backgroundColor:r.c,pointRadius:0,borderWidth:r.b===1?1.2:2}))
+ .concat([{label:'답',data:mode===1?[{x:1,y:LR},{x:100,y:LR}]:[{x:1,y:LR},{x:124100,y:LR}],showLine:true,borderColor:COL.ink,borderDash:[6,4],borderWidth:1.2,pointRadius:0}]);
+ ch.options.scales.x=mode===1?{...AX,type:'linear',min:0,max:100,title:{display:true,text:'에포크',color:COL.ink}}:{...AX,type:'logarithmic',min:1,max:124100,ticks:{...AX.ticks,callback:v=>[1,10,100,1000,10000,100000].includes(v)?v.toLocaleString('ko-KR'):''},title:{display:true,text:'n을 고친 횟수 (10배 단위 눈금)',color:COL.ink}};
+ ch.update();document.getElementById('b1').classList.toggle('on',mode===1);document.getElementById('b2').classList.toggle('on',mode===2);
+ document.getElementById('msg').textContent=mode===1?'에포크로 보면 1마리씩이 가장 빨리 내려가지만 끝까지 들쭉날쭉하고, 전부 쓰면 매끄럽지만 100에포크 동안 천천히 내려갑니다.':'고친 횟수로 보면 전부 쓰는 쪽은 100번밖에 고치지 못했습니다. 같은 100에포크라도 1마리씩은 124,100번 고쳤습니다. 그래서 에포크 그래프에서 전부 쓰는 쪽이 늦어 보입니다.';postHeight()}
+document.getElementById('b1').onclick=()=>{mode=1;draw()};document.getElementById('b2').onclick=()=>{mode=2;draw()};draw();addEventListener('resize',postHeight);
+</script></body></html>

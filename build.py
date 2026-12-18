@@ -7,9 +7,9 @@ SKILL = '<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">'
 
 # 그림 자리 → 그림 파일 (키워드로 찾음)
 FIGS = [
-    ('01절 표본 흐름', 'report:s1', '원 보고서 01절 · 표본 흐름'),
-    ('02절 계수 배율', 'report:s2', '원 보고서 02절 · 계수 배율 실험기'),
-    ('02절 MSE', 'report:s2', '원 보고서 02절 · MSE ↔ δ 곡선'),
+    ('01절 표본 흐름', 'fig12_pipeline.html', '그림 12. 물고기 데이터가 나뉘는 과정 (원 보고서 01절)', 620, 's1'),
+    ('02절 계수 배율', 'fig13_delta_lab.html', '그림 13. 계수 배율 실험기 (원 보고서 02절)', 560, 's2'),
+    ('02절 MSE', 'fig14_delta_curve.html', '그림 14. calibration 그래프 (원 보고서 02절)', 480, 's2'),
     ('calibration 방법별', 'fig07_calib_methods.html', '그림 7. calibration 방법별 횟수', 300),
     ('그림 1.', 'fig01_power_slider.html', '그림 1. w 지수 모델 슬라이더', 760),
     ('모델 3종', 'fig08_model_types.html', '그림 8. 모델 3종 분류', 380),
@@ -18,7 +18,7 @@ FIGS = [
     ('그림 2.', 'fig02_slope_steps.html', '그림 2. 기울기 단계 그림', 640),
     ('그림 4.', 'fig04_twelve_fish.html', '그림 4. 물고기 12마리 단계 표', 760),
     ('그림 3.', 'fig03_full_vs_32.html', '그림 3. 1,241마리 전부 vs 32마리씩', 760),
-    ('03절 3-2', 'report:s3', '원 보고서 03절 · 3-2 배치 크기 그래프'),
+    ('03절 3-2', 'fig15_batch_axes.html', '그림 15. 배치 크기와 두 가지 가로축 (원 보고서 03절 3-2)', 640, 's3'),
     ('그림 5.', 'fig05_small_nn.html', '그림 5. 작은 신경망 선 그림', 460),
     ('그림 6.', 'fig06_resnet_layer.html', '그림 6. 사진 모델 첫 층', 480),
     ('그림 11.', 'fig11_shuffle.html', '그림 11. 섞기 3가지 비교', 440),
@@ -34,7 +34,9 @@ def fig_html(spec):
     h = spec[3]
     url = f'assets/figures/{src}'
     return (f'<div class="fig"><iframe src="{url}" title="{title}" loading="lazy" style="height:{h}px" data-fig="{src}"></iframe>'
-            f'<div class="cap"><span>{title}</span><a href="{url}" target="_blank" rel="noopener">크게 보기</a></div></div>')
+            f'<div class="cap"><span>{title}</span><span><a href="{url}" target="_blank" rel="noopener">크게 보기</a>'
+            + (f' · <a href="assets/source/original_report.html#{spec[4]}" target="_blank" rel="noopener">원 보고서에서 보기</a>' if len(spec) > 4 else '')
+            + '</span></div></div>')
 
 def figs_for(text):
     out = [s for s in FIGS if s[0] in text]

@@ -1,0 +1,41 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>그림 13. 계수 배율 실험기</title><link rel="stylesheet" href="common.css">
+<style>.coef{display:grid;grid-template-columns:72px 1fr 64px;gap:6px 8px;align-items:center;font-size:13px;margin:6px 0 4px}
+.track{position:relative;height:16px;background:var(--soft);border-radius:4px}
+.track .z{position:absolute;left:50%;top:-2px;bottom:-2px;border-left:1px solid var(--ink3)}
+.track .g,.track .b{position:absolute;top:3px;height:10px;border-radius:2px}
+.track .g{background:none;border:1px dashed var(--ink3)}
+.num{text-align:right;font-variant-numeric:tabular-nums}</style></head><body>
+<h1>그림 13. 계수 배율 실험기 — 계수 5개를 같은 비율로 바꿔 보기</h1>
+<p class="sub">원 보고서 02절의 실험기를 다시 그렸습니다. 막대를 움직이면 계수 5개가 모두 (1 + δ)배가 되고, 두 cost가 바로 바뀝니다. 절편은 그대로 둡니다.</p>
+<div class="row"><label for="d">δ</label><input id="d" type="range" min="-10" max="10" step="1" value="0" aria-label="계수 변화 비율 δ"><button id="zero">0으로</button><button id="sw">−10%부터 +10%까지 차례로</button></div>
+<div class="cards">
+ <div class="card"><div class="k">변화 비율 δ</div><div class="v" id="vd">0%</div></div>
+ <div class="card"><div class="k">계수에 곱하는 수</div><div class="v" id="vm">× 1.00</div></div>
+ <div class="card"><div class="k">훈련 데이터 cost</div><div class="v" id="vtr" style="color:var(--blue)"></div></div>
+ <div class="card"><div class="k">테스트 데이터 cost</div><div class="v" id="vte" style="color:var(--orange)"></div></div>
+</div>
+<div class="legend"><span><i class="sw" style="background:var(--blue)"></i>지금 계수 (+)</span><span><i class="sw" style="background:var(--orange)"></i>지금 계수 (−)</span><span><i class="sw" style="border:1px dashed var(--ink3);height:8px"></i>처음 계수</span></div>
+<div id="bars"></div>
+<p class="msg" id="msg"></p>
+<p class="note">cost는 원 보고서의 식 cost(δ) = A·δ² + B·δ + C 로 계산합니다. 훈련: A = 94,886.39, B = 0, C = 14,680.30 / 테스트: A = 91,340.5, B = 3,836.30, C = 16,148.22</p>
+<script src="common.js"></script><script>
+const N=['Length1','Length2','Length3','Height','Width'],W0=[604.58,-174.62,-258.91,119.98,41.14],MAX=700;
+const tr=d=>94886.39*d*d+14680.30, te=d=>91340.5*d*d+3836.30*d+16148.22;
+const ko=v=>Number(v).toLocaleString('ko-KR',{minimumFractionDigits:2,maximumFractionDigits:2});
+const sl=document.getElementById('d');
+function pos(v){const w=Math.abs(v)/MAX*50;return v>=0?`left:50%;width:${w}%`:`left:${50-w}%;width:${w}%`}
+function show(){const d=sl.value/100;
+ document.getElementById('vd').textContent=(d>0?'+':'')+Math.round(d*100)+'%';
+ document.getElementById('vm').textContent='× '+(1+d).toFixed(2);
+ document.getElementById('vtr').textContent=ko(tr(d));document.getElementById('vte').textContent=ko(te(d));
+ document.getElementById('bars').innerHTML='<div class="coef">'+N.map((n,i)=>{const v=W0[i]*(1+d);
+  return `<span>${n}</span><div class="track"><i class="z"></i><i class="g" style="${pos(W0[i])}"></i><i class="b" style="${pos(v)};background:${v>=0?'var(--blue)':'var(--orange)'};opacity:.85"></i></div><span class="num">${v.toFixed(1)}</span>`}).join('')+'</div>';
+ let m;if(d===0)m='처음 구한 계수 그대로입니다. 훈련 데이터 cost가 가장 작은 자리입니다.';
+ else if(d===-0.02)m='테스트 데이터 cost가 가장 작은 자리 근처입니다(정확한 바닥은 약 −2.1%). 그래도 이 값으로 계수를 바꾸지는 않습니다 — 테스트 데이터는 점검에만 씁니다.';
+ else m=(d>0?'계수를 모두 '+Math.round(d*100)+'% 키웠습니다.':'계수를 모두 '+Math.round(-d*100)+'% 줄였습니다.')+' 훈련 데이터 cost가 처음보다 '+ko(tr(d)-tr(0))+' 커졌습니다.';
+ document.getElementById('msg').textContent=m;postHeight()}
+sl.oninput=show;document.getElementById('zero').onclick=()=>{sl.value=0;show()};
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;let tm=null;
+document.getElementById('sw').onclick=()=>{clearInterval(tm);let v=-10;sl.value=v;show();if(RM)return;tm=setInterval(()=>{v++;sl.value=v;show();if(v>=10)clearInterval(tm)},350)};
+show();addEventListener('resize',postHeight);
+</script></body></html>

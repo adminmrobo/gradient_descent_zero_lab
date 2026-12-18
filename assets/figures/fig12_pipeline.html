@@ -1,0 +1,42 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>그림 12. 물고기 데이터가 나뉘는 과정</title><link rel="stylesheet" href="common.css">
+<style>
+.flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:8px;align-items:center;margin:4px 0 14px}
+.box{border:1px solid var(--line);border-radius:var(--radius);padding:10px 12px;background:#fff;text-align:center}
+.box .v{font-size:24px;font-weight:700;font-variant-numeric:tabular-nums}
+.box .k{font-size:13px;font-weight:600}
+.box .d{font-size:12px;color:var(--ink2);line-height:1.5;margin-top:2px}
+.split{display:grid;gap:8px}
+.tr{border-color:var(--blue)}.tr .v{color:var(--blue)}
+.te{border-color:var(--orange)}.te .v{color:var(--orange)}
+.ar{color:var(--ink3);font-size:20px}
+.bar{display:flex;height:14px;border-radius:7px;overflow:hidden;margin:0 0 4px}
+.bar i{display:block}
+td:first-child,th:first-child{text-align:left}
+td:nth-child(2),th:nth-child(2){text-align:left}
+@media(max-width:560px){.flow{grid-template-columns:1fr}.ar{transform:rotate(90deg);justify-self:center}}
+</style></head><body>
+<h1>그림 12. 물고기 데이터가 훈련용과 테스트용으로 나뉘는 과정</h1>
+<p class="sub">원 보고서 01절의 표본 흐름을 이 페이지 모양으로 다시 그렸습니다. 숫자는 원 보고서와 같습니다.</p>
+<div class="flow">
+ <div class="box"><div class="v">1,590</div><div class="k">① 처음 데이터</div><div class="d">물고기 159마리를<br>10배로 늘린 표</div></div>
+ <div class="ar">→</div>
+ <div class="box"><div class="v">1,554</div><div class="k">② 정리 뒤</div><div class="d">무게가 0인 행과<br>똑같은 행 36개를 뺌</div></div>
+ <div class="ar">→</div>
+ <div class="split">
+  <div class="box tr"><div class="v">1,241</div><div class="k">③ 훈련 데이터 (약 80%)</div><div class="d">계수를 구하는 데 씀</div></div>
+  <div class="box te"><div class="v">313</div><div class="k">③ 테스트 데이터 (약 20%)</div><div class="d">점검에만 씀</div></div>
+ </div>
+</div>
+<div class="bar" aria-hidden="true"><i style="width:79.9%;background:var(--blue)"></i><i style="width:20.1%;background:var(--orange)"></i></div>
+<p class="note" style="margin:0 0 12px">1,554마리 중 훈련 1,241 : 테스트 313 = 79.9% : 20.1%</p>
+<table>
+<thead><tr><th>단계</th><th>하는 일</th><th>결과</th></tr></thead>
+<tbody>
+<tr><td>① 불러오기</td><td>연구실에서 만든 물고기 표를 읽는다</td><td>1,590행</td></tr>
+<tr><td>② 정리</td><td>무게가 0인 행, 완전히 똑같은 행을 지운다</td><td>1,554행</td></tr>
+<tr><td>③ 쓸 값 정하기</td><td>맞힐 값은 무게(g), 보는 값은 길이 3종·높이·너비 5개</td><td>값 5개</td></tr>
+<tr><td>④ 나누기</td><td>같은 원래 물고기에서 늘린 행끼리 한 묶음으로 보고, 묶음째로 80 : 20 나눈다 (섞는 순서는 50번으로 고정)</td><td>1,241 / 313</td></tr>
+</tbody></table>
+<p class="note"><b>왜 묶음째로 나누나</b> — 한 마리를 10배로 늘린 행들이 훈련과 테스트 양쪽에 갈라 들어가면, 테스트에서 이미 본 물고기를 또 보는 셈이 되어 cost가 실제보다 좋게 나옵니다. 그래서 같은 물고기에서 나온 행은 한쪽에만 들어가게 했습니다. 겹친 묶음은 0개입니다.</p>
+<script src="common.js"></script><script>postHeight();addEventListener('resize',postHeight)</script>
+</body></html>

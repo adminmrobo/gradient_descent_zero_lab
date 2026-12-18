@@ -1,0 +1,20 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>그림 14. calibration 그래프</title><link rel="stylesheet" href="common.css"></head><body>
+<h1>그림 14. calibration 그래프 — 변화 비율 δ에 따른 cost</h1>
+<p class="sub">원 보고서 02절의 곡선을 다시 그렸습니다. δ를 −10%부터 +10%까지 1%씩 21번 바꿔 cost를 쟀습니다. 막대를 움직이면 세로선이 따라갑니다.</p>
+<div class="row"><label for="d">δ</label><input id="d" type="range" min="-10" max="10" step="1" value="0" aria-label="변화 비율 δ"><span class="sub" id="rd" style="margin:0"></span></div>
+<div class="legend"><span><i class="sw" style="background:#257de0"></i>훈련 데이터 cost (바닥 0%)</span><span><i class="sw" style="background:#f47230"></i>테스트 데이터 cost (바닥 약 −2.1%)</span></div>
+<div class="chart" style="height:300px"><canvas id="cv" role="img" aria-label="δ에 따른 훈련·테스트 cost 곡선. 두 선 모두 U자이고 훈련은 0%, 테스트는 약 −2.1%에서 가장 낮다."></canvas></div>
+<p class="note">두 선 모두 U자입니다. 바닥이 둘 다 ±10% 안에 있으므로 점검 범위는 충분했습니다. 테스트 쪽 바닥(−2.1%)은 점검 결과일 뿐, 이 값으로 계수를 바꾸지는 않습니다.</p>
+<script src="../vendor/chart.umd.js"></script><script src="common.js"></script><script>
+const D=[...Array(21).keys()].map(i=>(i-10)/100),tr=d=>94886.39*d*d+14680.30,te=d=>91340.5*d*d+3836.30*d+16148.22,ds=-3836.30/(2*91340.5);
+const ko=v=>Math.round(v).toLocaleString('ko-KR');
+const line={id:'vl',afterDatasetsDraw(c){const x=c.scales.x.getPixelForValue(+document.getElementById('d').value/100),a=c.chartArea,g=c.ctx;g.save();g.strokeStyle='#57606a';g.setLineDash([4,4]);g.beginPath();g.moveTo(x,a.top);g.lineTo(x,a.bottom);g.stroke();g.restore()}};
+const ch=new Chart(document.getElementById('cv'),{type:'scatter',plugins:[line],data:{datasets:[
+{label:'훈련',data:D.map(d=>({x:d,y:tr(d)})),showLine:true,borderColor:COL.blue,backgroundColor:COL.blue,pointRadius:2,borderWidth:2},
+{label:'테스트',data:D.map(d=>({x:d,y:te(d)})),showLine:true,borderColor:COL.orange,backgroundColor:COL.orange,pointRadius:2,borderWidth:2},
+{label:'바닥',data:[{x:0,y:tr(0)},{x:ds,y:te(ds)}],backgroundColor:[COL.blue,COL.orange],borderColor:'#fff',pointRadius:6,borderWidth:2,pointStyle:'rectRot'}]},
+options:{responsive:true,maintainAspectRatio:false,animation:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>(c.datasetIndex===2?'바닥 ':c.dataset.label+' ')+'δ '+(c.parsed.x*100).toFixed(1)+'% · cost '+ko(c.parsed.y)}}},
+scales:{x:{...AX,min:-.105,max:.105,afterBuildTicks:a=>{a.ticks=[-10,-8,-6,-4,-2,0,2,4,6,8,10].map(v=>({value:v/100}))},ticks:{...AX.ticks,callback:v=>(v>0?'+':'')+Math.round(v*100)+'%'},title:{display:true,text:'변화 비율 δ',color:COL.ink}},y:{...AX,min:14300,max:17600,title:{display:true,text:'cost (MSE)',color:COL.ink}}}}});
+function show(){const d=document.getElementById('d').value/100;document.getElementById('rd').textContent='δ '+(d>0?'+':'')+Math.round(d*100)+'% → 훈련 '+ko(tr(d))+' · 테스트 '+ko(te(d));ch.draw();postHeight()}
+document.getElementById('d').oninput=show;show();addEventListener('resize',postHeight);
+</script></body></html>

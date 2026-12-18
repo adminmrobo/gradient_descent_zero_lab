@@ -30,7 +30,7 @@ plan/      1단계 기획안과 질의응답 원본 (76문항, 정정 메모 포
 textbook/  친절한 기본서 버전
 dialogue/  연구소 식구들의 대화 버전
 assets/    두 버전이 함께 쓰는 그림과 스타일
-  figures/ 동적 그림 11종 (그림 1~11)
+  figures/ 동적 그림 15종 (그림 1~11, 원 보고서를 다시 그린 그림 12~15)
   vendor/  Chart.js 4.4.1 (MIT)
 practice/  실전 연습장
 images/    표지·장면 그림(WebP), 캐릭터 표정(chars/), 그림 요청문, 공유 미리보기(og.jpg)
