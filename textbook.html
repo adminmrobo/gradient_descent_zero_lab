@@ -2284,7 +2284,135 @@ for w in [2, 2.5, 2.9, 3, 3.1]:               # 모델 2, 넣어 보기
 </tbody>
 </table>
 <p>바닥에서는 어느 방향으로 움직여도 cost가 커지므로, 두 방향의 기울기가 모두 0입니다. 그래서 경사하강법이 멈추는 곳과 회귀의 답이 같습니다.</p>
-<h3>확인 질문</h3>
+<h3>다른 자료에서는 이렇게 씁니다</h3>
+<blockquote class="rest"><p><strong>쉬어 가도 괜찮아요</strong> — 이 절은 다른 책이나 인터넷 그림을 읽을 때 쓰는 참고입니다. 건너뛰어도 22장을 읽는 데 지장이 없습니다.</p>
+</blockquote>
+<p>경사하강법을 다른 자료에서 만나면 기호가 다릅니다. 영어로 된 한 장짜리 정리 그림(MLTut 제작)을 예로 들겠습니다. 이 그림은 직선 하나(y = w × x + b)를 점들에 맞추는 예시라, 이 장처럼 찾을 계수가 두 개입니다. 그림 속 기호를 이 책의 말로 옮기면 다음과 같습니다.</p>
+<table>
+<thead>
+<tr>
+<th>그림 속 기호</th>
+<th>읽는 법</th>
+<th>이 책의 말</th>
+<th>처음 나온 곳</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>J(w, b)</td>
+<td>제이</td>
+<td>cost</td>
+<td>0장</td>
+</tr>
+<tr>
+<td>w, b</td>
+<td>더블유, 비</td>
+<td>찾을 계수 두 개 (이 장의 w₁, w₂와 같은 자리)</td>
+<td>21장</td>
+</tr>
+<tr>
+<td>w<sub>old</sub> → w<sub>new</sub></td>
+<td>옛 값 → 새 값</td>
+<td>지금 n → 새 n</td>
+<td>13장</td>
+</tr>
+<tr>
+<td>η</td>
+<td>에타</td>
+<td>학습률</td>
+<td>14장</td>
+</tr>
+<tr>
+<td>∂J/∂b</td>
+<td>비 방향 기울기</td>
+<td>b 하나만 아주 조금 바꿨을 때 cost가 변하는 정도</td>
+<td>10장</td>
+</tr>
+<tr>
+<td>∇J</td>
+<td>나블라 제이</td>
+<td>방향마다 잰 기울기를 한데 묶은 것</td>
+<td>21장</td>
+</tr>
+<tr>
+<td>epochs</td>
+<td>에포크</td>
+<td>에포크</td>
+<td>17장</td>
+</tr>
+</tbody>
+</table>
+<p>그림의 고치는 식 w<sub>new</sub> = w<sub>old</sub> − η × ∇J는 13장의 "새 n = 지금 n − 학습률 × 기울기"와 같은 식입니다. 기호만 다릅니다.</p>
+<h3>cost 앞의 1/2</h3>
+<p>그림의 cost는 차이 제곱 평균에 1/2을 곱한 값입니다(식의 1/2m). 이 책의 cost(0장)에는 1/2이 없습니다. 차이가 3인 점 하나라면 이 책의 cost는 9, 그림의 cost는 4.5입니다.</p>
+<ul>
+<li><strong>바닥의 위치는 같습니다.</strong> 모든 cost를 반으로 줄여도 가장 낮은 곳은 그대로라서, 찾는 답이 같습니다.</li>
+<li><strong>기울기는 반이 됩니다.</strong> 제곱을 미분할 때 나오는 2(11장)와 1/2이 만나 지워집니다. 그래서 그림의 기울기 식에는 2가 없습니다.</li>
+<li><strong>같은 학습률이라도 옮기는 양이 다릅니다.</strong> 이 책의 cost로 기울기를 재면 같은 학습률 0.1에서 한 번에 두 배를 옮깁니다. 다른 자료의 학습률 값을 가져올 때는 cost 앞에 1/2이 있는지 먼저 봅니다.</li>
+</ul>
+<h3>그림 속 코드를 그대로 돌려 보면</h3>
+<p>그림 아래쪽의 파이썬 코드는 y = 4x + 1에 흩어짐을 더한 점 100개를 만들고, 학습률 0.1로 100에포크 고칩니다. 그대로 돌리면 그림의 출력(w 3.7159, b 1.4135)과 같은 값이 나옵니다. 멈추지 않고 더 돌려 보았습니다.</p>
+<table>
+<thead>
+<tr>
+<th>에포크</th>
+<th>w</th>
+<th>b</th>
+<th>cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10</td>
+<td>2.534</td>
+<td>2.152</td>
+<td>1.057</td>
+</tr>
+<tr>
+<td>100 (그림의 출력)</td>
+<td>3.716</td>
+<td>1.414</td>
+<td>0.274</td>
+</tr>
+<tr>
+<td>200</td>
+<td>3.931</td>
+<td>1.171</td>
+<td>0.249</td>
+</tr>
+<tr>
+<td>495</td>
+<td>3.984</td>
+<td>1.111</td>
+<td>0.248</td>
+</tr>
+<tr>
+<td>계산식으로 구한 바닥</td>
+<td>3.984</td>
+<td>1.111</td>
+<td>0.248</td>
+</tr>
+</tbody>
+</table>
+<div class="fig"><iframe src="assets/figures/fig22_other_notation.html" title="그림 22. 다른 자료의 예시 코드를 끝까지 돌려 보기 (MLTut 정리 그림의 코드)" loading="lazy" style="height:720px" data-fig="fig22_other_notation.html"></iframe><div class="cap"><span>그림 22. 다른 자료의 예시 코드를 끝까지 돌려 보기 (MLTut 정리 그림의 코드)</span><span><a href="assets/figures/fig22_other_notation.html" target="_blank" rel="noopener">크게 보기</a></span></div></div>
+<details class="code"><summary>파이썬 코드로 보면 (몰라도 됩니다)</summary><pre><code class="language-python"># 그림 속 코드와 같은 일을 하는 줄만 남겼습니다
+w, b, lr = 출발값, 0, 0.1             # 찾을 계수 두 개, 학습률
+for _ in range(100):                   # 100에포크
+    y_pred = X @ w + b                 # 지금 직선으로 예측
+    dw = (1/m) * X.T @ (y_pred - y)    # w 방향 기울기
+    db = (1/m) * np.sum(y_pred - y)    # b 방향 기울기
+    w = w - lr * dw                    # 새 n = 지금 n − 학습률 × 기울기
+    b = b - lr * db
+</code></pre></details>
+<div class="ai"><h3>AI 판단 코너</h3>
+<p>그림은 출력 아래에 "데이터를 만든 값 w = 4, b = 1에 가깝다"고 적었습니다. AI나 다른 자료가 이런 결과를 보여 주면 세 가지를 확인합니다.</p>
+<ol>
+<li><strong>바닥에 도착했나?</strong> 100에포크의 cost 0.274는 바닥 0.248보다 약 10.6% 큽니다. 약 500에포크를 돌려야 바닥에 닿습니다.</li>
+<li><strong>정말 가까워졌나?</strong> b는 1.414로, 바닥의 b 1.111보다 오히려 1에서 더 멉니다.</li>
+<li><strong>4와 1이 정답인가?</strong> 점에 흩어짐을 더했으므로, 이 점 100개로 잰 cost가 가장 낮은 곳은 (3.984, 1.111)입니다. 경사하강법이 찾을 수 있는 것은 이 바닥이고, 데이터를 만든 값 자체가 아닙니다.</li>
+</ol>
+<p>출력이 그럴듯해 보이는지가 아니라, <strong>더 돌려도 cost가 줄지 않는지</strong>로 도착을 확인합니다.</p>
+</div><h3>확인 질문</h3>
 <p>그림 16에서 노란 별(바닥)에 도착한 뒤에도 경사하강법이 계속 돌면 w₁, w₂는 어떻게 될까요?</p>
 <details class="ans"><summary>답 보기</summary><p>거의 움직이지 않습니다. 바닥에서는 두 방향 기울기가 모두 0이라, 학습률 × 기울기도 0에 가깝기 때문입니다.</p></details>
 <hr />
@@ -2791,7 +2919,7 @@ for w in [2, 2.5, 2.9, 3, 3.1]:               # 모델 2, 넣어 보기
 <details class="ans"><summary>답 보기</summary><p>그릇이 길쭉해져 쓸 수 있는 학습률 상한이 작아집니다(22장). 1단계에서 학습률을 2배씩 키우다가 금방 발산 쪽으로 넘어가, 기본 학습률이 아주 작게 정해지고 학습이 느려질 수 있습니다.</p></details>
 <h3>5부 정리</h3>
 <ul>
-<li>21~24장: 계수가 둘이면 cost는 그릇이고, 그릇 모양(값의 크기, 겹친 값)이 쓸 수 있는 학습률과 도착 시간을 정한다.</li>
+<li>21~24장: 계수가 둘이면 cost는 그릇이고, 그릇 모양(값의 크기, 겹친 값)이 쓸 수 있는 학습률과 도착 시간을 정한다. 다른 자료의 J, η, ∇도 같은 식을 다른 기호로 쓴 것이다.</li>
 <li>25장: 특허 1은 경사하강법은 그대로 두고, 학습률을 고르는 일을 기계에게 맡긴다.</li>
 <li>26장: 특허 2는 cost·기울기라는 생각을 빌려 범위표를 만들고, 표에서 수명을 읽는다.</li>
 <li>27장: 두 특허를 합칠 때 경사하강법이 실제로 계산하는 곳과, 표에서 찾는 곳을 나눠서 적는다.</li>
@@ -2800,6 +2928,7 @@ for w in [2, 2.5, 2.9, 3, 3.1]:               # 모델 2, 넣어 보기
 <ul>
 <li>등록특허 10-2610185 「배치 경사하강법의 학습률 조정 장치 및 방법」 (주식회사 하나금융티아이, 2020-05-07 출원, 2023-11-30 등록): <a href="assets/source/applied/KR10-2610185B1.pdf">공보 PDF</a></li>
 <li>등록특허 10-2689776 「경사하강법을 이용한 플래시 메모리 기반 저장 장치의 수명 예측 방법 및 시스템」 (백석대학교산학협력단, 2022-02-14 출원, 2024-07-25 등록): <a href="assets/source/applied/KR10-2689776B1.pdf">공보 PDF</a></li>
+<li>21장 「다른 자료에서는 이렇게 씁니다」: MLTut의 영어 정리 그림 「Gradient Descent」와 그 파이썬 코드(그림은 싣지 않고 기호와 코드 결과만 다시 정리). 코드 결과는 같은 코드를 다시 돌려 확인</li>
 <li>과제 1 원 보고서 03·04절: <a href="assets/source/original_report.html">원 보고서</a></li>
 <li>과제 2 예시 제안서: <a href="assets/source/applied/w15_assignment2_proposal.html">제안서</a></li>
 <li>25장 물고기 12마리 계산: 저장소 <code>tools/check/patent1_sim.py</code></li>

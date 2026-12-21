@@ -1309,7 +1309,141 @@
 <div class="say right"><img class="av" src="images/chars/jupanbot_E07.webp" alt="주판봇" width="40" height="40" style="border-color:#378ADD"><div class="bub"><div class="who" style="color:#378ADD">주판봇</div><p>본편이랑 똑같아. 지금 자리의 기울기를 재고, 반대쪽으로 학습률만큼 옮겨. 다른 건 기울기가 방향마다 하나씩, 두 개라는 것뿐이야.</p></div></div>
 <div class="say"><img class="av" src="images/chars/haru_E10.webp" alt="하루" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">하루</div><p>원 보고서 경우 A 결과예요. 학습률 0.005로 (0, 0)에서 출발해 도착한 곳이 (23.808, 14.400). 회귀의 답과 거리 0.0000. 바닥 근처에 들어온 게 32에포크예요.</p></div></div>
 <div class="say right"><img class="av" src="images/chars/doctor_E07.webp" alt="박사" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">박사</div><p>바닥에서는 어느 쪽으로 움직여도 cost가 커지니까 두 기울기가 모두 0이에요. 그래서 경사하강법이 멈추는 곳과 회귀의 답이 같아요.</p></div></div>
-<h3>확인 질문</h3>
+<h3>다른 자료에서는 이렇게 씁니다</h3>
+<blockquote class="rest"><p><strong>쉬어 가도 괜찮아요</strong> — 이 대화는 다른 책이나 인터넷 그림을 읽을 때 쓰는 참고입니다. 건너뛰어도 22장을 읽는 데 지장이 없습니다.</p>
+</blockquote>
+<div class="say"><img class="av" src="images/chars/sia_E10.webp" alt="시아" width="40" height="40" style="border-color:#D4537E"><div class="bub"><div class="who" style="color:#D4537E">시아</div><p>인터넷에서 영어로 된 경사하강법 정리 그림을 봤어요(MLTut 제작). J, η, ∇ 같은 기호가 잔뜩 나와서 같은 이야기인지 모르겠어요.</p></div></div>
+<div class="say right"><img class="av" src="images/chars/jupanbot_E07.webp" alt="주판봇" width="40" height="40" style="border-color:#378ADD"><div class="bub"><div class="who" style="color:#378ADD">주판봇</div><p>같은 이야기야. 그 그림은 직선 하나 y = w × x + b를 점들에 맞추는 예시라서, 이 장처럼 찾을 계수가 두 개야. 기호만 이 책의 말로 바꿔 보자.</p></div></div>
+<div class="say"><img class="av" src="images/chars/x3_E13.webp" alt="X3" width="40" height="40" style="border-color:#878787"><div class="bub"><div class="who" style="color:#878787">X3</div><p>기록. 그림 속 기호와 이 책의 말을 표로 맞췄습니다.</p></div></div>
+<table>
+<thead>
+<tr>
+<th>그림 속 기호</th>
+<th>읽는 법</th>
+<th>이 책의 말</th>
+<th>처음 나온 곳</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>J(w, b)</td>
+<td>제이</td>
+<td>cost</td>
+<td>0장</td>
+</tr>
+<tr>
+<td>w, b</td>
+<td>더블유, 비</td>
+<td>찾을 계수 두 개 (이 장의 w₁, w₂와 같은 자리)</td>
+<td>21장</td>
+</tr>
+<tr>
+<td>w<sub>old</sub> → w<sub>new</sub></td>
+<td>옛 값 → 새 값</td>
+<td>지금 n → 새 n</td>
+<td>13장</td>
+</tr>
+<tr>
+<td>η</td>
+<td>에타</td>
+<td>학습률</td>
+<td>14장</td>
+</tr>
+<tr>
+<td>∂J/∂b</td>
+<td>비 방향 기울기</td>
+<td>b 하나만 아주 조금 바꿨을 때 cost가 변하는 정도</td>
+<td>10장</td>
+</tr>
+<tr>
+<td>∇J</td>
+<td>나블라 제이</td>
+<td>방향마다 잰 기울기를 한데 묶은 것</td>
+<td>21장</td>
+</tr>
+<tr>
+<td>epochs</td>
+<td>에포크</td>
+<td>에포크</td>
+<td>17장</td>
+</tr>
+</tbody>
+</table>
+<div class="say"><img class="av" src="images/chars/haru_E09.webp" alt="하루" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">하루</div><p>그러면 w<sub>new</sub> = w<sub>old</sub> − η × ∇J는요?</p></div></div>
+<div class="say right"><img class="av" src="images/chars/jupanbot_E07.webp" alt="주판봇" width="40" height="40" style="border-color:#378ADD"><div class="bub"><div class="who" style="color:#378ADD">주판봇</div><p>13장의 "새 n = 지금 n − 학습률 × 기울기"랑 같은 식이야. 기호만 달라.</p></div></div>
+<h3>cost 앞의 1/2</h3>
+<div class="say right"><img class="av" src="images/chars/fruitfly_E09.webp" alt="초파리" width="40" height="40" style="border-color:#D85A30"><div class="bub"><div class="who" style="color:#D85A30">초파리</div><p>근데 그 그림 cost 앞에 1/2이 붙어 있던데? 이 책 cost에는 없잖아.</p></div></div>
+<div class="say"><img class="av" src="images/chars/x1_E13.webp" alt="X1" width="40" height="40" style="border-color:#878787"><div class="bub"><div class="who" style="color:#878787">X1</div><p>차이가 3인 점 하나면 이 책 cost는 9, 그림 cost는 4.5예요.</p></div></div>
+<div class="say right"><img class="av" src="images/chars/jupanbot_E07.webp" alt="주판봇" width="40" height="40" style="border-color:#378ADD"><div class="bub"><div class="who" style="color:#378ADD">주판봇</div><p>전부 반으로 줄여도 가장 낮은 곳은 그대로야. 그래서 찾는 답은 같아.</p></div></div>
+<div class="say right"><img class="av" src="images/chars/fruitfly_E09.webp" alt="초파리" width="40" height="40" style="border-color:#D85A30"><div class="bub"><div class="who" style="color:#D85A30">초파리</div><p>기울기는?</p></div></div>
+<div class="say right"><img class="av" src="images/chars/jupanbot_E07.webp" alt="주판봇" width="40" height="40" style="border-color:#378ADD"><div class="bub"><div class="who" style="color:#378ADD">주판봇</div><p>반이 돼. 제곱을 미분할 때 나오는 2(11장)와 1/2이 만나 지워져. 그래서 그림의 기울기 식에는 2가 없어.</p></div></div>
+<div class="say right"><img class="av" src="images/chars/doctor_E07.webp" alt="박사" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">박사</div><p>그래서 같은 학습률 0.1이라도, 이 책의 cost로 기울기를 재면 한 번에 두 배를 옮겨요. 다른 자료의 학습률 값을 가져올 때는 cost 앞에 1/2이 있는지 먼저 보세요.</p></div></div>
+<h3>그림 속 코드를 그대로 돌려 보면</h3>
+<div class="say"><img class="av" src="images/chars/x1_E13.webp" alt="X1" width="40" height="40" style="border-color:#878787"><div class="bub"><div class="who" style="color:#878787">X1</div><p>그림 아래 파이썬 코드를 그대로 돌려 봤어요. y = 4x + 1에 흩어짐을 더한 점 100개, 학습률 0.1, 100에포크. 출력이 그림이랑 똑같이 w 3.7159, b 1.4135예요.</p></div></div>
+<div class="say"><img class="av" src="images/chars/haru_E09.webp" alt="하루" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">하루</div><p>100에포크에서 멈추지 말고 더 돌려 보면요?</p></div></div>
+<div class="say"><img class="av" src="images/chars/x1_E13.webp" alt="X1" width="40" height="40" style="border-color:#878787"><div class="bub"><div class="who" style="color:#878787">X1</div><p>이렇게 돼요.</p></div></div>
+<table>
+<thead>
+<tr>
+<th>에포크</th>
+<th>w</th>
+<th>b</th>
+<th>cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10</td>
+<td>2.534</td>
+<td>2.152</td>
+<td>1.057</td>
+</tr>
+<tr>
+<td>100 (그림의 출력)</td>
+<td>3.716</td>
+<td>1.414</td>
+<td>0.274</td>
+</tr>
+<tr>
+<td>200</td>
+<td>3.931</td>
+<td>1.171</td>
+<td>0.249</td>
+</tr>
+<tr>
+<td>495</td>
+<td>3.984</td>
+<td>1.111</td>
+<td>0.248</td>
+</tr>
+<tr>
+<td>계산식으로 구한 바닥</td>
+<td>3.984</td>
+<td>1.111</td>
+<td>0.248</td>
+</tr>
+</tbody>
+</table>
+<div class="fig"><iframe src="assets/figures/fig22_other_notation.html" title="그림 22. 다른 자료의 예시 코드를 끝까지 돌려 보기 (MLTut 정리 그림의 코드)" loading="lazy" style="height:720px" data-fig="fig22_other_notation.html"></iframe><div class="cap"><span>그림 22. 다른 자료의 예시 코드를 끝까지 돌려 보기 (MLTut 정리 그림의 코드)</span><span><a href="assets/figures/fig22_other_notation.html" target="_blank" rel="noopener">크게 보기</a></span></div></div>
+<details class="code"><summary>파이썬 코드로 보면 (몰라도 됩니다)</summary><pre><code class="language-python"># 그림 속 코드와 같은 일을 하는 줄만 남겼습니다
+w, b, lr = 출발값, 0, 0.1             # 찾을 계수 두 개, 학습률
+for _ in range(100):                   # 100에포크
+    y_pred = X @ w + b                 # 지금 직선으로 예측
+    dw = (1/m) * X.T @ (y_pred - y)    # w 방향 기울기
+    db = (1/m) * np.sum(y_pred - y)    # b 방향 기울기
+    w = w - lr * dw                    # 새 n = 지금 n − 학습률 × 기울기
+    b = b - lr * db
+</code></pre></details>
+<div class="ai"><h3>AI 판단 코너</h3>
+<div class="say"><img class="av" src="images/chars/moa_E09.webp" alt="모아" width="40" height="40" style="border-color:#7F77DD"><div class="bub"><div class="who" style="color:#7F77DD">모아</div><p>그림에는 "데이터를 만든 값 w = 4, b = 1에 가깝다"고 쓰여 있었어요. 믿어도 돼요?</p></div></div>
+<div class="say right"><img class="av" src="images/chars/doctor_E09.webp" alt="박사" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">박사</div><p>세 가지를 확인해 봐요. 첫째, 바닥에 도착했나?</p></div></div>
+<div class="say"><img class="av" src="images/chars/x1_E13.webp" alt="X1" width="40" height="40" style="border-color:#878787"><div class="bub"><div class="who" style="color:#878787">X1</div><p>100에포크의 cost 0.274는 바닥 0.248보다 약 10.6% 커요. 약 500에포크를 돌려야 바닥에 닿아요.</p></div></div>
+<div class="say right"><img class="av" src="images/chars/doctor_E09.webp" alt="박사" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">박사</div><p>둘째, 정말 가까워졌나?</p></div></div>
+<div class="say"><img class="av" src="images/chars/haru_E10.webp" alt="하루" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">하루</div><p>b가 1.414예요. 바닥의 b 1.111보다 오히려 1에서 더 멀어요.</p></div></div>
+<div class="say right"><img class="av" src="images/chars/doctor_E09.webp" alt="박사" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">박사</div><p>셋째, 4와 1이 정답인가?</p></div></div>
+<div class="say right"><img class="av" src="images/chars/jupanbot_E07.webp" alt="주판봇" width="40" height="40" style="border-color:#378ADD"><div class="bub"><div class="who" style="color:#378ADD">주판봇</div><p>점에 흩어짐을 더했으니까, 이 점 100개로 잰 cost가 가장 낮은 곳은 (3.984, 1.111)이야. 경사하강법이 찾을 수 있는 건 이 바닥이지, 데이터를 만든 값 자체가 아니야.</p></div></div>
+<div class="say right"><img class="av" src="images/chars/doctor_E07.webp" alt="박사" width="40" height="40" style="border-color:#444444"><div class="bub"><div class="who" style="color:#444444">박사</div><p>출력이 그럴듯해 보이는지가 아니라, 더 돌려도 cost가 줄지 않는지로 도착을 확인해요.</p></div></div>
+</div><h3>확인 질문</h3>
 <div class="say"><img class="av" src="images/chars/haru_E09.webp" alt="하루" width="40" height="40" style="border-color:#1D9E75"><div class="bub"><div class="who" style="color:#1D9E75">하루</div><p>오늘의 확인 질문이에요. 바닥에 도착한 뒤에도 경사하강법이 계속 돌면 w₁, w₂는 어떻게 될까요?</p></div></div>
 <div class="say"><img class="av" src="images/chars/x1_E13.webp" alt="X1" width="40" height="40" style="border-color:#878787"><div class="bub"><div class="who" style="color:#878787">X1</div><p>기울기가 0이니까 거의 안 움직일 것 같아요.</p></div></div>
 <details class="ans"><summary>답 보기</summary><p>거의 움직이지 않습니다. 바닥에서는 두 방향 기울기가 모두 0이라, 학습률 × 기울기도 0에 가깝기 때문입니다.</p></details>
