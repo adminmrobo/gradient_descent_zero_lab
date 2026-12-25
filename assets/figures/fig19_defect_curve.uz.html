@@ -1,0 +1,57 @@
+<!DOCTYPE html><html lang="uz"><head><meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "fig19_defect_curve.html", "en": "fig19_defect_curve.en.html", "zh": "fig19_defect_curve.zh.html", "ja": "fig19_defect_curve.ja.html", "uz": "fig19_defect_curve.uz.html", "ru": "fig19_defect_curve.ru.html", "vi": "fig19_defect_curve.vi.html"}, "cur": "uz", "auto": true, "key": "gradient_descent_zero_lab_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher --><meta name="viewport" content="width=device-width,initial-scale=1"><title>19-rasm. Kafolatdan keyin oshadigan nuqsonlar</title><link rel="stylesheet" href="common.css"><link rel="alternate" hreflang="ko" href="fig19_defect_curve.html"><link rel="alternate" hreflang="en" href="fig19_defect_curve.en.html"><link rel="alternate" hreflang="zh-CN" href="fig19_defect_curve.zh.html"><link rel="alternate" hreflang="ja" href="fig19_defect_curve.ja.html"><link rel="alternate" hreflang="uz" href="fig19_defect_curve.uz.html"><link rel="alternate" hreflang="ru" href="fig19_defect_curve.ru.html"><link rel="alternate" hreflang="vi" href="fig19_defect_curve.vi.html"><link rel="alternate" hreflang="x-default" href="fig19_defect_curve.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head><body>
+<h1>19-rasm. Kafolat davridan keyin tez oshadigan nuqsonlar — qat’iy usul va patent usuli</h1>
+<p class="sub">Roʻyxatga olingan patent 10-2689776 ning 10-rasmidagi simulyatsiya raqamlari qayta chizildi. Gorizontal oʻq — ishlov berish davri (1 davr = bir kunlik yozish hajmi 1 marta, DWPD), vertikal oʻq — shu paytgacha yigʻilgan nuqsonli bloklar soni. Davrni tanlash uchun sirgʻichni siljiting.</p>
+<div class="row"><label for="x">Davr</label><input id="x" type="range" min="0" max="16" value="7"><b id="xv" style="min-width:70px"></b></div>
+<div class="chart" style="height:300px"><canvas id="cv" role="img" aria-label="Davrlar boʻyicha yigʻilgan nuqsonlar"></canvas></div>
+<div class="cards" style="margin-top:10px"><div class="card"><div class="k">Yigʻilgan nuqsonlar</div><div class="v" id="d"></div></div><div class="card"><div class="k">Bu 10 davrdagi cost</div><div class="v" id="c"></div></div><div class="card"><div class="k">Qolgan zaxira bloklar (200 tadan)</div><div class="v" id="s"></div></div><div class="card"><div class="k">Qat’iy usulning hukmi</div><div class="v" id="f" style="font-size:15px"></div></div></div>
+<p class="msg" id="msg"></p>
+<p class="note">Patent taxmini: kafolat 1000 davr, zaxira bloklar 200 ta, dastlabki nuqsonlar 18 ta, 1000 davrdan keyin har 10 davrda yangi nuqsonlar 2, 4, 6, … tadan oshadi. Patent jadvalidagi cost «bu 10 davrdagi yangi nuqsonlar + dastlabki nuqsonlar 18» deb hisoblangan (masalan 1010 davr: 2 + 18 = 20). Yigʻilgan nuqsonlar 200 ta zaxira blokka yetgan 1130 davrgacha ishlatish mumkin, bu 1000 davrda toʻxtaydigan qat’iy usuldan ≈ 13% koʻp.</p>
+<script src="../vendor/chart.umd.js"></script><script src="common.js"></script><script>
+const X=[960,970,980,990,1000,1010,1020,1030,1040,1050,1060,1070,1080,1090,1100,1110,1120,1130],D=[18,18,18,18,18,20,24,30,38,48,60,74,90,108,128,150,174,200],C=[0,0,0,0,0,20,22,24,26,28,30,32,34,36,38,40,42,44];
+const sl=document.getElementById('x');sl.max=X.length-1;
+const vl={id:'v',afterDatasetsDraw(c){const i=+sl.value,x=c.scales.x.getPixelForValue(X[i]),a=c.chartArea,g=c.ctx;g.save();g.strokeStyle='#57606a';g.setLineDash([4,4]);g.beginPath();g.moveTo(x,a.top);g.lineTo(x,a.bottom);g.stroke();g.restore()}};
+const ch=new Chart(document.getElementById('cv'),{type:'scatter',plugins:[vl],data:{datasets:[{label:'Yigʻilgan nuqsonlar',data:X.map((x,i)=>({x,y:D[i]})),showLine:true,borderColor:COL.orange,backgroundColor:COL.orange,pointRadius:3},{label:'Zaxira bloklar 200 ta',data:[{x:960,y:200},{x:1140,y:200}],showLine:true,borderColor:COL.red,borderDash:[6,4],pointRadius:0,borderWidth:1.2},{label:'Kafolat 1000 davr',data:[{x:1000,y:0},{x:1000,y:220}],showLine:true,borderColor:COL.gray,borderDash:[3,3],pointRadius:0,borderWidth:1.2}]},
+options:{responsive:true,maintainAspectRatio:false,animation:false,plugins:{legend:{labels:{color:COL.ink,boxWidth:12}}},scales:{x:{...AX,min:955,max:1140,title:{display:true,text:'Ishlov berish davri (DWPD)',color:COL.ink}},y:{...AX,min:0,max:220,title:{display:true,text:'Yigʻilgan nuqsonli bloklar soni',color:COL.ink}}}}});
+function show(){const i=+sl.value;document.getElementById('xv').textContent=X[i]+'Davr';document.getElementById('d').textContent=D[i];document.getElementById('c').textContent=C[i];document.getElementById('s').textContent=Math.max(0,200-D[i]);
+ document.getElementById('f').textContent=X[i]<1000?'Foydalanish mumkin':'Umr tugadi (kafolat oʻtdi)';
+ document.getElementById('msg').textContent=X[i]<=1000?'Kafolat davrigacha dastlabki 18 ta nuqson oʻzgarmaydi.':X[i]<1130?`Kafolat oʻtdi, lekin zaxira bloklar ${200-D[i]} ta qolgan, hali ishlatish mumkin. Qat’iy usul esa uni allaqachon «tugadi» deb hisoblaydi.`:'Yigʻilgan nuqsonlar zaxira 200 blokka yetdi. Bu yerda haqiqiy umr tugaydi (1130 davr).';ch.update();postHeight()}
+sl.oninput=show;show();
+</script></body></html>

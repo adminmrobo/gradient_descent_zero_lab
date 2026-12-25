@@ -1,0 +1,71 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "fig22_other_notation.html", "en": "fig22_other_notation.en.html", "zh": "fig22_other_notation.zh.html", "ja": "fig22_other_notation.ja.html", "uz": "fig22_other_notation.uz.html", "ru": "fig22_other_notation.ru.html", "vi": "fig22_other_notation.vi.html"}, "cur": "zh", "auto": true, "key": "gradient_descent_zero_lab_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher --><meta name="viewport" content="width=device-width,initial-scale=1"><title>图 22. 将其他资料中的示例代码完整运行一遍</title><link rel="stylesheet" href="common.css">
+<style>.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:640px){.two{grid-template-columns:1fr}}.chart{height:260px}.st{font-size:13px;font-weight:600;margin:0 0 2px;color:var(--ink2)}</style><link rel="alternate" hreflang="ko" href="fig22_other_notation.html"><link rel="alternate" hreflang="en" href="fig22_other_notation.en.html"><link rel="alternate" hreflang="zh-CN" href="fig22_other_notation.zh.html"><link rel="alternate" hreflang="ja" href="fig22_other_notation.ja.html"><link rel="alternate" hreflang="uz" href="fig22_other_notation.uz.html"><link rel="alternate" hreflang="ru" href="fig22_other_notation.ru.html"><link rel="alternate" hreflang="vi" href="fig22_other_notation.vi.html"><link rel="alternate" hreflang="x-default" href="fig22_other_notation.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans SC",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head><body>
+<h1>图 22. 将其他资料中的示例代码完整运行一遍</h1>
+<p class="sub">100 个点（在 y = 4x + 1 上加入散布），待求系数 w·b，学习率 0.1。图中代码在 100 个 epoch 处停止。</p>
+<div class="row"><label for="e">轮次（epoch）</label><input type="range" id="e" min="0" max="600" step="1" value="100"><b id="eo">100</b></div>
+<div class="row"><button id="p100" class="on">100 个 epoch（图中的输出）</button><button id="pb">直到触底</button><button id="play">从头重放</button></div>
+<div class="cards"><div class="card"><div class="k">w</div><div class="v" id="cw"></div></div><div class="card"><div class="k">b</div><div class="v" id="cb"></div></div><div class="card"><div class="k">cost（差的平方平均）</div><div class="v" id="cc"></div></div><div class="card"><div class="k">高出底部的程度</div><div class="v" id="cp"></div></div></div>
+<p class="msg" id="msg"></p>
+<div class="two"><div><p class="st">点与直线</p><div class="legend"><span><i class="sw" style="background:#f47230"></i>当前直线</span><span><i class="sw" style="background:#878787"></i>底部的直线</span></div><div class="chart"><canvas id="c1" role="img" aria-label="100 个点、当前直线与底部的直线"></canvas></div></div>
+<div><p class="st">(w, b) 走过的路径</p><div class="legend"><span><i class="sw" style="background:#257de0"></i>走过的路径</span><span style="color:#dc3c3d">● 100 个 epoch</span><span style="color:#e0a100">★ 底部</span><span style="color:#878787">✕ 生成数据的值 (4, 1)</span></div><div class="chart"><canvas id="c2" role="img" aria-label="w 与 b 走向底部的路径"></canvas></div></div></div>
+<p class="note">底部是用计算公式（最小二乘）求得的 (3.984, 1.111)。因为在点上加入了散布，所以底部与 (4, 1) 略有不同。起点 w 为代码算出的 −0.354，b 为 0。</p>
+<script src="../vendor/chart.umd.js"></script><script src="common.js"></script>
+<script>
+const D={"x":[1.09763,1.43038,1.20553,1.08977,0.84731,1.29179,0.87517,1.78355,1.92733,0.76688,1.58345,1.05779,1.13609,1.85119,0.14207,0.17426,0.04044,1.66524,1.55631,1.74002,1.95724,1.59832,0.92296,1.56106,0.23655,1.27984,0.28671,1.88934,1.0437,0.82932,0.52911,1.54847,0.9123,1.13687,0.03758,1.23527,1.22419,1.23387,1.8875,1.36364,0.71902,0.87406,1.39526,0.12045,1.33353,1.34128,0.42077,0.25785,0.63086,0.72742,1.14039,0.8772,1.97675,0.20409,0.41775,0.32262,1.30622,0.50658,0.93262,0.48885,0.31794,0.22075,1.31266,0.27637,0.39316,0.73745,1.64199,0.1942,1.67589,0.1922,1.95292,0.9373,1.95352,1.20969,1.47853,0.07838,0.56561,0.24039,0.59228,0.23746,0.63597,0.82853,0.12829,1.38494,1.1332,0.53078,1.0465,0.18788,1.15189,1.85859,0.63714,1.33482,0.2636,1.43265,0.57881,0.36638,1.17303,0.04022,1.65788,0.00939],"y":[4.80793,7.17193,6.05494,4.59094,5.13336,7.1151,5.09009,8.04422,8.17393,4.59476,7.13221,5.84238,5.64849,8.89309,1.74647,2.05032,1.167,8.55389,7.28871,8.16109,9.77052,6.71939,4.05659,7.72893,1.35963,7.09118,1.94002,8.18362,6.13626,5.05755,4.05022,7.64689,4.21859,6.5025,1.01632,6.34231,6.37039,5.85797,8.85702,6.91567,4.06428,3.94656,6.73017,2.145,5.98685,6.29029,2.46548,2.95604,3.85957,4.11342,5.17662,4.77844,8.56982,1.83227,2.35309,2.62869,6.51316,2.92218,4.92849,2.40887,1.52613,2.1027,6.33397,2.42298,3.76423,4.42204,7.11153,2.33532,7.04561,1.53799,8.77755,5.60588,8.44171,5.42554,6.86488,0.98176,3.82577,1.42161,2.79539,1.73091,3.29485,5.27887,1.98789,6.58355,4.92009,3.5453,4.68588,0.97914,6.20159,8.59284,4.00898,6.49865,2.4828,6.4051,2.79813,2.80633,5.2904,0.81609,7.40375,1.0463],"w0":-0.35399391125348395};const X=D.x,Y=D.y,m=X.length,LR=0.1;
+const cost=(w,b)=>X.reduce((s,x,i)=>s+(x*w+b-Y[i])**2,0)/m;
+let sx=0,sy=0,sxx=0,sxy=0;X.forEach((x,i)=>{sx+=x;sy+=Y[i];sxx+=x*x;sxy+=x*Y[i]});
+const WS=(m*sxy-sx*sy)/(m*sxx-sx*sx),BS=(sy-WS*sx)/m,CS=cost(WS,BS);
+const P=[{w:D.w0,b:0}];for(let e=1;e<=600;e++){const q=P[e-1];let gw=0,gb=0;X.forEach((x,i)=>{const r=x*q.w+q.b-Y[i];gw+=r*x;gb+=r});P.push({w:q.w-LR*gw/m,b:q.b-LR*gb/m})}
+let reach=P.findIndex(p=>Math.abs(p.w-WS)<5e-4&&Math.abs(p.b-BS)<5e-4);
+const pts=X.map((x,i)=>({x,y:Y[i]}));
+const c1=new Chart(document.getElementById('c1'),{type:'scatter',data:{datasets:[{data:pts,backgroundColor:'rgba(37,125,224,.45)',pointRadius:3},{data:[],showLine:true,borderColor:COL.orange,borderWidth:3,pointRadius:0},{data:[{x:0,y:BS},{x:2,y:2*WS+BS}],showLine:true,borderColor:COL.gray,borderDash:[5,4],borderWidth:2,pointRadius:0}]},
+options:{responsive:true,maintainAspectRatio:false,animation:false,plugins:{legend:{display:false},tooltip:{enabled:false}},scales:{x:{...AX,min:0,max:2,title:{display:true,text:'x',color:COL.ink}},y:{...AX,min:-2,max:11,title:{display:true,text:'y',color:COL.ink}}}}});
+const c2=new Chart(document.getElementById('c2'),{type:'scatter',data:{datasets:[{data:[],showLine:true,borderColor:COL.blue,borderWidth:2,pointRadius:0},{data:[{x:P[100].w,y:P[100].b}],backgroundColor:COL.red,pointRadius:6,pointBorderColor:'#fff',pointBorderWidth:2},{data:[{x:WS,y:BS}],pointStyle:'star',pointRadius:11,borderColor:'#e0a100',borderWidth:3},{data:[{x:4,y:1}],pointStyle:'crossRot',pointRadius:8,borderColor:COL.gray,borderWidth:2},{data:[],backgroundColor:COL.blue,pointRadius:6,pointBorderColor:'#fff',pointBorderWidth:2}]},
+options:{responsive:true,maintainAspectRatio:false,animation:false,plugins:{legend:{display:false},tooltip:{enabled:false}},scales:{x:{...AX,min:-0.6,max:4.4,title:{display:true,text:'w',color:COL.ink}},y:{...AX,min:-0.2,max:2.6,title:{display:true,text:'b',color:COL.ink}}}}});
+const s=document.getElementById('e');
+function up(){const e=+s.value,q=P[e],c=cost(q.w,q.b),pc=(c/CS-1)*100;eo.textContent=e;cw.textContent=fmt(q.w,4);cb.textContent=fmt(q.b,4);cc.textContent=fmt(c,3);cp.textContent=pc<0.05?'0%':fmt(pc,pc<1?2:1)+'%';
+c1.data.datasets[1].data=[{x:0,y:q.b},{x:2,y:2*q.w+q.b}];c2.data.datasets[0].data=P.slice(0,e+1).map(p=>({x:p.w,y:p.b}));c2.data.datasets[4].data=[{x:q.w,y:q.b}];c1.update();c2.update();
+p100.classList.toggle('on',e===100);pb.classList.toggle('on',e===reach);
+msg.textContent=e===0?'起点。尚未修正过一次。':e<100?'正在修正。直线逐渐靠近各点。':e===100?'与图中的输出相同。但 cost 仍比底部高出 '+fmt(pc,1)+'%。b 在 1 处反而比底部更远。':e<reach?'若继续修正超过 100 个 epoch，cost 会进一步降低。':e+'在该 epoch 时已进入与底部相差 0.0005 之内。从这里开始几乎不再移动。'}
+s.addEventListener('input',up);p100.onclick=()=>{s.value=100;up()};pb.onclick=()=>{s.value=reach;up()};
+let tm=null;play.onclick=()=>{clearInterval(tm);s.value=0;up();if(matchMedia('(prefers-reduced-motion: reduce)').matches){s.value=100;up();return}tm=setInterval(()=>{const e=+s.value;const n=e<100?e+2:e+6;if(n>=reach){s.value=reach;up();clearInterval(tm);return}s.value=n;up()},40)};
+up();
+</script></body></html>

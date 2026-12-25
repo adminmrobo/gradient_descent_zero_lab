@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "w15_assignment2_proposal.html", "en": "w15_assignment2_proposal.en.html", "zh": "w15_assignment2_proposal.zh.html", "ja": "w15_assignment2_proposal.ja.html", "uz": "w15_assignment2_proposal.uz.html", "ru": "w15_assignment2_proposal.ru.html", "vi": "w15_assignment2_proposal.vi.html"}, "cur": "vi", "auto": true, "key": "gradient_descent_zero_lab_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Đề tài cuối kỳ tuần 15 — Hạ gradient qua bằng sáng chế (Hệ thống dự đoán tuổi thọ màn hình gập điện thoại Flip)</title>
+<style>
+  @page {
+    size: A4;
+    margin: 15mm 15mm 15mm 15mm;
+  }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  body {
+    font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+    line-height: 1.55;
+    color: #1e293b;
+    background-color: #f8fafc;
+    padding: 20px;
+    font-size: 10.5pt;
+  }
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    background: #ffffff;
+    padding: 36px 44px;
+    border-radius: 10px;
+    box-shadow: 0 4px 20px rgba(15, 23, 42, 0.08);
+  }
+  header {
+    border-bottom: 3px solid #1e3a8a;
+    padding-bottom: 16px;
+    margin-bottom: 24px;
+  }
+  .badge {
+    display: inline-block;
+    background: #dbeafe;
+    color: #1e40af;
+    font-size: 9pt;
+    padding: 3px 10px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+  h1 {
+    font-size: 18pt;
+    color: #0f172a;
+    margin-bottom: 6px;
+    letter-spacing: -0.5px;
+  }
+  .meta-info {
+    font-size: 9.5pt;
+    color: #475569;
+  }
+  h2 {
+    font-size: 13.5pt;
+    color: #1e3a8a;
+    border-left: 4px solid #2563eb;
+    padding-left: 10px;
+    margin: 26px 0 12px 0;
+    background: #eff6ff;
+    padding-top: 6px;
+    padding-bottom: 6px;
+  }
+  h3 {
+    font-size: 11.5pt;
+    color: #0f172a;
+    margin: 18px 0 8px 0;
+    border-bottom: 1px solid #e2e8f0;
+    padding-bottom: 4px;
+  }
+  p {
+    margin-bottom: 10px;
+    text-align: justify;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0 18px 0;
+    font-size: 9.5pt;
+  }
+  th, td {
+    border: 1px solid #cbd5e1;
+    padding: 8px 10px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background-color: #f1f5f9;
+    color: #0f172a;
+    width: 18%;
+  }
+  .chart-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin: 16px 0;
+  }
+  .chart-card {
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 14px;
+    background: #ffffff;
+    text-align: center;
+  }
+  .chart-card.full {
+    grid-column: 1 / -1;
+  }
+  .chart-title {
+    font-size: 10pt;
+    color: #1e3a8a;
+    margin-bottom: 8px;
+  }
+  .chart-caption {
+    font-size: 8.5pt;
+    color: #64748b;
+    margin-top: 6px;
+  }
+  .qa-box {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    padding: 12px 15px;
+    margin-bottom: 12px;
+  }
+  .qa-q {
+    color: #0f172a;
+    margin-bottom: 6px;
+    font-size: 10pt;
+  }
+  .qa-a {
+    color: #334155;
+    font-size: 9.8pt;
+  }
+  .guide-note {
+    background: #fefce8;
+    border-left: 3px solid #eab308;
+    padding: 6px 10px;
+    font-size: 8.8pt;
+    color: #713f12;
+    margin-top: 6px;
+  }
+  .page-break {
+    page-break-before: always;
+    margin-top: 36px;
+    border-top: 2px dashed #cbd5e1;
+    padding-top: 24px;
+  }
+  .spec-item {
+    margin-bottom: 14px;
+  }
+  .spec-label {
+    display: inline-block;
+    background: #1e293b;
+    color: #ffffff;
+    font-size: 9.5pt;
+    padding: 2px 10px;
+    border-radius: 4px;
+    margin-bottom: 6px;
+  }
+  .claim-box {
+    border: 1px solid #cbd5e1;
+    background: #f8fafc;
+    padding: 14px;
+    border-radius: 6px;
+    margin-bottom: 10px;
+  }
+  ul, ol {
+    margin-left: 20px;
+    margin-bottom: 10px;
+  }
+  li {
+    margin-bottom: 4px;
+  }
+  svg {
+    max-width: 100%;
+    height: auto;
+  }
+  @media print {
+    body {
+      background: #ffffff;
+      padding: 0;
+    }
+    .container {
+      box-shadow: none;
+      padding: 0;
+      max-width: 100%;
+    }
+    .page-break {
+      border-top: none;
+      margin-top: 0;
+      padding-top: 0;
+    }
+  }
+</style>
+<link rel="alternate" hreflang="ko" href="w15_assignment2_proposal.html"><link rel="alternate" hreflang="en" href="w15_assignment2_proposal.en.html"><link rel="alternate" hreflang="zh-CN" href="w15_assignment2_proposal.zh.html"><link rel="alternate" hreflang="ja" href="w15_assignment2_proposal.ja.html"><link rel="alternate" hreflang="uz" href="w15_assignment2_proposal.uz.html"><link rel="alternate" hreflang="ru" href="w15_assignment2_proposal.ru.html"><link rel="alternate" hreflang="vi" href="w15_assignment2_proposal.vi.html"><link rel="alternate" hreflang="x-default" href="w15_assignment2_proposal.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+
+<div class="container">
+
+  <header>
+    <span class="badge">Viện Dự án Học máy · Đề tài 2 cuối kỳ tuần 15 (Đề xuất)</span>
+    <h1>Hạ gradient qua bằng sáng chế: Hệ thống dự đoán tuổi thọ bản lề và màn hình điện thoại gập</h1>
+    <div class="meta-info">
+      Mẫu nộp: Đề tài 2 (Phần 1 phân tích bằng sáng chế đã có + Phần 2 giải thích mặt chi phí·tốc độ học + Phần 3 bản thảo bản mô tả đăng ký sáng chế và hình vẽ/biểu đồ)
+    </div>
+  </header>
+
+  <!-- ==================== 1부 ==================== -->
+  <h2>Phần 1. Phân tích bằng sáng chế liên quan (không quá 2 trang)</h2>
+  <p>Đề xuất này phân tích bằng sáng chế đã có 1 (10-2610185) về cơ chế tối ưu tốc độ học của hạ gradient và bằng sáng chế đã có 2 (10-2689776) dự đoán tuổi thọ bộ nhớ lưu trữ bằng mô hình chi phí tỉ lệ lỗi dựa trên hạ gradient, rồi kết hợp và phát triển để mở rộng thành công nghệ dự đoán tuổi thọ gập vật lý của điện thoại gập Flip.</p>
+
+  <h3>1. Bằng sáng chế đã có 1: Thiết bị và phương pháp điều chỉnh tốc độ học của hạ gradient theo lô</h3>
+  <table>
+    <tr>
+      <th>Thông tin cơ bản</th>
+      <td>
+        • Số đơn: 10-2020-0054363 (số đăng ký: 10-2610185)<br>
+        • Người nộp: Công ty TNHH Hana Financial TI<br>
+        • Tên sáng chế: Thiết bị và phương pháp điều chỉnh tốc độ học của hạ gradient theo lô<br>
+        • Ngày nộp / tình trạng: 07/05/2020 / đã đăng ký (30/11/2023)
+      </td>
+    </tr>
+    <tr>
+      <th>Vấn đề cần giải quyết</th>
+      <td>Trong học mạng nơ-ron truyền thống, việc đặt và lập lịch tốc độ học (Learning Rate) phụ thuộc vào trực giác của con người hoặc cần tìm kiếm siêu tham số bằng cách lặp học từ đầu đến cuối, gây tiêu tốn rất nhiều thời gian và tài nguyên tính toán.</td>
+    </tr>
+    <tr>
+      <th>Giải pháp<br>(tóm tắt yêu cầu bảo hộ 1)</th>
+      <td>Tính tỉ lệ giảm mất mát trước và sau khi cập nhật trọng số cho nhiều lô, nếu tỉ lệ giảm mất mát giảm thì tăng tốc độ học, nếu tăng thì chọn tốc độ học ngay trước đó làm tốc độ học cơ bản; gồm bộ tìm kiếm tốc độ học và bộ lập lịch tốc độ học tự điều chỉnh tốc độ theo biến động của trung bình tỉ lệ giảm mất mát ở mỗi thế hệ (epoch) bắt đầu từ tốc độ học cơ bản đã chọn.</td>
+    </tr>
+    <tr>
+      <th>Hiệu quả</th>
+      <td>Trong một quá trình học duy nhất, thực hiện đồng thời tìm tốc độ học cơ bản tối ưu và lập lịch động theo thế hệ, nhờ đó rút ngắn đáng kể thời gian tìm tốc độ học và nâng cao độ ổn định hội tụ cùng khả năng dự đoán của mô hình.</td>
+    </tr>
+    <tr>
+      <th>Liên hệ với đề tài 1</th>
+      <td>Sử dụng làm biến điều khiển chính các giá trị tốc độ học (η), kích thước lô (B), epoch và diễn biến giảm của hàm chi phí MSE đã thử nghiệm ở đề tài 1. Đặc biệt, việc so sánh tỉ lệ giảm mất mát theo lô ngăn phân kỳ do tốc độ học quá lớn, và lập lịch theo thế hệ giúp hội tụ chính xác gần điểm tối ưu.</td>
+    </tr>
+  </table>
+
+  <h3>2. Bằng sáng chế đã có 2: Phương pháp và hệ thống dự đoán tuổi thọ thiết bị lưu trữ dựa trên bộ nhớ flash sử dụng hạ gradient</h3>
+  <table>
+    <tr>
+      <th>Thông tin cơ bản</th>
+      <td>
+        • Số đơn: 10-2022-0019052 (số đăng ký: 10-2689776)<br>
+        • Người nộp: Trường Đại học Baekseok (Liên hiệp hợp tác công nghiệp - học thuật)<br>
+        • Tên sáng chế: Phương pháp và hệ thống dự đoán tuổi thọ thiết bị lưu trữ dựa trên bộ nhớ flash sử dụng hạ gradient<br>
+        • Ngày nộp / tình trạng: 14/02/2022 / đã đăng ký (25/07/2024)
+      </td>
+    </tr>
+    <tr>
+      <th>Vấn đề cần giải quyết</th>
+      <td>Dự đoán tuổi thọ SSD hiện có chỉ dựa vào số lần ghi tối đa được bảo hành cố định (DWPD) của nhà sản xuất hoặc tỉ lệ khối dự phòng còn lại, nên không phản ánh được xu hướng lỗi thực tế tăng theo hàm mũ sau thời gian bảo hành hay các trường hợp ngoại lệ theo mẫu sử dụng, do đó khó tính chính xác tuổi thọ còn lại.</td>
+    </tr>
+    <tr>
+      <th>Giải pháp<br>(tóm tắt yêu cầu bảo hộ 1)</th>
+      <td>Thử nghiệm nhiều bộ nhớ mẫu để xây dựng ma trận chi phí chứa số lỗi và khoảng chi phí tối thiểu·tối đa theo từng chu kỳ xử lý, rồi dùng số chu kỳ xử lý lũy kế và số lỗi của bộ nhớ thực tế để tính chi phí, đối chiếu với ma trận chi phí và dự đoán tuổi thọ bằng số chu kỳ còn lại hoặc tỉ lệ khối dự phòng khả dụng; khi chi phí vượt khoảng cho phép thì hiệu chỉnh chu kỳ và chi phí lặp lại.</td>
+    </tr>
+    <tr>
+      <th>Hiệu quả</th>
+      <td>So với phương pháp ngưỡng cố định, dự đoán chính xác lượng sử dụng kéo dài có thể (khoảng 13% thêm theo mô phỏng) dựa trên trạng thái suy giảm vật lý thực tế ngay cả sau số lần bảo hành, và nâng cao độ tin cậy dự đoán nhờ hiệu chỉnh động trong các tình huống ngoại lệ lỗi tăng đột ngột.</td>
+    </tr>
+    <tr>
+      <th>Liên hệ với đề tài 1</th>
+      <td>Giống như dự đoán khối lượng (weight_g) của cá từ chiều dài·chiều cao·độ dày, mô hình hóa độ dốc suy giảm bằng hàm chi phí Cost(x) = w(r·x + i) từ các đặc trưng đo vật lý là số chu kỳ xử lý lũy kế (x), lỗi phát sinh trong giai đoạn (r) và lỗi ban đầu (i), nên có liên hệ với khái niệm hồi quy tuyến tính và hàm chi phí của đề tài 1.</td>
+    </tr>
+  </table>
+
+  <!-- ==================== 2부 ==================== -->
+  <h2>Phần 2. Giải thích hình 1~3 đã cung cấp và phân tích biểu đồ (không quá 1 trang)</h2>
+
+  <div class="chart-grid">
+    <!-- 그림 1 시각화 -->
+    <div class="chart-card">
+      <div class="chart-title">[Phân tích trực quan 1] Sơ đồ khái niệm mặt chi phí 3 chiều của mô hình chuẩn hóa (tương ứng hình 1)</div>
+      <svg viewBox="0 0 360 210" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="bowlGrad" cx="50%" cy="55%" r="50%">
+            <stop offset="0%" stop-color="#2563eb" stop-opacity="0.25"/>
+            <stop offset="60%" stop-color="#60a5fa" stop-opacity="0.12"/>
+            <stop offset="100%" stop-color="#dbeafe" stop-opacity="0.05"/>
+          </radialGradient>
+        </defs>
+        <!-- 좌표축 -->
+        <line x1="40" y1="175" x2="320" y2="175" stroke="#94a3b8" stroke-width="1.2"/>
+        <line x1="60" y1="190" x2="60" y2="20" stroke="#94a3b8" stroke-width="1.2"/>
+        <text x="305" y="190" font-size="10" fill="#475569">w1 (Length3)</text>
+        <text x="20" y="25" font-size="10" fill="#475569">MSE</text>
+        <!-- 볼록 그릇 형태 곡면 -->
+        <path d="M 75 40 Q 190 245 305 40" fill="url(#bowlGrad)" stroke="#1d4ed8" stroke-width="2"/>
+        <ellipse cx="190" cy="40" rx="115" ry="18" fill="none" stroke="#93c5fd" stroke-width="1.2" stroke-dasharray="3,3"/>
+        <ellipse cx="190" cy="95" rx="75" ry="12" fill="none" stroke="#60a5fa" stroke-width="1.2"/>
+        <!-- 경사하강 경로 -->
+        <circle cx="95" cy="72" r="4" fill="#ef4444"/>
+        <text x="72" y="65" font-size="9" fill="#b91c1c">Điểm xuất phát (0,0)</text>
+        <path d="M 95 72 L 122 108 L 152 131 L 176 140 L 190 142" fill="none" stroke="#ef4444" stroke-width="2" stroke-dasharray="4,2"/>
+        <circle cx="122" cy="108" r="3" fill="#ef4444"/>
+        <circle cx="152" cy="131" r="3" fill="#ef4444"/>
+        <circle cx="176" cy="140" r="3" fill="#ef4444"/>
+        <!-- 전역 최적점 -->
+        <polygon points="190,134 193,140 199,141 194,145 196,151 190,148 184,151 186,145 181,141 187,140" fill="#f59e0b" stroke="#b45309" stroke-width="0.8"/>
+        <text x="155" y="165" font-size="9.5" fill="#0f172a">Điểm tối ưu toàn cục (độ dốc = 0)</text>
+      </svg>
+      <div class="chart-caption">Cấu trúc đáy lồi xuống (Convex) duy nhất và đường hạ gradient</div>
+    </div>
+
+    <!-- 그림 2 시각화 -->
+    <div class="chart-card">
+      <div class="chart-title">[Phân tích trực quan 2] So sánh đường đồng mức theo tiền xử lý và tương quan (tương ứng hình 2)</div>
+      <svg viewBox="0 0 360 210" xmlns="http://www.w3.org/2000/svg">
+        <!-- Case A -->
+        <rect x="8" y="12" width="108" height="175" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+        <text x="62" y="28" font-size="9.5" text-anchor="middle" fill="#1e3a8a">A. Trước chuẩn hóa</text>
+        <ellipse cx="62" cy="105" rx="14" ry="58" fill="none" stroke="#64748b" stroke-width="1.2"/>
+        <ellipse cx="62" cy="105" rx="7" ry="30" fill="none" stroke="#64748b" stroke-width="1.2"/>
+        <polyline points="48,60 75,78 50,95 72,110 62,105" fill="none" stroke="#ef4444" stroke-width="1.5"/>
+        <text x="62" y="178" font-size="8.5" text-anchor="middle" fill="#475569">η=0,00354 (dao động)</text>
+
+        <!-- Case B -->
+        <rect x="126" y="12" width="108" height="175" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+        <text x="180" y="28" font-size="9.5" text-anchor="middle" fill="#1e3a8a">B. Sau chuẩn hóa</text>
+        <circle cx="180" cy="105" r="44" fill="none" stroke="#2563eb" stroke-width="1.2"/>
+        <circle cx="180" cy="105" r="24" fill="none" stroke="#2563eb" stroke-width="1.2"/>
+        <line x1="145" y1="70" x2="180" y2="105" stroke="#16a34a" stroke-width="2"/>
+        <circle cx="180" cy="105" r="3.5" fill="#f59e0b"/>
+        <text x="180" y="178" font-size="8.5" text-anchor="middle" fill="#475569">η=0,264 (hội tụ thẳng)</text>
+
+        <!-- Case C -->
+        <rect x="244" y="12" width="108" height="175" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+        <text x="298" y="28" font-size="9.5" text-anchor="middle" fill="#1e3a8a">C. r=0,99 (hẻm núi)</text>
+        <ellipse cx="298" cy="105" rx="46" ry="12" transform="rotate(-40 298 105)" fill="none" stroke="#9333ea" stroke-width="1.2"/>
+        <ellipse cx="298" cy="105" rx="28" ry="6" transform="rotate(-40 298 105)" fill="none" stroke="#9333ea" stroke-width="1.2"/>
+        <polyline points="268,78 278,96 286,102" fill="none" stroke="#ef4444" stroke-width="1.8"/>
+        <text x="298" y="178" font-size="8.5" text-anchor="middle" fill="#475569">Chưa đạt 100 epoch</text>
+      </svg>
+      <div class="chart-caption">Khác biệt đường hội tụ do chênh lệch thang đo (A), cân bằng sau chuẩn hóa (B), và hẻm núi đa cộng tuyến (C)</div>
+    </div>
+
+    <!-- 그림 3 시각화 -->
+    <div class="chart-card full">
+      <div class="chart-title">[Phân tích trực quan 3] So sánh đường cong học theo độ lớn tốc độ học η (tương ứng hình 3)</div>
+      <svg viewBox="0 0 720 190" xmlns="http://www.w3.org/2000/svg">
+        <line x1="60" y1="155" x2="680" y2="155" stroke="#64748b" stroke-width="1.5"/>
+        <line x1="60" y1="155" x2="60" y2="20" stroke="#64748b" stroke-width="1.5"/>
+        <text x="370" y="182" font-size="10" text-anchor="middle" fill="#334155">Trục x: epoch (0 ~ 200)</text>
+        <text x="22" y="90" font-size="10" text-anchor="middle" transform="rotate(-90 22 90)" fill="#334155">MSE học (thang log)</text>
+
+        <!-- 기준선 -->
+        <line x1="60" y1="125" x2="680" y2="125" stroke="#0f172a" stroke-width="1.2" stroke-dasharray="5,4"/>
+        <text x="675" y="119" font-size="9" text-anchor="end" fill="#0f172a">MSE tối ưu của LinearRegression</text>
+
+        <!-- η = 0.5 발산 -->
+        <path d="M 60 95 Q 110 70 155 22" fill="none" stroke="#dc2626" stroke-width="2.2"/>
+        <text x="162" y="30" font-size="9.5" fill="#dc2626">η = 0,5 (phân kỳ: bước quá lớn làm đi lên phía đối diện của mặt)</text>
+
+        <!-- η = 0.1 빠른 수렴 -->
+        <path d="M 60 95 Q 110 124 220 125 L 680 125" fill="none" stroke="#16a34a" stroke-width="2.2"/>
+        <text x="235" y="138" font-size="9.5" fill="#16a34a">η = 0,1 (tốc độ học phù hợp: hội tụ nhanh)</text>
+
+        <!-- η = 0.01 중간 수렴 -->
+        <path d="M 60 95 Q 240 122 520 125 L 680 125" fill="none" stroke="#2563eb" stroke-width="2"/>
+        <text x="480" y="112" font-size="9.5" fill="#2563eb">η = 0.01</text>
+
+        <!-- η = 0.001 느린 하강 -->
+        <path d="M 60 95 Q 350 103 680 112" fill="none" stroke="#d97706" stroke-width="2.2"/>
+        <text x="675" y="103" font-size="9.5" text-anchor="end" fill="#d97706">η = 0,001 (sau 200 epoch vẫn đang giảm)</text>
+      </svg>
+      <div class="chart-caption">Nguy cơ phân kỳ khi đặt cố định tốc độ học quá lớn (0,5) và hiện tượng chậm hội tụ khi quá nhỏ (0,001)</div>
+    </div>
+  </div>
+
+  <div class="qa-box">
+    <div class="qa-q">Câu hỏi 1. Trên hình 1, điểm tối ưu nằm ở đâu trên mặt chi phí, và độ dốc tại điểm đó là bao nhiêu? Điểm mà hạ gradient đã đến có trùng với điểm tối ưu không?</div>
+    <div class="qa-a">
+      Hàm chi phí hồi quy tuyến tính (MSE) là hàm bậc hai theo trọng số, có dạng cái bát lồi xuống (Convex), nên điểm tối ưu nằm ở điểm đáy thấp nhất của mặt chi phí (cực tiểu toàn cục). Tại điểm này mặt phẳng tiếp tuyến nằm ngang, nên gradient đạo hàm riêng theo mọi hướng trọng số bằng 0. Trong hình 1, đường đi của hạ gradient xuất phát từ (0, 0) hội tụ tại điểm gần như trùng với điểm tối ưu giải tích của LinearRegression (dấu sao), cho thấy đã đạt nghiệm tối ưu toàn cục nhờ tốc độ học phù hợp và đủ số epoch.
+    </div>
+  </div>
+
+  <div class="qa-box">
+    <div class="qa-q">Câu hỏi 2. Trong hình 2, A và B cùng là hai đặc trưng (Length3, Height), nhưng tốc độ học không phân kỳ là 0,00354 trước chuẩn hóa và 0,264 sau chuẩn hóa, chênh khoảng 75 lần. Hãy giải thích lý do kết hợp với hình dạng đường đồng mức.</div>
+    <div class="qa-a">
+      Trước chuẩn hóa (A), do khác biệt đơn vị vật lý và phương sai giữa Length3 và Height, đường đồng mức có dạng elip hẹp và dài, với độ cong rất dốc theo một trục và thoải theo trục kia. Trên địa hình như vậy, độ dốc theo trục dốc được tính quá lớn, nên chỉ cần tăng nhẹ tốc độ học là đã bị đẩy sang thành đối diện và phân kỳ, khiến tốc độ học tối đa cho phép chỉ là 0,00354. Ngược lại, sau chuẩn hóa (B), hai đặc trưng có trung bình 0 và độ lệch chuẩn 1 đồng nhất, đường đồng mức gần như tròn hơn, độ cong ở mọi hướng đều thoải, nên ngay cả với tốc độ học 0,264 lớn gấp khoảng 75 lần vẫn có thể hội tụ thẳng về tâm nhanh mà không phân kỳ.
+    </div>
+  </div>
+
+  <div class="qa-box">
+    <div class="qa-q">Câu hỏi 3. Trong hình 2, C đã chạy 100 epoch nhưng vẫn chưa tới điểm tối ưu. Hãy giải thích bằng hệ số tương quan 0,99 giữa hai đặc trưng (Length1, Length3) và hình dạng đáy.</div>
+    <div class="qa-a">
+      Length1 và Length3 có hệ số tương quan lên tới 0,99 nên mang thông tin gần như trùng lặp, gây ra đa cộng tuyến mạnh, và do đó đáy của mặt chi phí có dạng hẻm núi hẹp và phẳng kéo dài theo một hướng. Hạ gradient ở giai đoạn đầu đi xuống dọc theo hai vách dốc của hẻm đến đường giữa đáy khá nhanh, nhưng khi đã đến đáy thì độ dốc theo hướng tối ưu trở nên cực kỳ thoải, độ lớn gradient gần 0. Kết quả là bước cập nhật trọng số giảm mạnh, không thể tiến dọc theo đáy dài của hẻm đến điểm tối ưu và bị đình trệ sau 100 epoch.
+    </div>
+  </div>
+
+  <div class="qa-box">
+    <div class="qa-q">Câu hỏi 4. Trong hình 3, vì sao tốc độ học 0,5 phân kỳ, còn 0,001 vẫn đang giảm sau 200 epoch? Trục x của hình này là gì?</div>
+    <div class="qa-a">
+      Trục x của hình là epoch, tức số lần đã dùng toàn bộ dữ liệu học để cập nhật trọng số. Với tốc độ học 0,5, bước di chuyển mỗi lần quá lớn so với bề rộng mặt chi phí, nên vượt qua điểm cực tiểu và nhảy sang vị trí cao hơn ở phía đối diện, hiện tượng này được khuếch đại qua từng epoch khiến mất mát phân kỳ đến vô hạn. Ngược lại, với tốc độ học 0,001, bước quá nhỏ nên MSE giảm mỗi epoch rất ít, sau 200 epoch vẫn chưa đến điểm tối ưu toàn cục mà còn ở giai đoạn đi xuống chậm rãi.
+    </div>
+  </div>
+
+  <!-- ==================== 3부 ==================== -->
+  <div class="page-break"></div>
+  <h2>Phần 3. Bản thảo bản mô tả đăng ký sáng chế và biểu đồ làm rõ sáng chế</h2>
+
+  <div class="spec-item">
+    <div class="spec-label">Tên sáng chế</div>
+    <p>Thiết bị và phương pháp dự đoán tuổi thọ gập còn lại của thiết bị gập dựa trên hạ gradient với tốc độ học động và hiệu chỉnh dữ liệu đa cảm biến</p>
+  </div>
+
+  <div class="spec-item">
+    <div class="spec-label">Lĩnh vực kỹ thuật</div>
+    <p>Sáng chế liên quan đến lĩnh vực công nghệ chẩn đoán trạng thái thiết bị, áp dụng dữ liệu cảm biến cơ học·điện của điện thoại gập vào mô hình chi phí dựa trên hạ gradient để dự đoán theo thời gian thực số lần gập còn lại của bản lề và màn hình dẻo.</p>
+  </div>
+
+  <div class="spec-item">
+    <div class="spec-label">Tình trạng kỹ thuật</div>
+    <p>Cùng với việc các điện thoại gập dạng gập đôi (Flip) và gập ba (Fold) có thể gập và mở được ngày càng phổ biến, việc quản lý tuổi thọ tích lũy do mỏi của bản lề bánh răng và kính cường lực siêu mỏng (UTG) cũng như tấm nền màn hình do thao tác gập lặp lại đang trở nên quan trọng.</p>
+    <p>Thông báo tuổi thọ thiết bị gập hiện nay chỉ dừng ở việc lấy số lần gập bảo hành cố định do nhà sản xuất đặt trong phòng thí nghiệm (ví dụ 200.000 lần) trừ đi số lần gập tích lũy đếm bằng cảm biến Hall, không phản ánh được các hiện tượng đẩy nhanh suy giảm phi tuyến như gập ở nhiệt độ thấp, gập nhanh đột ngột, hay chênh lệch ban đầu của quy trình sản xuất.</p>
+    <p>Mặt khác, bằng sáng chế đã có 1 (số đơn 10-2020-0054363) công bố kỹ thuật tự động tìm và lập lịch tốc độ học bằng tỉ lệ giảm mất mát theo lô, nhưng bị giới hạn ở học mạng nơ-ron đa dụng nên không được liên kết với đặc tính cảm biến suy giảm của thiết bị vật lý; bằng sáng chế đã có 2 (số đơn 10-2022-0019052) đưa ra kỹ thuật dự đoán tuổi thọ bộ nhớ flash bằng ma trận chi phí dựa trên hạ gradient và hiệu chỉnh các vùng ngoại lệ, nhưng vẫn là mô hình học cố định chủ yếu dựa trên số lần ghi đơn thuần (DWPD), nên còn hạn chế trong việc xử lý đa cộng tuyến của cơ cấu gập có nhiều biến vật lý tác động và điều khiển tốc độ học động trước thay đổi tốc độ suy giảm theo thời gian thực.</p>
+  </div>
+
+  <div class="spec-item">
+    <div class="spec-label">Vấn đề cần giải quyết</div>
+    <p>Sáng chế này được tạo ra để giải quyết các vấn đề của kỹ thuật đã biết nêu trên, và nhằm cung cấp thiết bị và phương pháp dự đoán chính xác tuổi thọ còn lại sau thời gian bảo hành và các tình huống suy giảm đột ngột, bằng cách tiền xử lý chuẩn hóa dữ liệu đặc trưng gập đa chiều thu từ nhiều cảm biến vật lý tích hợp trong điện thoại gập để ngăn méo và phân kỳ mặt chi phí, và xây dựng ma trận chi phí suy giảm phi tuyến theo thói quen gập và môi trường của từng người dùng bằng hạ gradient kết hợp điều chỉnh tốc độ học động theo tỉ lệ giảm mất mát của từng lô.</p>
+  </div>
+
+  <div class="spec-item">
+    <div class="spec-label">Giải pháp kỹ thuật</div>
+    <p>Để đạt được mục đích nêu trên, thiết bị dự đoán tuổi thọ còn lại của thiết bị gập theo sáng chế này gồm các mô-đun phần cứng và xử lý như sau.</p>
+    <ol>
+      <li><strong>Phần thu thập dữ liệu cảm biến (lớp phần cứng):</strong> bao gồm cảm biến Hall phát hiện thay đổi góc bản lề của máy gập, cảm biến quán tính 6 trục (IMU) đo tốc độ góc gập và va đập, nhiệt điện trở đo nhiệt độ quanh bản lề, và mạch chẩn đoán tấm nền phát hiện biến động điện trở·dòng điện vi mô của tấm màn hình.</li>
+      <li><strong>Phần tiền xử lý và trích xuất đặc trưng:</strong> chuẩn hóa (Standardization) số lần gập tích lũy (x), đỉnh tốc độ góc gập trên mỗi lần, chỉ số căng thẳng nhiệt độ thấp, và chỉ số suy giảm vi mô của tấm nền (r) đã thu thập để loại bỏ độ lệch của mặt chi phí do chênh lệch thang giữa các đặc trưng, đồng thời gộp các biến cảm biến trùng lặp có hệ số tương quan từ ngưỡng (ví dụ 0,95) trở lên thành thành phần chính hoặc một biến đại diện để ngăn hiện tượng kẹt trên mặt chi phí dạng hẻm núi.</li>
+      <li><strong>Phần học hạ gradient thích ứng:</strong> với nhiều lô được tạo từ dữ liệu thử nghiệm tuổi thọ tăng tốc của các máy mẫu, so sánh tỉ lệ giảm mất mát (tỉ lệ giảm MSE) trước và sau khi cập nhật trọng số để tự động tìm tốc độ học cơ bản, và trong khi giảm dần tốc độ học theo trung bình tỉ lệ giảm mất mát của từng thế hệ (Epoch) thì tìm trọng số tối ưu của hàm chi phí suy giảm gập <em>Cost(x) = w · (r·x + i)</em> để sinh ra ma trận chi phí cho phép tối thiểu·tối đa theo từng chu kỳ.</li>
+      <li><strong>Phần tính tuổi thọ và hiệu chỉnh ngoại lệ:</strong> nếu chi phí suy giảm hiện tại được tính từ số lần gập tích lũy và giá trị cảm biến của thiết bị đang sử dụng nằm trong khoảng cho phép của chu kỳ tương ứng trên ma trận chi phí, thì tính tuổi thọ còn lại theo số lần gập giới hạn còn lại và tỉ lệ giới hạn mỏi khả dụng; nếu chi phí hiện tại vượt khoảng cho phép do va đập mạnh hoặc sử dụng ở nhiệt độ thấp, thì tìm chu kỳ gần nhất trên cao chứa chi phí hiện tại trên ma trận chi phí, thay bằng chu kỳ hiệu chỉnh, rồi tính lại tuổi thọ còn lại và xuất cảnh báo ra giao diện người dùng (UI).</li>
+    </ol>
+  </div>
+
+  <div class="spec-item">
+    <div class="spec-label">Hiệu quả của sáng chế</div>
+    <p>Theo sáng chế này, thứ nhất, bằng cách chuẩn hóa dữ liệu cảm biến bản lề·nhiệt độ·tấm nền có đơn vị vật lý khác nhau và loại bỏ đa cộng tuyến, có thể học mô hình suy giảm ổn định và nhanh mà không phân kỳ bằng hạ gradient. Thứ hai, bằng cách kết hợp điều chỉnh tốc độ học động dựa trên tỉ lệ giảm mất mát theo lô với hiệu chỉnh ngoại lệ của ma trận chi phí, có thể phát hiện sớm dấu hiệu lỗi bản lề sớm của người dùng sử dụng thiết bị khắc nghiệt, đồng thời hướng dẫn chính xác tuổi thọ sử dụng còn lại sau số lần bảo hành của thiết bị sử dụng ổn định.</p>
+  </div>
+
+  <div class="spec-item">
+    <div class="spec-label">Mô tả ngắn gọn các hình vẽ</div>
+    <ul>
+      <li><strong>Hình 1</strong> là sơ đồ khối cấu hình phần cứng và mô-đun của hệ thống dự đoán tuổi thọ còn lại của thiết bị gập theo sáng chế.</li>
+      <li><strong>Hình 2</strong> là lưu đồ xử lý tạo ma trận chi phí dựa trên điều chỉnh tốc độ học động và hiệu chỉnh tuổi thọ theo sáng chế.</li>
+      <li><strong>Hình 3</strong> là đồ thị thể hiện đường cong chi phí suy giảm phi tuyến theo số lần gập tăng và nguyên lý hiệu chỉnh ngoại lệ dựa trên ma trận chi phí (C → D).</li>
+    </ul>
+
+    <!-- 발명 구체화 통합 도면 차트 -->
+    <div class="chart-card full" style="margin-top: 12px;">
+      <div class="chart-title">[Hình vẽ bằng sáng chế] Hình 1 (sơ đồ cấu trúc hệ thống) và hình 3 (đường cong chi phí suy giảm gập và nguyên lý hiệu chỉnh tuổi thọ)</div>
+      <svg viewBox="0 0 760 280" xmlns="http://www.w3.org/2000/svg">
+        <!-- 좌측: 도 1 시스템 구성도 -->
+        <rect x="10" y="10" width="365" height="260" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2"/>
+        <text x="192" y="30" font-size="10.5" text-anchor="middle" fill="#0f172a">[Hình 1] Sơ đồ khối hệ thống dự đoán tuổi thọ thiết bị gập</text>
+
+        <!-- 단말부 -->
+        <rect x="25" y="45" width="145" height="145" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.3"/>
+        <text x="97" y="63" font-size="9.5" text-anchor="middle" fill="#1e40af">Thiết bị đầu cuối gập (100)</text>
+        <rect x="35" y="72" width="125" height="22" rx="3" fill="#ffffff" stroke="#93c5fd"/>
+        <text x="97" y="86" font-size="8.5" text-anchor="middle" fill="#1e293b">Cảm biến Hall / cảm biến IMU (110)</text>
+        <rect x="35" y="100" width="125" height="22" rx="3" fill="#ffffff" stroke="#93c5fd"/>
+        <text x="97" y="114" font-size="8.5" text-anchor="middle" fill="#1e293b">Nhiệt độ / mạch chẩn đoán tấm nền (120)</text>
+        <rect x="35" y="128" width="125" height="22" rx="3" fill="#ffffff" stroke="#93c5fd"/>
+        <text x="97" y="142" font-size="8.5" text-anchor="middle" fill="#1e293b">Mô-đun tiền xử lý·chuẩn hóa (130)</text>
+        <rect x="35" y="156" width="125" height="24" rx="3" fill="#dbeafe" stroke="#2563eb"/>
+        <text x="97" y="171" font-size="8.5" text-anchor="middle" fill="#1e3a8a">Phần xuất thông báo tuổi thọ UI (140)</text>
+
+        <!-- 화살표 단말 <-> 서버 -->
+        <line x1="170" y1="115" x2="205" y2="115" stroke="#334155" stroke-width="1.5"/>
+        <polygon points="205,112 211,115 205,118" fill="#334155"/>
+        <line x1="211" y1="168" x2="176" y2="168" stroke="#2563eb" stroke-width="1.5"/>
+        <polygon points="176,165 170,168 176,171" fill="#2563eb"/>
+
+        <!-- 예측 서버부 -->
+        <rect x="212" y="45" width="150" height="210" rx="6" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.3"/>
+        <text x="287" y="63" font-size="9.5" text-anchor="middle" fill="#166534">Máy chủ dự đoán tuổi thọ (200)</text>
+        <rect x="222" y="74" width="130" height="32" rx="3" fill="#ffffff" stroke="#86efac"/>
+        <text x="287" y="88" font-size="8.2" text-anchor="middle" fill="#1e293b">Tìm kiếm·lập lịch tốc độ học động</text>
+        <text x="287" y="100" font-size="8" text-anchor="middle" fill="#475569">(GD dựa trên tỉ lệ giảm mất mát, 210)</text>
+
+        <rect x="222" y="114" width="130" height="32" rx="3" fill="#ffffff" stroke="#86efac"/>
+        <text x="287" y="128" font-size="8.2" text-anchor="middle" fill="#1e293b">Ma trận chi phí suy giảm gập</text>
+        <text x="287" y="140" font-size="8" text-anchor="middle" fill="#475569">Cơ sở dữ liệu tạo và lưu trữ (220)</text>
+
+        <rect x="222" y="154" width="130" height="36" rx="3" fill="#dcfce7" stroke="#16a34a"/>
+        <text x="287" y="169" font-size="8.2" text-anchor="middle" fill="#14532d">Tính tuổi thọ còn lại và</text>
+        <text x="287" y="182" font-size="8.2" text-anchor="middle" fill="#14532d">hiệu chỉnh ngoại lệ chu kỳ (230)</text>
+
+        <rect x="222" y="198" width="130" height="44" rx="3" fill="#ffffff" stroke="#cbd5e1"/>
+        <text x="287" y="213" font-size="8" text-anchor="middle" fill="#334155">Mô hình hàm chi phí:</text>
+        <text x="287" y="227" font-size="8.5" text-anchor="middle" fill="#0f172a">Cost(x) = w(r·x + i)</text>
+        <text x="287" y="238" font-size="7.5" text-anchor="middle" fill="#64748b">x: chu kỳ gập, r: chỉ số suy giảm, i: chênh lệch ban đầu</text>
+
+        <!-- 우측: 도 3 열화 비용 곡선 및 보정 그래프 -->
+        <rect x="385" y="10" width="365" height="260" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2"/>
+        <text x="567" y="30" font-size="10.5" text-anchor="middle" fill="#0f172a">[Hình 3] Đường cong chi phí suy giảm theo số lần gập và hiệu chỉnh ngoại lệ</text>
+
+        <!-- 축 -->
+        <line x1="425" y1="225" x2="725" y2="225" stroke="#475569" stroke-width="1.4"/>
+        <line x1="425" y1="225" x2="425" y2="50" stroke="#475569" stroke-width="1.4"/>
+        <text x="580" y="246" font-size="9" text-anchor="middle" fill="#334155">Số lần gập tích lũy (đơn vị: vạn lần)</text>
+        <text x="403" y="140" font-size="9" text-anchor="middle" transform="rotate(-90 403 140)" fill="#334155">Chi phí suy giảm Cost(x)</text>
+
+        <!-- 눈금 -->
+        <text x="495" y="236" font-size="8" text-anchor="middle" fill="#64748b">200.000 (bảo hành)</text>
+        <text x="565" y="236" font-size="8" text-anchor="middle" fill="#64748b">250.000</text>
+        <text x="635" y="236" font-size="8" text-anchor="middle" fill="#64748b">300.000</text>
+        <text x="700" y="236" font-size="8" text-anchor="middle" fill="#64748b">350.000 (giới hạn)</text>
+
+        <!-- 보증구간 수직선 -->
+        <line x1="495" y1="225" x2="495" y2="65" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3,3"/>
+
+        <!-- 허용 비용 밴드 (음영) -->
+        <path d="M 425 212 L 495 208 Q 600 185 695 62 L 712 75 Q 615 205 495 216 L 425 218 Z" fill="#dbeafe" opacity="0.75"/>
+        <!-- 학습된 평균 열화 곡선 -->
+        <path d="M 425 215 L 495 212 Q 608 195 704 68" fill="none" stroke="#1d4ed8" stroke-width="2.2"/>
+        <text x="645" y="62" font-size="8.5" fill="#1e40af">Đường cong chi phí trung bình đã học</text>
+
+        <!-- 정상 점 B -->
+        <circle cx="565" cy="186" r="4" fill="#16a34a"/>
+        <text x="568" y="200" font-size="8.5" fill="#15803d">B (phạm vi bình thường)</text>
+
+        <!-- 예외 이상치 점 C -> D 보정 -->
+        <circle cx="565" cy="128" r="4.5" fill="#dc2626"/>
+        <text x="556" y="121" font-size="8.5" text-anchor="end" fill="#b91c1c">C (phát hiện suy giảm đột ngột)</text>
+        <line x1="570" y1="128" x2="646" y2="128" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="3,2"/>
+        <polygon points="646,125 652,128 646,131" fill="#dc2626"/>
+        <circle cx="655" cy="128" r="4.5" fill="#f59e0b" stroke="#b45309"/>
+        <text x="662" y="132" font-size="8.5" fill="#b45309">D (chu kỳ hiệu chỉnh: 310.000 lần)</text>
+      </svg>
+    </div>
+  </div>
+
+  <div class="spec-item">
+    <div class="spec-label">Yêu cầu bảo hộ</div>
+    <div class="claim-box">
+      <p><strong>【청구항 1】 (독립항 - 장치)</strong><br>
+      폴더블 디바이스의 잔여 수명을 예측하는 장치에 있어서,<br>
+      폴더블 디바이스의 힌지 개폐를 감지하는 홀 센서, 폴딩 각속도 및 충격을 검출하는 관성측정센서(IMU), 온도 센서 및 디스플레이 패널 진단 회로로부터 누적 폴딩 회차 및 물리적 열화 특성 데이터를 수신하는 센서 데이터 수집부;<br>
+      상기 수집된 다차원 물리적 열화 특성 데이터를 표준화(Standardization)하여 척도를 정규화하고, 특성 간 상관계수가 기설정된 임계치 이상인 중복 특성을 통합하여 비용 곡면의 왜곡을 방지하는 전처리부;<br>
+      샘플 폴더블 디바이스들의 가속 수명 시험 데이터로부터 생성된 복수의 배치마다 가중치 업데이트 전후의 평균제곱오차(MSE) 손실감소비율을 비교하여 기본 학습률을 탐색하고, 세대(Epoch)별 손실감소비율 평균값에 기초하여 학습률을 동적으로 감소 스케줄링하면서 경사하강법으로 회차별 허용 비용 범위를 포함하는 폴딩 열화 비용 매트릭스를 생성하는 적응형 학습부; 및<br>
+      예측 대상 폴더블 디바이스의 누적 폴딩 회차와 센서 측정값으로부터 산출된 현재 열화 비용이 상기 폴딩 열화 비용 매트릭스의 해당 회차 비용 범위 내에 속하면 잔여 한계 폴딩 회차에 기초하여 잔여 수명을 산출하고, 상기 비용 범위를 벗어나면 상기 폴딩 열화 비용 매트릭스에서 상기 현재 열화 비용을 포함하는 가장 가까운 회차를 보정 회차로 설정하여 잔여 수명을 재산출하는 수명 산출 및 보정부를 포함하는 것을 특징으로 하는 폴더블 디바이스의 잔여 수명 예측 장치.</p>
+    </div>
+
+    <div class="claim-box">
+      <p><strong>[Điểm phụ thuộc 2] (phụ thuộc - cụ thể hóa hàm chi phí)</strong><br>
+      Theo điểm 1,<br>
+      phần học thích ứng tính chi phí tối thiểu và tối đa theo từng chu kỳ bằng hàm chi phí suy giảm gập <em>Cost(x) = w · (r·x + i)</em>, có tính đến trọng số thiết kế cơ cấu theo mẫu thiết bị gập (w), số lần gập tích lũy (x), chỉ số suy giảm vi mô của bản lề và tấm được phát hiện ở đoạn trước đó (r), và sai lệch quy trình ban đầu lúc xuất xưởng (i).</p>
+    </div>
+
+    <div class="claim-box">
+      <p><strong>[Điểm phụ thuộc 3] (phụ thuộc - kiểm soát tìm kiếm và lập lịch tốc độ học)</strong><br>
+      Theo điểm 1,<br>
+      phần học thích ứng, trong quá trình học batch ban đầu, nếu tỉ lệ giảm mất mát của batch hiện tại giảm so với batch trước thì tăng tốc độ học theo tỉ lệ nhất định, nếu tăng thì xác định tốc độ học ngay trước đó làm tốc độ học cơ bản; sau đó trong quá trình học theo thế hệ, nếu giá trị trung bình tỉ lệ giảm mất mát của thế hệ hiện tại tăng so với thế hệ trước thì giảm tốc độ học theo tỉ lệ nhất định để ngăn phân kỳ của mô hình dự đoán tuổi thọ, đặc trưng bởi thiết bị dự đoán tuổi thọ còn lại của thiết bị gập đó.</p>
+    </div>
+
+    <div class="claim-box">
+      <p><strong>【Yêu cầu bảo hộ 4】 (Điều phụ thuộc – liên kết giao diện thiết bị đầu cuối và thông báo ngoại lệ)</strong><br>
+      Theo điểm 1,<br>
+      trong đó đơn vị tính toán tuổi thọ và hiệu chỉnh, khi chu kỳ hiệu chỉnh được điều chỉnh tăng do chi phí suy giảm hiện tại vượt quá chi phí tối đa của ma trận chi phí, thì truyền tín hiệu điều khiển để xuất ra màn hình thiết bị gập số lần gập còn lại đã hiệu chỉnh và thông báo khuyến nghị kiểm tra bản lề·tấm màn hình, đặc trưng ở chỗ là thiết bị dự đoán tuổi thọ còn lại của thiết bị gập.</p>
+    </div>
+  </div>
+
+  <div class="spec-item">
+    <div class="spec-label">Bảng đối chiếu sáng chế đã có</div>
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 16%;">Hạng mục so sánh</th>
+          <th style="width: 28%;">Sáng chế đã có 1<br>(10-2020-0054363)</th>
+          <th style="width: 28%;">Sáng chế đã có 2<br>(10-2022-0019052)</th>
+          <th style="width: 28%;">Sáng chế này (bản nháp đơn)<br>Thiết bị dự đoán tuổi thọ thiết bị gập</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th>Đối tượng áp dụng và phần cứng</th>
+          <td>Thiết bị tính toán huấn luyện mạng nơ-ron nhân tạo đa dụng</td>
+          <td>Thiết bị lưu trữ dựa trên bộ nhớ flash NAND (SSD)</td>
+          <td>Điện thoại gập được trang bị cảm biến Hall·IMU·cảm biến nhiệt độ·mạch chẩn đoán tấm màn hình</td>
+        </tr>
+        <tr>
+          <th>Đặc trưng đầu vào và tiền xử lý</th>
+          <td>Dữ liệu theo lô tập huấn luyện thông thường (không có tiền xử lý cảm biến vật lý riêng)</td>
+          <td>Số lần ghi tích lũy đơn (DWPD) và số khối hỏng</td>
+          <td>Chuẩn hóa và loại bỏ đa cộng tuyến các giá trị cảm biến vật lý đa chiều (số lần gập, vận tốc góc, nhiệt độ, điện trở tấm màn hình)</td>
+        </tr>
+        <tr>
+          <th>Điều khiển tốc độ học của hạ gradient</th>
+          <td>Tìm tốc độ học cơ bản dựa trên tỷ lệ giảm mất mát theo lô + lập lịch tự động theo thế hệ</td>
+          <td>Áp dụng độ dốc mô hình hạ gradient cố định (không điều chỉnh tốc độ học động)</td>
+          <td>Kết hợp tìm kiếm và lập lịch tốc độ học động dựa trên tỷ lệ giảm mất mát theo lô vào mô hình chi phí suy giảm</td>
+        </tr>
+        <tr>
+          <th>Tính tuổi thọ và hiệu chỉnh ngoại lệ</th>
+          <td>Không có chức năng dự đoán tuổi thọ (chỉ giới hạn ở tối ưu hóa huấn luyện mô hình)</td>
+          <td>Tính DWPD còn lại dựa trên ma trận chi phí và hiệu chỉnh chu kỳ khi vượt phạm vi</td>
+          <td>Tính số lần gập còn lại dựa trên ma trận chi phí suy giảm khi gập + thay thế chu kỳ hiệu chỉnh khi suy giảm đột ngột và xuất cảnh báo UI</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="guide-note">
+    <strong>※ Danh sách kiểm tra trước khi nộp bài:</strong>
+    1) Mở tệp HTML này trên trình duyệt, xem bản xem trước in (Ctrl+P) để xác nhận phần 1 và 2 nằm trong vòng 3 trang.
+    2) Theo lưu ý của bài tập ("AI chỉ dùng cho tìm kiếm tài liệu và ý tưởng; câu văn·bảng·hình vẽ tự viết"), hãy rà soát lại cách diễn đạt chi tiết của câu trả lời phần 2 và điều phụ thuộc phần 3 theo giọng văn của chính bạn trước khi nộp.
+  </div>
+
+</div>
+
+</body>
+</html>

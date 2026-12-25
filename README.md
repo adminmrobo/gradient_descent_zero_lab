@@ -1,7 +1,34 @@
+**[한국어](#ko) · [English](#en) · [中文](#zh) · [日本語](#ja) · [Oʻzbekcha](#uz) · [Русский](#ru) · [Tiếng Việt](#vi)**
+
+---
+
+<a id="ko"></a>
+
 # 제로부터 시작하는 경사하강법 (gradient_descent_zero_lab)
 
 물고기 무게 예측 과제 하나로 calibration → 경사하강법 → 기울기 → 학습률 → 배치·에포크까지 처음부터 따라가는 해설 콘텐츠입니다.
 수식보다 작은 숫자 예시(물고기 3마리, 12마리)로 설명합니다.
+
+## 언어
+
+이 시리즈는 한국어 원본과 외국어판 6개로 볼 수 있다.
+
+- 고르는 방법: 화면 최상단 메뉴의 🌐 언어 선택 상자나 오른쪽 아래 🌐 배너에서 고른다. 고른 언어는 브라우저에 기억된다.
+- 자동 전환: 한국어 페이지에 처음 들어오면, 브라우저 언어가 지원 언어일 때 그 언어판으로 옮겨 간다. 번역판 주소로 들어오면 그대로 연다.
+- 주소 끝에 `?lang=en`처럼 붙이면 그 언어로 바로 연다.
+- 언어판 파일은 `이름.언어코드.html` 꼴이다.
+
+<!-- i18n:langtable -->
+| 언어 | 파일 이름 | 바로 보기 |
+|---|---|---|
+| 한국어 | `index.html` | [바로 보기](https://adminmrobo.github.io/gradient_descent_zero_lab/index.html) |
+| English | `index.en.html` | [바로 보기](https://adminmrobo.github.io/gradient_descent_zero_lab/index.en.html) |
+| 中文 | `index.zh.html` | [바로 보기](https://adminmrobo.github.io/gradient_descent_zero_lab/index.zh.html) |
+| 日本語 | `index.ja.html` | [바로 보기](https://adminmrobo.github.io/gradient_descent_zero_lab/index.ja.html) |
+| Oʻzbekcha | `index.uz.html` | [바로 보기](https://adminmrobo.github.io/gradient_descent_zero_lab/index.uz.html) |
+| Русский | `index.ru.html` | [바로 보기](https://adminmrobo.github.io/gradient_descent_zero_lab/index.ru.html) |
+| Tiếng Việt | `index.vi.html` | [바로 보기](https://adminmrobo.github.io/gradient_descent_zero_lab/index.vi.html) |
+<!-- /i18n:langtable -->
 
 ## 두 가지 버전
 
@@ -78,3 +105,639 @@ images/    표지·장면 그림(WebP), 캐릭터 표정(chars/), 그림 요청�
 - [x] 2단계: 기본서·대화 원고 20~27장 (`textbook/05_part5_applied.md`, `dialogue/05_part5_applied.md`)
 - [x] 3단계: 그림 16~21(기획안의 12개를 6개로 묶음), 실전 연습장 ⑤ 학습률 자동 탐색기 · ⑥ 수명 예측 계산기
 - [x] 장면 그림 4장 (21·25·26·27장)
+
+---
+
+<a id="en"></a>
+
+# Gradient Descent from Zero (gradient_descent_zero_lab)
+
+An explanatory content series that follows, from the beginning, the path from calibration to gradient descent, slope, learning rate, and batches and epochs, using a single fish weight prediction task.
+Explanations use small numerical examples (3 fish, 12 fish) rather than formulas.
+
+## Language
+
+This series can be viewed in the Korean original and six foreign-language editions.
+
+- To choose: Pick from the 🌐 language selector in the top menu, or the 🌐 banner at the bottom right. Your choice is remembered in the browser.
+- Automatic switching: When you first visit the Korean page and your browser language is a supported language, it switches to that language edition. If you enter via a translated address, it opens as is.
+- Append `?lang=en` (and so on) to the address to open directly in that language.
+- Language edition files follow the pattern `name.langcode.html`.
+
+<!-- i18n:langtable -->
+| Language | File name | Open |
+|---|---|---|
+| 한국어 | `index.html` | [Open](https://adminmrobo.github.io/gradient_descent_zero_lab/index.html) |
+| English | `index.en.html` | [Open](https://adminmrobo.github.io/gradient_descent_zero_lab/index.en.html) |
+| 中文 | `index.zh.html` | [Open](https://adminmrobo.github.io/gradient_descent_zero_lab/index.zh.html) |
+| 日本語 | `index.ja.html` | [Open](https://adminmrobo.github.io/gradient_descent_zero_lab/index.ja.html) |
+| Oʻzbekcha | `index.uz.html` | [Open](https://adminmrobo.github.io/gradient_descent_zero_lab/index.uz.html) |
+| Русский | `index.ru.html` | [Open](https://adminmrobo.github.io/gradient_descent_zero_lab/index.ru.html) |
+| Tiếng Việt | `index.vi.html` | [Open](https://adminmrobo.github.io/gradient_descent_zero_lab/index.vi.html) |
+<!-- /i18n:langtable -->
+
+## Two versions
+
+| Version | Folder | Content |
+| --- | --- | --- |
+| Friendly Primer | `textbook/` | Each chapter explains in order: why it's needed → numerical example → term names |
+| Dialogue with the Lab Members | `dialogue/` | An interactive format where Sia, Moa, and Haru ask questions, the AbaBot (machine learning), Fruit Fly (deep learning), and Doctor (overall) answer, and X1–X3 assist |
+
+Both versions use the same chapter numbers (0–27), the same numerical examples, and the same figures. If you get stuck reading one, you can jump to the same chapter in the other version to check.
+
+## Pages
+
+| Pages | Content |
+| --- | --- |
+| `index.html` | Home page: choose a version, map, figure gallery |
+| `textbook.html` | Friendly Primer (16 figures included) |
+| `dialogue.html` | Dialogue with the Lab Members (16 figures included) |
+| `practice/index.html` | Final chapter · practice workbook (3 missions) |
+
+After editing the manuscripts (markdown in `textbook/` and `dialogue/`), run `python3 build.py` to regenerate both pages. With GitHub Pages enabled (Settings → Pages → main branch / root), you can view it at the public address right away.
+
+## Folder structure
+
+```
+plan/      1단계 기획안과 질의응답 원본 (76문항, 정정 메모 포함)
+textbook/  친절한 기본서 버전
+dialogue/  연구소 식구들의 대화 버전
+assets/    두 버전이 함께 쓰는 그림과 스타일
+  figures/ 동적 그림 15종 (그림 1~11, 원 보고서를 다시 그린 그림 12~15)
+  vendor/  Chart.js 4.4.1 (MIT)
+practice/  실전 연습장
+images/    표지·장면 그림(WebP), 캐릭터 표정(chars/), 그림 요청문, 공유 미리보기(og.jpg)
+  source/  출발 자료: 과제 1. 경사하강법 실습 보고서 원본 HTML
+```
+
+## Progress
+
+- [x] Stage 1: Detailed plan + original Q&A (`plan/01_plan_and_qa.md`)
+- [x] Stage 2 ①: Friendly Primer manuscript (`textbook/`)
+- [x] Stage 2 ②: Lab member dialogue manuscript (`dialogue/`)
+- [x] Stage 3: Final pages with figures (`index.html`, `textbook.html`, `dialogue.html`, `practice/index.html`)
+- [x] 8 pixel-art cover and scene images (cover, chapters 1·8·10·14·17·18, practice workbook) — prompts in `images/PROMPTS_GPT.md`
+
+## Chapter overview
+
+| Part | Chapter | Questions addressed |
+| --- | --- | --- |
+| Start | 0 | The flow of the fish weight prediction task |
+| Part 1 | 1~6 | Why re-examine coefficients already found (calibration; the difference between learning and checking) |
+| Part 2 | 7~12 | How to find them without a formula (linear and nonlinear; slope; differentiate and set to 0; finding them first from training data) |
+| Part 3 | 13~15 | What people decide in the search process (two search methods, learning rate, parameters and hyperparameters) |
+| Part 4 | 16~19 | Why split the computation (batches and epochs, computational cost, shuffling, time series, ensembles) |
+| Part 5: Applications | 20~27 | Gradient descent through patents (the cost bowl, standardization, automatic learning-rate adjustment patent, memory lifetime prediction patent, foldable phone proposal) |
+
+The detailed chapter structure, explanation principles, and notation rules are in `plan/01_plan_and_qa.md`.
+
+Written by Ahn Sangsun (CEO, M-Robo Inc.)
+
+## Supplement after persona review (2026-12-18)
+
+- Dialogue version: confirmation questions (20 in total) with collapsible answers in each chapter; three AI judgment spots (chapters 2, 14, 17)
+- Textbook version: collapsible answers for each confirmation question; confirmation questions added to chapters 5, 6, and 19
+- Link to the same chapter in the other version (beside each chapter title); on the first screen, a body table of contents and "At a Glance — 8 Scenes"
+- "Take a Breather" in chapters 11, 14, and 18; "At Work" in chapters 14, 17, and 19
+- Accuracy: source citations for the starting batch size (Bengio 2012, Masters & Luschi 2018); ResNet-50 compute units (about 4 billion multiplications, about 8 billion including additions); notation of the difference between the Figure 15 reproduced curve and the notebook values
+- Practice Workshop: four scenes (1 Coefficient Check Room, 2 Learning Rate Lab, 3 Fish Scale Lab, 4 Batch Calculation Room) and 12 missions
+
+## Part 5 Applied Edition (planning stage, 2026-12-18)
+
+We planned an applied edition (chapters 20–27) covering Assignment 2, "Gradient Descent Seen Through Patents." The plan is in `plan/02_applied_plan.md`; the source materials are in `assets/source/applied/` (the Assignment 2 proposal in HTML, and the patent gazette PDFs for registered patents 10-2610185 and 10-2689776).
+
+- [x] Step 1: Applied edition plan (chapter structure, Figures 16–27, character assignments, accuracy review notes)
+- [x] Decision: numbers follow the original report (the figures from the assignment sheet are also shown in the text); no restriction on release timing (answer guide)
+- [x] Step 2: Textbook and dialogue scripts for chapters 20–27 (`textbook/05_part5_applied.md`, `dialogue/05_part5_applied.md`)
+- [x] Step 3: Figures 16–21 (the 12 figures in the plan are merged into 6); Practice Workshop ⑤ Learning Rate Auto-Search Tool and ⑥ Lifespan Prediction Calculator
+- [x] Four scene illustrations (chapters 21, 25, 26, and 27)
+
+---
+
+<a id="zh"></a>
+
+# 从零开始的梯度下降 (gradient_descent_zero_lab)
+
+以鱼重预测任务为例，从头跟随 calibration → 梯度下降 → 梯度 → 学习率 → 批次与 epoch 的解说内容。
+用小数字示例（3 条鱼、12 条鱼）代替公式进行说明。
+
+## 语言
+
+本系列有韩文原版以及 6 种外语版本。
+
+- 选择方法：在页面顶部菜单的 🌐 语言选择框或右下角的 🌐 横幅中选择。所选语言会记录在浏览器中。
+- 自动切换：首次访问韩文页面时，若浏览器语言是支持的语言，会自动切换到该语言版本。通过翻译版地址进入则直接打开。
+- 在网址末尾加上 `?lang=en` 等可直接以该语言打开。
+- 语言版文件的命名为 `名称.语言代码.html`。
+
+<!-- i18n:langtable -->
+| 语言 | 文件名 | 直接查看 |
+|---|---|---|
+| 한국어 | `index.html` | [直接查看](https://adminmrobo.github.io/gradient_descent_zero_lab/index.html) |
+| English | `index.en.html` | [直接查看](https://adminmrobo.github.io/gradient_descent_zero_lab/index.en.html) |
+| 中文 | `index.zh.html` | [直接查看](https://adminmrobo.github.io/gradient_descent_zero_lab/index.zh.html) |
+| 日本語 | `index.ja.html` | [直接查看](https://adminmrobo.github.io/gradient_descent_zero_lab/index.ja.html) |
+| Oʻzbekcha | `index.uz.html` | [直接查看](https://adminmrobo.github.io/gradient_descent_zero_lab/index.uz.html) |
+| Русский | `index.ru.html` | [直接查看](https://adminmrobo.github.io/gradient_descent_zero_lab/index.ru.html) |
+| Tiếng Việt | `index.vi.html` | [直接查看](https://adminmrobo.github.io/gradient_descent_zero_lab/index.vi.html) |
+<!-- /i18n:langtable -->
+
+## 两个版本
+
+| 版本 | 文件夹 | 内容 |
+| --- | --- | --- |
+| 亲切的入门教材 | `textbook/` | 按“需要 → 数字示例 → 术语名称”的顺序，循序渐进地讲解 |
+| 研究所成员的对话 | `dialogue/` | 由 Sia、Moa、Haru 提问，主判（机器学习）、果蝇（深度学习）、博士（综合）回答，X1~X3 协助的对话形式 |
+
+两个版本使用相同的章节编号（第 0~27 章）、相同的数字示例以及相同的插图。读某一版本遇到困难时，可以切换到另一版本的同一章节进行确认。
+
+## 页面
+
+| 页面 | 内容 |
+| --- | --- |
+| `index.html` | 首页：选择两个版本、地图、插图集 |
+| `textbook.html` | 亲切的入门教材（含 16 张插图） |
+| `dialogue.html` | 研究所成员的对话（含 16 张插图） |
+| `practice/index.html` | 最后一章 · 实战练习室（3 个任务） |
+
+修改原稿（`textbook/`、`dialogue/` 中的 markdown）后，运行 `python3 build.py` 即可重新生成两个页面。启用 GitHub Pages（Settings → Pages → main 分支 / 根目录）后，即可通过公开地址访问。
+
+## 文件夹结构
+
+```
+plan/      1단계 기획안과 질의응답 원본 (76문항, 정정 메모 포함)
+textbook/  친절한 기본서 버전
+dialogue/  연구소 식구들의 대화 버전
+assets/    두 버전이 함께 쓰는 그림과 스타일
+  figures/ 동적 그림 15종 (그림 1~11, 원 보고서를 다시 그린 그림 12~15)
+  vendor/  Chart.js 4.4.1 (MIT)
+practice/  실전 연습장
+images/    표지·장면 그림(WebP), 캐릭터 표정(chars/), 그림 요청문, 공유 미리보기(og.jpg)
+  source/  출발 자료: 과제 1. 경사하강법 실습 보고서 원본 HTML
+```
+
+## 进度
+
+- [x] 第 1 阶段：详细策划案 + 问答原稿 (`plan/01_plan_and_qa.md`)
+- [x] 第 2 阶段 ①：亲切入门教材原稿 (`textbook/`)
+- [x] 第 2 阶段 ②：研究所成员对话原稿 (`dialogue/`)
+- [x] 第 3 阶段：插入插图的最终页面 (`index.html`、`textbook.html`、`dialogue.html`、`practice/index.html`)
+- [x] 像素风封面与场景插图 8 张（封面、第 1·8·10·14·17·18 章、实战练习室）— 请求文字见 `images/PROMPTS_GPT.md`
+
+## 章节结构概要
+
+| 部分 | 章 | 讨论的问题 |
+| --- | --- | --- |
+| 出发 | 0 | 鱼重预测任务的流程 |
+| 第 1 部分 | 1~6 | 为什么要重新查看已求得的系数（calibration，学习与检查的区别） |
+| 第 2 部分 | 7~12 | 没有计算公式时如何求出（线性与非线性、梯度、求导并令其为 0、先用训练数据求出） |
+| 第 3 部分 | 13~15 | 寻找过程中人需要决定什么（两种寻找方法、学习率、参数与超参数） |
+| 第 4 部分 | 16~19 | 为什么要分开计算（批次与 epoch、计算量、打乱、时间序列、集成） |
+| 第 5 部分 应用篇 | 20~27 | 从专利看梯度下降（cost 碗、标准化、学习率自动调整专利、内存寿命预测专利、可折叠手机提案） |
+
+详细的章节结构、说明原则和符号规则见 `plan/01_plan_and_qa.md`。
+
+文 · 安相善（(株)M-Robo 代表）
+
+## 人设检验后的补充（2026-12-18）
+
+- 对话版：每章有确认问题（共20个）和可折叠的答案，AI判断栏目3处（第2、14、17章）
+- 基础版：每个确认问题有可折叠的答案，第5、6、19章新增确认问题
+- 两版同一章之间的链接（位于章标题旁），首页有正文目录和「一览 — 8个场景」
+- 第11、14、18章「稍作休息也可以」，第14、17、19章「在工作中」
+- 准确性：批量大小起始值补充出处（Bengio 2012，Masters·Luschi 2018），ResNet-50计算量单位（乘法约40亿，含加法约80亿），图15复现曲线与笔记本数值差异的标注
+- 实战练习场：4个场景（① 系数检查室 ② 学习率实验台 ③ 鱼秤研究室 ④ 批量计算室），12个任务
+
+## 第5部分 应用篇（规划阶段，2026-12-18）
+
+规划了以作业2《从专利看梯度下降》为主题的应用篇（第20~27章）。规划方案见 `plan/02_applied_plan.md`，原始资料见 `assets/source/applied/`（作业2提案书HTML，已注册专利10-2610185、10-2689776的公报PDF）。
+
+- [x] 第1阶段：应用篇规划方案（章节结构、图16~27、角色分配、准确性检查备忘）
+- [x] 决定：数字以原报告为准（题目中的数字在正文中一并标注），公开时间不作限制（解说书）
+- [x] 第2阶段：基础版与对话版原稿第20~27章（`textbook/05_part5_applied.md`，`dialogue/05_part5_applied.md`）
+- [x] 第3阶段：图16~21（将规划方案中的12个合并为6个），实战练习场⑤ 学习率自动搜索器 · ⑥ 寿命预测计算器
+- [x] 场景插图4张（第21、25、26、27章）
+
+---
+
+<a id="ja"></a>
+
+# ゼロから始める勾配降下法 (gradient_descent_zero_lab)
+
+魚の重さ予測という一つの課題で、calibration → 勾配降下法 → 傾き → 学習率 → バッチ・エポックまで、最初から順にたどる解説コンテンツです。
+数式より小さな数字の例(魚 3 匹、12 匹)で説明します。
+
+## 言語
+
+このシリーズは、韓国語の原本と外国語版 6 つで見ることができます。
+
+- 選び方: 画面上部のメニューの 🌐 言語選択ボックスか、右下の 🌐 バナーから選びます。選んだ言語はブラウザに記憶されます。
+- 自動切り替え: 韓国語のページに初めて入ると、ブラウザの言語が対応言語のときはその言語版へ移ります。翻訳版のアドレスで入った場合はそのまま開きます。
+- アドレスの最後に `?lang=en` のように付けると、その言語で直接開きます。
+- 言語版のファイルは `名前.言語コード.html` の形です。
+
+<!-- i18n:langtable -->
+| 言語 | ファイル名 | すぐ見る |
+|---|---|---|
+| 한국어 | `index.html` | [すぐ見る](https://adminmrobo.github.io/gradient_descent_zero_lab/index.html) |
+| English | `index.en.html` | [すぐ見る](https://adminmrobo.github.io/gradient_descent_zero_lab/index.en.html) |
+| 中文 | `index.zh.html` | [すぐ見る](https://adminmrobo.github.io/gradient_descent_zero_lab/index.zh.html) |
+| 日本語 | `index.ja.html` | [すぐ見る](https://adminmrobo.github.io/gradient_descent_zero_lab/index.ja.html) |
+| Oʻzbekcha | `index.uz.html` | [すぐ見る](https://adminmrobo.github.io/gradient_descent_zero_lab/index.uz.html) |
+| Русский | `index.ru.html` | [すぐ見る](https://adminmrobo.github.io/gradient_descent_zero_lab/index.ru.html) |
+| Tiếng Việt | `index.vi.html` | [すぐ見る](https://adminmrobo.github.io/gradient_descent_zero_lab/index.vi.html) |
+<!-- /i18n:langtable -->
+
+## 二つのバージョン
+
+| バージョン | フォルダ | 内容 |
+| --- | --- | --- |
+| やさしい基本書 | `textbook/` | 章ごとに必要性 → 数字の例 → 用語の名前の順で、丁寧に説明 |
+| 研究所のみんなの対話 | `dialogue/` | シア・モア・ハルが質問し、アバボット(機械学習)・ショウジョウバエ(深層学習)・博士(総合)が答え、X1~X3が手伝う対話形式 |
+
+二つのバージョンは同じ章番号(0~27章)、同じ数字の例、同じ図を使います。片方で詰まったら、もう一方の同じ章に移って確かめることができます。
+
+## ページ
+
+| ページ | 内容 |
+| --- | --- |
+| `index.html` | 最初の画面: 二つのバージョンの選択、地図、図の集まり |
+| `textbook.html` | やさしい基本書(図 16 点を含む) |
+| `dialogue.html` | 研究所のみんなの対話(図 16 点を含む) |
+| `practice/index.html` | 最後の章・実戦練習場(ミッション 3 つ) |
+
+原稿(`textbook/`、`dialogue/`の markdown)を直したあと `python3 build.py` を実行すると、二つのページが再生成されます。GitHub Pages を有効にすると(Settings → Pages → main ブランチ / ルート)、すぐに公開アドレスで見られます。
+
+## フォルダ構成
+
+```
+plan/      1단계 기획안과 질의응답 원본 (76문항, 정정 메모 포함)
+textbook/  친절한 기본서 버전
+dialogue/  연구소 식구들의 대화 버전
+assets/    두 버전이 함께 쓰는 그림과 스타일
+  figures/ 동적 그림 15종 (그림 1~11, 원 보고서를 다시 그린 그림 12~15)
+  vendor/  Chart.js 4.4.1 (MIT)
+practice/  실전 연습장
+images/    표지·장면 그림(WebP), 캐릭터 표정(chars/), 그림 요청문, 공유 미리보기(og.jpg)
+  source/  출발 자료: 과제 1. 경사하강법 실습 보고서 원본 HTML
+```
+
+## 進行状況
+
+- [x] 第 1 段階: 詳細な企画案 + 質疑応答の原本 (`plan/01_plan_and_qa.md`)
+- [x] 第 2 段階 ①: やさしい基本書の原稿 (`textbook/`)
+- [x] 第 2 段階 ②: 研究所のみんなの対話の原稿 (`dialogue/`)
+- [x] 第 3 段階: 図を入れた最終ページ (`index.html`、`textbook.html`、`dialogue.html`、`practice/index.html`)
+- [x] ピクセルアートの表紙・場面の絵 8 枚(表紙、1・8・10・14・17・18 章、実戦練習場) — 依頼文は `images/PROMPTS_GPT.md`
+
+## 章構成の要約
+
+| 部 | 章 | 扱う問い |
+| --- | --- | --- |
+| 出発 | 0 | 魚の重さ予測の課題の流れ |
+| 第 1 部 | 1~6 | すでに求めた係数をなぜもう一度見るのか (calibration、学習と点検の違い) |
+| 第 2 部 | 7~12 | 計算式がないとどう求めるか (線形・非線形、傾き、微分して 0、訓練データで先に求める) |
+| 第 3 部 | 13~15 | 求める過程で人が決めることは何か (二つの求め方、学習率、パラメータとハイパーパラメータ) |
+| 第 4 部 | 16~19 | なぜ分けて計算するのか (バッチ・エポック、計算量、シャッフル・時系列・アンサンブル) |
+| 第 5 部 活用編 | 20~27 | 特許で見る勾配降下法 (コストの器、標準化、学習率自動調節の特許、メモリ寿命予測の特許、折りたたみスマホの提案書) |
+
+詳しい章構成、説明の原則、記号の規則は `plan/01_plan_and_qa.md` にあります。
+
+文・アン・サンソン ((株)M-Robo 代表)
+
+## ペルソナ検査後の補足 (2026-12-18)
+
+- 対話版：各章の確認クイズ（20問）と折りたたみの答え、AIの判断コーナー3か所（2・14・17章）
+- 基本書：確認クイズごとに折りたたみの答え、5・6・19章に確認クイズを追加
+- 二つのバージョンを同じ章へ移動するリンク（章タイトルの横）、最初の画面に本文の目次と「ひと目で見る — 8場面」
+- 11・14・18章「ひと休みしてもいいですよ」、14・17・19章「仕事では」
+- 正確性：バッチサイズの出発値に出典（Bengio 2012、Masters・Luschi 2018）、ResNet-50の計算量の単位（掛け算約40億、足し算を含めると約80億）、図15の再現曲線とノートブックの値の差の表記
+- 実践練習場：場面4つ（①係数点検室 ②学習率の実験台 ③魚の天秤研究室 ④バッチ計算室）、ミッション12個
+
+## 第5部 応用編（企画段階、2026-12-18）
+
+課題2「特許で見る勾配降下法」を扱う応用編（20〜27章）を企画しました。企画案は `plan/02_applied_plan.md`、原資料は `assets/source/applied/`（課題2の提案書HTML、登録特許10-2610185・10-2689776の公報PDF）にあります。
+
+- [x] 第1段階：応用編の企画案（章構成、図16〜27、キャラクターの配置、正確性チェックのメモ）
+- [x] 決定：数字は原報告書基準（問題文の数字は本文にも併記）、公開時期の制限なし（解説書）
+- [x] 第2段階：基本書・対話原稿 20〜27章（`textbook/05_part5_applied.md`、`dialogue/05_part5_applied.md`）
+- [x] 第3段階：図16〜21（企画案の12個を6個にまとめる）、実践練習場 ⑤ 学習率の自動探索器 ・ ⑥ 寿命予測計算機
+- [x] 場面の絵4枚（21・25・26・27章）
+
+---
+
+<a id="uz"></a>
+
+# Noldan boshlangan gradiyent tushish (gradient_descent_zero_lab)
+
+Baliq vaznini bashorat qilish vazifasi bilan calibration → gradiyent tushish → gradiyent → oʻrganish tezligi → partiya va epoxagacha boshidan kuzatib boriladigan tushuntirish kontenti.
+Formulalar oʻrniga kichik raqamli misollar (3 ta va 12 ta baliq) bilan tushuntiriladi.
+
+## Til
+
+Bu seriya koreys asl nusxasi va 6 ta chet tilidagi versiyada koʻrish mumkin.
+
+- Tanlash: sahifaning yuqori menyusidagi 🌐 til tanlash katagi yoki pastki oʻng burchakdagi 🌐 bannerdan tanlang. Tanlangan til brauzerda saqlanadi.
+- Avtomatik oʻtish: koreys sahifasiga birinchi kirganda, brauzer tili qoʻllab-quvvatlanadigan boʻlsa, oʻsha tildagi versiyaga oʻtiladi. Tarjima manzili bilan kirsangiz, oʻsha holicha ochiladi.
+- Manzil oxiriga `?lang=en` kabi qoʻshsangiz, oʻsha tilda darhol ochiladi.
+- Til fayllari `nom.tilkodi.html` shaklida.
+
+<!-- i18n:langtable -->
+| Til | Fayl nomi | Ochish |
+|---|---|---|
+| 한국어 | `index.html` | [Ochish](https://adminmrobo.github.io/gradient_descent_zero_lab/index.html) |
+| English | `index.en.html` | [Ochish](https://adminmrobo.github.io/gradient_descent_zero_lab/index.en.html) |
+| 中文 | `index.zh.html` | [Ochish](https://adminmrobo.github.io/gradient_descent_zero_lab/index.zh.html) |
+| 日本語 | `index.ja.html` | [Ochish](https://adminmrobo.github.io/gradient_descent_zero_lab/index.ja.html) |
+| Oʻzbekcha | `index.uz.html` | [Ochish](https://adminmrobo.github.io/gradient_descent_zero_lab/index.uz.html) |
+| Русский | `index.ru.html` | [Ochish](https://adminmrobo.github.io/gradient_descent_zero_lab/index.ru.html) |
+| Tiếng Việt | `index.vi.html` | [Ochish](https://adminmrobo.github.io/gradient_descent_zero_lab/index.vi.html) |
+<!-- /i18n:langtable -->
+
+## Ikki versiya
+
+| Versiya | Papka | Mazmun |
+| --- | --- | --- |
+| Sodda qoʻllanma | `textbook/` | Har bob «kerak boʻlish» → raqamli misol → atamalar tartibida sodda tushuntiriladi |
+| Tadqiqot xodimlari suhbati | `dialogue/` | Siya, Moa va Haru savol beradi, AbaBot (mashinaviy oʻrganish), Meva pashshasi (chuqur oʻrganish) va Doktor javob beradi, X1–X3 yordam beradi — suhbat shaklidagi versiya |
+
+Ikki versiyada bir xil bob raqamlari (0–27), bir xil raqamli misollar va bir xil rasmlar ishlatiladi. Bir versiyada qiynalsangiz, boshqa versiyaning oʻsha bobiga oʻtib tekshirishingiz mumkin.
+
+## Sahifalar
+
+| Sahifalar | Mazmun |
+| --- | --- |
+| `index.html` | Bosh sahifa: ikki versiyani tanlash, xarita, rasmlar toʻplami |
+| `textbook.html` | Sodda qoʻllanma (16 ta rasm bilan) |
+| `dialogue.html` | Tadqiqot xodimlari suhbati (16 ta rasm bilan) |
+| `practice/index.html` | Oxirgi bob · Amaliy mashq daftari (3 ta vazifa) |
+
+Matnni (`textbook/`, `dialogue/` dagi markdown) tahrirlagach `python3 build.py` ni ishga tushiring — ikki sahifa qayta yaratiladi. GitHub Pages yoqilsa (Settings → Pages → main shoxobchasi / ildiz), ochiq manzildan darhol koʻrish mumkin.
+
+## Papka tuzilishi
+
+```
+plan/      1단계 기획안과 질의응답 원본 (76문항, 정정 메모 포함)
+textbook/  친절한 기본서 버전
+dialogue/  연구소 식구들의 대화 버전
+assets/    두 버전이 함께 쓰는 그림과 스타일
+  figures/ 동적 그림 15종 (그림 1~11, 원 보고서를 다시 그린 그림 12~15)
+  vendor/  Chart.js 4.4.1 (MIT)
+practice/  실전 연습장
+images/    표지·장면 그림(WebP), 캐릭터 표정(chars/), 그림 요청문, 공유 미리보기(og.jpg)
+  source/  출발 자료: 과제 1. 경사하강법 실습 보고서 원본 HTML
+```
+
+## Jarayon holati
+
+- [x] 1-bosqich: batafsil reja + savol-javob asl nusxasi (`plan/01_plan_and_qa.md`)
+- [x] 2-bosqich ①: sodda qoʻllanma matni (`textbook/`)
+- [x] 2-bosqich ②: tadqiqot xodimlari suhbati matni (`dialogue/`)
+- [x] 3-bosqich: rasmli yakuniy sahifalar (`index.html`, `textbook.html`, `dialogue.html`, `practice/index.html`)
+- [x] Piksel-art muqova va sahna rasmlari 8 ta (muqova, 1·8·10·14·17·18-boblar, amaliy daftar) — soʻrov matni `images/PROMPTS_GPT.md` da
+
+## Boblar qisqacha
+
+| Qism | Bob | Savol |
+| --- | --- | --- |
+| Boshlanish | 0 | Vazn bashorati vazifasi oqimi |
+| 1-qism | 1~6 | Allaqachon topilgan koeffitsiyentni nega qayta koʻramiz (calibration, oʻrganish va tekshirishning farqi) |
+| 2-qism | 7~12 | Hisoblash formulasi boʻlmasa qanday topiladi (chiziqli va chiziqsiz, gradiyent, differensialni nolga tenglash, avval maʼlumotlar bilan topish) |
+| 3-qism | 13~15 | Topish jarayonida odam nimani belgilaydi (ikki topish usuli, oʻrganish tezligi, parametr va giperparametr) |
+| 4-qism | 16~19 | Nega boʻlib hisoblaymiz (partiya va epoxa, hisoblash hajmi, aralashtirish, vaqt qatori, ansambl) |
+| 5-qism amaliy qism | 20~27 | Patent orqali gradiyent tushish (cost idishi, standartlashtirish, oʻrganish tezligini avtomatik sozlash patenti, xotira umrini bashorat qilish patenti, burmali telefon taklifi) |
+
+Batafsil bob tuzilishi, bayon qoidalari va belgilar qoidasi `plan/01_plan_and_qa.md` da.
+
+Muallif — Ahn Sangsun (M-Robo kompaniyasi rahbari)
+
+## Persona tekshiruvidan keyingi tuzatish (2026-12-18)
+
+- Suhbat versiyasi: har bobda tekshiruv savollari (20 ta) va ochiladigan javoblar, AI hukm bo‘limlari (2, 14, 17-boblar)
+- Asosiy darslik: har tekshiruv savoli uchun ochiladigan javob, 5 va 6, 19-boblarga tekshiruv savollari qo‘shildi
+- Ikki versiya o‘rtasida bir xil bobga o‘tish havolalari (bob sarlavhasi yonida), bosh sahifada matn mundarijasi va «Bir qarashda — 8 sahna»
+- 11, 14, 18-boblarda «Dam olsangiz ham bo‘ladi», 14, 17, 19-boblarda «Ishda»
+- Aniqlik: boshlang‘ich partiya hajmi uchun manba (Bengio 2012, Masters·Luschi 2018), ResNet-50 hisoblash hajmi birligi (ko‘paytirish taxminan 4 mlrd, qo‘shishni ham hisobga olganda taxminan 8 mlrd), 15-rasmdagi qayta chizilgan egri chiziq va daftardagi qiymat farqi belgilandi
+- Amaliy mashq xonasi: 4 ta sahna (① koeffitsiyent tekshiruv xonasi ② o‘rganish tezligi tajriba stoli ③ baliq tarozisi laboratoriyasi ④ partiya hisoblash xonasi), 12 ta topshiriq
+
+## 5-qism: Amaliy qism (rejalashtirish bosqichi, 2026-12-18)
+
+2-topshiriq «Patent orqali gradiyent tushish» mavzusidagi amaliy qism (20–27-boblar) rejalashtirildi. Reja `plan/02_applied_plan.md` da, manba materiallari `assets/source/applied/` da (2-topshiriq taklif hujjati HTML, ro‘yxatdan o‘tgan patent 10-2610185 va 10-2689776 e’lon PDF lari).
+
+- [x] 1-bosqich: amaliy qism rejasi (bob tuzilmasi, 16–27-rasmlar, personajlar taqsimoti, aniqlik tekshiruvi eslatmalari)
+- [x] Qaror: raqamlar asl hisobot bo‘yicha (masala daftaridagi raqamlar matnda birga ko‘rsatiladi), nashr vaqtiga cheklov yo‘q (qo‘llanma)
+- [x] 2-bosqich: asosiy darslik va suhbat matnlari 20–27-boblar (`textbook/05_part5_applied.md`, `dialogue/05_part5_applied.md`)
+- [x] 3-bosqich: 16–21-rasmlar (rejadagi 12 ta rasm 6 taga birlashtirildi), amaliy mashq xonasi ⑤ o‘rganish tezligini avtomatik qidiruvchi · ⑥ xizmat muddatini bashorat qiluvchi hisoblagich
+- [x] Sahna rasmlari 4 ta (21, 25, 26, 27-boblar)
+
+---
+
+<a id="ru"></a>
+
+# Градиентный спуск с нуля (gradient_descent_zero_lab)
+
+Пояснительный материал, который на одной задаче предсказания веса рыбы проходит от калибровки → градиентного спуска → градиента → скорости обучения → пакетов и эпох.
+Вместо формул — примеры на маленьких числах (3 и 12 рыб).
+
+## Языки
+
+Эту серию можно читать на корейском оригинале и на 6 иностранных языках.
+
+- Выбор: в верхнем меню выберите поле 🌐 языка или баннер 🌐 в правом нижнем углу. Выбранный язык запоминается браузером.
+- Автопереход: при первом открытии корейской страницы, если язык браузера поддерживается, страница переходит на соответствующий языковой вариант. Если вы открыли адрес переводной версии, она откроется как есть.
+- Чтобы открыть сразу на нужном языке, добавьте к адресу, например, `?lang=en`.
+- Файлы языковых версий имеют вид `имя.код_языка.html`.
+
+<!-- i18n:langtable -->
+| Языки | Имя файла | Открыть |
+|---|---|---|
+| 한국어 | `index.html` | [Открыть](https://adminmrobo.github.io/gradient_descent_zero_lab/index.html) |
+| English | `index.en.html` | [Открыть](https://adminmrobo.github.io/gradient_descent_zero_lab/index.en.html) |
+| 中文 | `index.zh.html` | [Открыть](https://adminmrobo.github.io/gradient_descent_zero_lab/index.zh.html) |
+| 日本語 | `index.ja.html` | [Открыть](https://adminmrobo.github.io/gradient_descent_zero_lab/index.ja.html) |
+| Oʻzbekcha | `index.uz.html` | [Открыть](https://adminmrobo.github.io/gradient_descent_zero_lab/index.uz.html) |
+| Русский | `index.ru.html` | [Открыть](https://adminmrobo.github.io/gradient_descent_zero_lab/index.ru.html) |
+| Tiếng Việt | `index.vi.html` | [Открыть](https://adminmrobo.github.io/gradient_descent_zero_lab/index.vi.html) |
+<!-- /i18n:langtable -->
+
+## Две версии
+
+| Версия | Папка | Содержание |
+| --- | --- | --- |
+| Дружелюбный базовый учебник | `textbook/` | Объяснение шаг за шагом: зачем нужно → числовой пример → названия терминов |
+| Диалог сотрудников лаборатории | `dialogue/` | Диалоговая форма: Сия, Моа и Хару задают вопросы, Исследователь-дрозофила (машинное обучение), АбаБот (глубокое обучение) и Доктор (сводный ответ) отвечают, X1–X3 помогают |
+
+В обеих версиях одинаковые номера глав (0–27), одинаковые числовые примеры и одинаковые картинки. Если застряли в одной версии, можно перейти к той же главе в другой и проверить.
+
+## Страницы
+
+| Страницы | Содержание |
+| --- | --- |
+| `index.html` | Первая страница: выбор двух версий, карта, галерея картинок |
+| `textbook.html` | Дружелюбный базовый учебник (с 16 картинками) |
+| `dialogue.html` | Диалог сотрудников лаборатории (с 16 картинками) |
+| `practice/index.html` | Последняя глава · Практикум (3 миссии) |
+
+После правки исходников (markdown в `textbook/`, `dialogue/`) запустите `python3 build.py` — обе страницы пересоберутся. Если включить GitHub Pages (Settings → Pages → ветка main / корень), страницы открываются по публичному адресу.
+
+## Состав папок
+
+```
+plan/      1단계 기획안과 질의응답 원본 (76문항, 정정 메모 포함)
+textbook/  친절한 기본서 버전
+dialogue/  연구소 식구들의 대화 버전
+assets/    두 버전이 함께 쓰는 그림과 스타일
+  figures/ 동적 그림 15종 (그림 1~11, 원 보고서를 다시 그린 그림 12~15)
+  vendor/  Chart.js 4.4.1 (MIT)
+practice/  실전 연습장
+images/    표지·장면 그림(WebP), 캐릭터 표정(chars/), 그림 요청문, 공유 미리보기(og.jpg)
+  source/  출발 자료: 과제 1. 경사하강법 실습 보고서 원본 HTML
+```
+
+## Ход работы
+
+- [x] Этап 1: подробный план + исходные вопросы и ответы (`plan/01_plan_and_qa.md`)
+- [x] Этап 2 ①: текст дружелюбного базового учебника (`textbook/`)
+- [x] Этап 2 ②: текст диалога сотрудников лаборатории (`dialogue/`)
+- [x] Этап 3: финальные страницы с картинками (`index.html`, `textbook.html`, `dialogue.html`, `practice/index.html`)
+- [x] 8 пиксель-арт картинок — обложка, сцены глав 1, 8, 10, 14, 17, 18 и практикум (запросы — `images/PROMPTS_GPT.md`)
+
+## Краткое содержание глав
+
+| Часть | Глава | Какие вопросы рассматриваются |
+| --- | --- | --- |
+| Старт | 0 | Ход задачи предсказания веса рыбы |
+| Часть 1 | 1~6 | Зачем снова смотреть на уже найденные коэффициенты (калибровка, разница между обучением и проверкой) |
+| Часть 2 | 7~12 | Как найти, если формулы нет (линейная и нелинейная, градиент, дифференцирование и приравнивание к 0, сначала по обучающим данным) |
+| Часть 3 | 13~15 | Что человек решает в процессе поиска (два способа поиска, скорость обучения, параметры и гиперпараметры) |
+| Часть 4 | 16~19 | Зачем делить вычисления (пакеты и эпохи, объём вычислений, перемешивание, временные ряды, ансамбли) |
+| Часть 5 — прикладная | 20~27 | Градиентный спуск через патенты (чаша cost, стандартизация, патент на автоматическую регулировку скорости обучения, патент на прогноз срока службы памяти, предложение по складным телефонам) |
+
+Подробный состав глав, принципы объяснения и правила обозначений — в `plan/01_plan_and_qa.md`.
+
+Текст · Ан Сансун (генеральный директор M-Robo)
+
+## Доработка после проверки персонаж (2026-12-18)
+
+- Версия диалога: в каждой главе контрольные вопросы (20 шт.) со сворачиваемыми ответами, три врезки «Суждение ИИ» (гл. 2, 14, 17)
+- Базовая книга: сворачиваемые ответы к контрольным вопросам, добавлены контрольные вопросы в гл. 5, 6 и 19
+- Ссылка на ту же главу в другой версии (рядом с заголовком главы), на первом экране — оглавление основного текста и «Обзор — 8 сцен»
+- «Можно и передохнуть» в гл. 11, 14 и 18, «На практике» в гл. 14, 17 и 19
+- Точность: для стартового значения размера батча даны источники (Bengio 2012, Masters·Luschi 2018), единицы вычислений ResNet-50 (около 4 млрд умножений, около 8 млрд с учётом сложений), отметка о расхождении кривой рис. 15 с значениями в блокноте
+- Тренировочная площадка: 4 сцены (① Проверка коэффициентов ② Экспериментальный стенд скорости обучения ③ Лаборатория весов для рыбы ④ Расчётная комната батча), 12 заданий
+
+## Часть 5. Прикладная часть (этап планирования, 2026-12-18)
+
+Спланирована прикладная часть (гл. 20–27), посвящённая заданию 2 «Градиентный спуск в патентах». План — в `plan/02_applied_plan.md`, исходные материалы — в `assets/source/applied/` (HTML предложения задания 2, PDF описаний зарегистрированных патентов 10-2610185 и 10-2689776).
+
+- [x] Этап 1: план прикладной части (состав глав, рис. 16–27, назначение персонажей, заметки для проверки точности)
+- [x] Решение: числа берутся из исходного отчёта (числа из условия задачи указываются в основном тексте), без ограничения по времени публикации (пособие для преподавателя)
+- [x] Этап 2: черновики основного текста и диалога для гл. 20–27 (`textbook/05_part5_applied.md`, `dialogue/05_part5_applied.md`)
+- [x] Этап 3: рис. 16–21 (12 рисунков из плана объединены в 6), тренировочная площадка ⑤ Автоподборщик скорости обучения · ⑥ Калькулятор ресурса модели
+- [x] Четыре сценные иллюстрации (гл. 21, 25, 26, 27)
+
+---
+
+<a id="vi"></a>
+
+# Hạ gradient từ con số không (gradient_descent_zero_lab)
+
+Nội dung giải thích đi theo một bài toán dự đoán khối lượng cá từ đầu: calibration → hạ gradient → gradient → tốc độ học → lô và epoch.
+Giải thích bằng các ví dụ số nhỏ (3 con cá, 12 con cá) hơn là công thức.
+
+## Ngôn ngữ
+
+Loạt bài này có thể xem bằng bản gốc tiếng Hàn và 6 bản dịch.
+
+- Cách chọn: chọn trong hộp 🌐 chọn ngôn ngữ ở menu trên cùng hoặc biểu ngữ 🌐 ở góc dưới bên phải. Ngôn ngữ đã chọn được ghi nhớ trên trình duyệt.
+- Tự động chuyển: Khi lần đầu vào trang tiếng Hàn, nếu ngôn ngữ trình duyệt là ngôn ngữ được hỗ trợ thì sẽ chuyển sang bản ngôn ngữ đó. Nếu vào bằng địa chỉ bản dịch thì mở đúng bản đó.
+- Thêm `?lang=en` vào cuối địa chỉ để mở ngay bằng ngôn ngữ đó.
+- Tệp bản ngôn ngữ có dạng `tên.mã-ngôn-ngữ.html`.
+
+<!-- i18n:langtable -->
+| Ngôn ngữ | Tên tệp | Xem ngay |
+|---|---|---|
+| 한국어 | `index.html` | [Xem ngay](https://adminmrobo.github.io/gradient_descent_zero_lab/index.html) |
+| English | `index.en.html` | [Xem ngay](https://adminmrobo.github.io/gradient_descent_zero_lab/index.en.html) |
+| 中文 | `index.zh.html` | [Xem ngay](https://adminmrobo.github.io/gradient_descent_zero_lab/index.zh.html) |
+| 日本語 | `index.ja.html` | [Xem ngay](https://adminmrobo.github.io/gradient_descent_zero_lab/index.ja.html) |
+| Oʻzbekcha | `index.uz.html` | [Xem ngay](https://adminmrobo.github.io/gradient_descent_zero_lab/index.uz.html) |
+| Русский | `index.ru.html` | [Xem ngay](https://adminmrobo.github.io/gradient_descent_zero_lab/index.ru.html) |
+| Tiếng Việt | `index.vi.html` | [Xem ngay](https://adminmrobo.github.io/gradient_descent_zero_lab/index.vi.html) |
+<!-- /i18n:langtable -->
+
+## Hai phiên bản
+
+| Phiên bản | Thư mục | Nội dung |
+| --- | --- | --- |
+| Sách hướng dẫn thân thiện | `textbook/` | Giải thích từng bước theo thứ tự: cần để làm gì → ví dụ số → tên gọi thuật ngữ |
+| Hội thoại giữa các thành viên viện nghiên cứu | `dialogue/` | Dạng hội thoại: Shia·Moa·Haru hỏi, AbaBot (học máy)·Ruồi giấm (học sâu)·Tiến sĩ (tổng hợp) trả lời, X1~X3 hỗ trợ |
+
+Hai phiên bản dùng cùng số chương (0~27), cùng ví dụ số và cùng hình. Nếu bị vướng khi đọc một bản, bạn có thể sang đúng chương đó ở bản kia để kiểm tra.
+
+## Trang
+
+| Trang | Nội dung |
+| --- | --- |
+| `index.html` | Trang đầu: chọn hai phiên bản, bản đồ, bộ sưu tập hình |
+| `textbook.html` | Sách hướng dẫn thân thiện (có 16 hình) |
+| `dialogue.html` | Hội thoại giữa các thành viên viện nghiên cứu (có 16 hình) |
+| `practice/index.html` | Chương cuối · Sổ luyện tập (3 nhiệm vụ) |
+
+Sau khi sửa bản thảo (`textbook/`, markdown trong `dialogue/`), chạy `python3 build.py` để tạo lại hai trang. Bật GitHub Pages (Settings → Pages → nhánh main / root) là có thể xem qua địa chỉ công khai.
+
+## Cấu trúc thư mục
+
+```
+plan/      1단계 기획안과 질의응답 원본 (76문항, 정정 메모 포함)
+textbook/  친절한 기본서 버전
+dialogue/  연구소 식구들의 대화 버전
+assets/    두 버전이 함께 쓰는 그림과 스타일
+  figures/ 동적 그림 15종 (그림 1~11, 원 보고서를 다시 그린 그림 12~15)
+  vendor/  Chart.js 4.4.1 (MIT)
+practice/  실전 연습장
+images/    표지·장면 그림(WebP), 캐릭터 표정(chars/), 그림 요청문, 공유 미리보기(og.jpg)
+  source/  출발 자료: 과제 1. 경사하강법 실습 보고서 원본 HTML
+```
+
+## Tiến độ
+
+- [x] Bước 1: Kế hoạch chi tiết + nguyên văn hỏi đáp (`plan/01_plan_and_qa.md`)
+- [x] Bước 2 ①: Bản thảo sách hướng dẫn thân thiện (`textbook/`)
+- [x] Bước 2 ②: Bản thảo hội thoại giữa các thành viên viện nghiên cứu (`dialogue/`)
+- [x] Bước 3: Trang cuối có hình (`index.html`, `textbook.html`, `dialogue.html`, `practice/index.html`)
+- [x] 8 hình minh họa pixel-art (bìa, các cảnh chương 1·8·10·14·17·18, sổ luyện tập) — yêu cầu nằm trong `images/PROMPTS_GPT.md`
+
+## Tóm tắt cấu trúc chương
+
+| Phần | Chương | Câu hỏi được giải đáp |
+| --- | --- | --- |
+| Xuất phát | 0 | Mạch của bài toán dự đoán khối lượng cá |
+| Phần 1 | 1~6 | Vì sao phải xem lại hệ số đã tìm được (calibration, khác biệt giữa học và kiểm tra) |
+| Phần 2 | 7~12 | Không có công thức thì tìm bằng cách nào (tuyến tính và phi tuyến, gradient, đạo hàm bằng 0, tìm trước trên dữ liệu huấn luyện) |
+| Phần 3 | 13~15 | Trong quá trình tìm, con người phải quyết định những gì (hai cách tìm, tốc độ học, tham số và siêu tham số) |
+| Phần 4 | 16~19 | Vì sao phải chia nhỏ tính toán (lô và epoch, khối lượng tính toán, xáo trộn, chuỗi thời gian, tổ hợp) |
+| Phần 5 — ứng dụng | 20~27 | Hạ gradient qua sáng chế (cost như cái bát, chuẩn hóa, sáng chế điều chỉnh tốc độ học tự động, sáng chế dự đoán tuổi thọ bộ nhớ, đề xuất điện thoại gập) |
+
+Cấu trúc chương chi tiết, nguyên tắc giải thích và quy tắc ký hiệu nằm trong `plan/01_plan_and_qa.md`.
+
+Viết bởi Ahn Sangsun (Giám đốc điều hành M-Robo)
+
+## Bổ sung sau kiểm tra persona (2026-12-18)
+
+- Phiên bản hội thoại: câu hỏi kiểm tra (20 câu) và đáp án gấp ở mỗi chương, 3 mục phán đoán của AI (chương 2·14·17)
+- Sách giáo khoa cơ bản: đáp án gấp cho mỗi câu hỏi kiểm tra, thêm câu hỏi kiểm tra ở chương 5·6·19
+- Liên kết sang chương tương ứng của phiên bản kia (bên cạnh tiêu đề chương), trên màn hình đầu có mục lục nội dung và "Xem nhanh — 8 cảnh"
+- "Nghỉ một chút cũng được" ở chương 11·14·18, "Trong công việc" ở chương 14·17·19
+- Tính chính xác: ghi nguồn cho giá trị khởi đầu của kích thước batch (Bengio 2012, Masters·Luschi 2018), đơn vị tính toán của ResNet-50 (khoảng 4 tỷ phép nhân, khoảng 8 tỷ kể cả phép cộng), ghi chú chênh lệch giữa đường tái hiện hình 15 và giá trị trong sổ tay
+- Phòng luyện tập thực hành: 4 cảnh (① Phòng kiểm tra hệ số ② Bàn thí nghiệm tốc độ học ③ Phòng nghiên cứu cân cá ④ Phòng tính batch), 12 nhiệm vụ
+
+## Phần 5 Bản ứng dụng (giai đoạn lên kế hoạch, 2026-12-18)
+
+Đã lên kế hoạch cho phần ứng dụng (chương 20~27) bàn về "Hạ gradient qua bằng sáng chế" của Đề tài 2. Bản kế hoạch nằm ở `plan/02_applied_plan.md`, tài liệu gốc ở `assets/source/applied/` (HTML đề xuất Đề tài 2, file PDF công báo bằng sáng chế 10-2610185·10-2689776).
+
+- [x] Bước 1: Kế hoạch phần ứng dụng (cấu trúc chương, hình 16~27, phân vai nhân vật, ghi chú kiểm tra tính chính xác)
+- [x] Quyết định: số liệu theo báo cáo gốc (số trong đề bài ghi kèm trong phần chính), không giới hạn thời điểm công bố (sách giải)
+- [x] Bước 2: Bản thảo sách cơ bản và hội thoại chương 20~27 (`textbook/05_part5_applied.md`, `dialogue/05_part5_applied.md`)
+- [x] Bước 3: Hình 16~21 (gộp 12 hình trong kế hoạch thành 6), phòng thực hành ⑤ Máy dò tốc độ học tự động · ⑥ Máy tính dự đoán tuổi thọ
+- [x] 4 hình cảnh (chương 21·25·26·27)

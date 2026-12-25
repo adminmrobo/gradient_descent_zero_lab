@@ -1,0 +1,60 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "fig06_resnet_layer.html", "en": "fig06_resnet_layer.en.html", "zh": "fig06_resnet_layer.zh.html", "ja": "fig06_resnet_layer.ja.html", "uz": "fig06_resnet_layer.uz.html", "ru": "fig06_resnet_layer.ru.html", "vi": "fig06_resnet_layer.vi.html"}, "cur": "ja", "auto": true, "key": "gradient_descent_zero_lab_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher --><meta name="viewport" content="width=device-width,initial-scale=1"><title>図6. 写真モデル最初の層の計算数</title><link rel="stylesheet" href="common.css"><link rel="alternate" hreflang="ko" href="fig06_resnet_layer.html"><link rel="alternate" hreflang="en" href="fig06_resnet_layer.en.html"><link rel="alternate" hreflang="zh-CN" href="fig06_resnet_layer.zh.html"><link rel="alternate" hreflang="ja" href="fig06_resnet_layer.ja.html"><link rel="alternate" hreflang="uz" href="fig06_resnet_layer.uz.html"><link rel="alternate" hreflang="ru" href="fig06_resnet_layer.ru.html"><link rel="alternate" hreflang="vi" href="fig06_resnet_layer.vi.html"><link rel="alternate" hreflang="x-default" href="fig06_resnet_layer.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans JP",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}h1,h2,h3{word-break:auto-phrase!important}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head><body>
+<h1>図6. 写真分類モデル（ResNet-50）最初の層の計算数</h1>
+<p class="sub">小さな窓を写真のあらゆる位置に当てながら、同じ計算を繰り返します。</p>
+<svg viewBox="0 0 680 350" width="100%" role="img" aria-label="7×7×3 창 147번, 12,544곳, 64종류로 첫 층 약 1억 1,800만 번, 약 50층으로 사진 1장에 약 40억 번">
+<g id="grid"></g>
+<rect x="50" y="60" width="60" height="60" fill="none" stroke="#BA7517" stroke-width="2.5"/>
+<rect x="110" y="60" width="60" height="60" fill="none" stroke="#BA7517" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="130" y="250" text-anchor="middle" font-size="14" font-weight="600" fill="#1f2328">写真 224 × 224 × 3色</text>
+<text x="130" y="270" text-anchor="middle" font-size="13" fill="#57606a">= 数字150,528個</text>
+<text x="130" y="290" text-anchor="middle" font-size="13" fill="#57606a">オレンジの枠 = 計算する窓</text>
+<g font-size="14" text-anchor="middle">
+<rect x="290" y="46" width="340" height="56" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width=".6"/><text x="460" y="70" font-weight="600" fill="#3C3489">窓1回の計算</text><text x="460" y="90" font-size="13" fill="#534AB7">7 × 7 × 3色 = 147回</text>
+<rect x="290" y="118" width="340" height="56" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width=".6"/><text x="460" y="142" font-weight="600" fill="#3C3489">写真のすべての位置で繰り返す</text><text x="460" y="162" font-size="13" fill="#534AB7">× 112 × 112 = 12,544か所</text>
+<rect x="290" y="190" width="340" height="56" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width=".6"/><text x="460" y="214" font-weight="600" fill="#3C3489">異なる窓64種類</text><text x="460" y="234" font-size="13" fill="#534AB7">× 64 = 첫 층만 118,013,952번 (약 1억 1,800만)</text>
+<rect x="290" y="262" width="340" height="56" rx="8" fill="#FAECE7" stroke="#993C1D" stroke-width=".6"/><text x="460" y="286" font-weight="600" fill="#712B13">こうした層が約50個</text><text x="460" y="306" font-size="13" fill="#993C1D">写真1枚あたり合計約40億回</text>
+</g>
+<g stroke="#8c959f" stroke-width="1.2"><line x1="460" y1="102" x2="460" y2="116"/><line x1="460" y1="174" x2="460" y2="188"/><line x1="460" y1="246" x2="460" y2="260"/><line x1="214" y1="90" x2="286" y2="76"/></g>
+</svg>
+<p class="note">計算量の出典: convnet-burden ResNet-50 報告（写真1枚約4 GFLOPs）、層ごとのFLOPs測定資料（最初の層 118,013,952）。</p>
+<script src="common.js"></script>
+<script>const g=document.getElementById('grid'),ns='http://www.w3.org/2000/svg';for(let j=0;j<8;j++)for(let i=0;i<8;i++){const r=document.createElementNS(ns,'rect');r.setAttribute('x',50+i*20);r.setAttribute('y',60+j*20);r.setAttribute('width',20);r.setAttribute('height',20);r.setAttribute('fill','#EFEFEF');r.setAttribute('stroke','#B3B3B3');r.setAttribute('stroke-width','.5');g.appendChild(r)}</script>
+</body></html>

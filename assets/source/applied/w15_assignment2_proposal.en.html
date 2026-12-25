@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "w15_assignment2_proposal.html", "en": "w15_assignment2_proposal.en.html", "zh": "w15_assignment2_proposal.zh.html", "ja": "w15_assignment2_proposal.ja.html", "uz": "w15_assignment2_proposal.uz.html", "ru": "w15_assignment2_proposal.ru.html", "vi": "w15_assignment2_proposal.vi.html"}, "cur": "en", "auto": true, "key": "gradient_descent_zero_lab_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Week 15 Final Project 2 — Gradient Descent Through Patents (Foldable Smartphone Flip Lifespan Prediction System)</title>
+<style>
+  @page {
+    size: A4;
+    margin: 15mm 15mm 15mm 15mm;
+  }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  body {
+    font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+    line-height: 1.55;
+    color: #1e293b;
+    background-color: #f8fafc;
+    padding: 20px;
+    font-size: 10.5pt;
+  }
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    background: #ffffff;
+    padding: 36px 44px;
+    border-radius: 10px;
+    box-shadow: 0 4px 20px rgba(15, 23, 42, 0.08);
+  }
+  header {
+    border-bottom: 3px solid #1e3a8a;
+    padding-bottom: 16px;
+    margin-bottom: 24px;
+  }
+  .badge {
+    display: inline-block;
+    background: #dbeafe;
+    color: #1e40af;
+    font-size: 9pt;
+    padding: 3px 10px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+  h1 {
+    font-size: 18pt;
+    color: #0f172a;
+    margin-bottom: 6px;
+    letter-spacing: -0.5px;
+  }
+  .meta-info {
+    font-size: 9.5pt;
+    color: #475569;
+  }
+  h2 {
+    font-size: 13.5pt;
+    color: #1e3a8a;
+    border-left: 4px solid #2563eb;
+    padding-left: 10px;
+    margin: 26px 0 12px 0;
+    background: #eff6ff;
+    padding-top: 6px;
+    padding-bottom: 6px;
+  }
+  h3 {
+    font-size: 11.5pt;
+    color: #0f172a;
+    margin: 18px 0 8px 0;
+    border-bottom: 1px solid #e2e8f0;
+    padding-bottom: 4px;
+  }
+  p {
+    margin-bottom: 10px;
+    text-align: justify;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0 18px 0;
+    font-size: 9.5pt;
+  }
+  th, td {
+    border: 1px solid #cbd5e1;
+    padding: 8px 10px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background-color: #f1f5f9;
+    color: #0f172a;
+    width: 18%;
+  }
+  .chart-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin: 16px 0;
+  }
+  .chart-card {
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 14px;
+    background: #ffffff;
+    text-align: center;
+  }
+  .chart-card.full {
+    grid-column: 1 / -1;
+  }
+  .chart-title {
+    font-size: 10pt;
+    color: #1e3a8a;
+    margin-bottom: 8px;
+  }
+  .chart-caption {
+    font-size: 8.5pt;
+    color: #64748b;
+    margin-top: 6px;
+  }
+  .qa-box {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    padding: 12px 15px;
+    margin-bottom: 12px;
+  }
+  .qa-q {
+    color: #0f172a;
+    margin-bottom: 6px;
+    font-size: 10pt;
+  }
+  .qa-a {
+    color: #334155;
+    font-size: 9.8pt;
+  }
+  .guide-note {
+    background: #fefce8;
+    border-left: 3px solid #eab308;
+    padding: 6px 10px;
+    font-size: 8.8pt;
+    color: #713f12;
+    margin-top: 6px;
+  }
+  .page-break {
+    page-break-before: always;
+    margin-top: 36px;
+    border-top: 2px dashed #cbd5e1;
+    padding-top: 24px;
+  }
+  .spec-item {
+    margin-bottom: 14px;
+  }
+  .spec-label {
+    display: inline-block;
+    background: #1e293b;
+    color: #ffffff;
+    font-size: 9.5pt;
+    padding: 2px 10px;
+    border-radius: 4px;
+    margin-bottom: 6px;
+  }
+  .claim-box {
+    border: 1px solid #cbd5e1;
+    background: #f8fafc;
+    padding: 14px;
+    border-radius: 6px;
+    margin-bottom: 10px;
+  }
+  ul, ol {
+    margin-left: 20px;
+    margin-bottom: 10px;
+  }
+  li {
+    margin-bottom: 4px;
+  }
+  svg {
+    max-width: 100%;
+    height: auto;
+  }
+  @media print {
+    body {
+      background: #ffffff;
+      padding: 0;
+    }
+    .container {
+      box-shadow: none;
+      padding: 0;
+      max-width: 100%;
+    }
+    .page-break {
+      border-top: none;
+      margin-top: 0;
+      padding-top: 0;
+    }
+  }
+</style>
+<link rel="alternate" hreflang="ko" href="w15_assignment2_proposal.html"><link rel="alternate" hreflang="en" href="w15_assignment2_proposal.en.html"><link rel="alternate" hreflang="zh-CN" href="w15_assignment2_proposal.zh.html"><link rel="alternate" hreflang="ja" href="w15_assignment2_proposal.ja.html"><link rel="alternate" hreflang="uz" href="w15_assignment2_proposal.uz.html"><link rel="alternate" hreflang="ru" href="w15_assignment2_proposal.ru.html"><link rel="alternate" hreflang="vi" href="w15_assignment2_proposal.vi.html"><link rel="alternate" hreflang="x-default" href="w15_assignment2_proposal.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans","IBM Plex Sans KR",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+
+<div class="container">
+
+  <header>
+    <span class="badge">Machine Learning Project Lab · Week 15 Final Project 2 (Proposal)</span>
+    <h1>Gradient descent through patents: remaining-lifespan prediction for foldable smartphone hinges and displays</h1>
+    <div class="meta-info">
+      Submission format: Project 2 (Part 1 prior-patent analysis + Part 2 cost-surface and learning-rate interpretation + Part 3 patent application draft and drawings/charts)
+    </div>
+  </header>
+
+  <!-- ==================== 1부 ==================== -->
+  <h2>Part 1. Analysis of related prior patents (up to 2 pages)</h2>
+  <p>This proposal analyzes Prior Patent 1 (10-2610185), which covers a learning-rate optimization algorithm for gradient descent, and Prior Patent 2 (10-2689776), which predicts storage device lifespan using a gradient-descent-based defect-rate cost model. It combines and extends the two into a technology that predicts the physical folding lifespan of foldable smartphone flip devices.</p>
+
+  <h3>1. Prior Patent 1: Apparatus and method for adjusting the learning rate of batch gradient descent</h3>
+  <table>
+    <tr>
+      <th>Basic information</th>
+      <td>
+        • Application No.: 10-2020-0054363 (Registration No.: 10-2610185)<br>
+        • Applicant: Hana Financial TI Co., Ltd.<br>
+        • Title: Apparatus and method for adjusting the learning rate of batch gradient descent<br>
+        • Filing date / registration status: May 7, 2020 / Registered (November 30, 2023)
+      </td>
+    </tr>
+    <tr>
+      <th>Problem addressed</th>
+      <td>In conventional artificial neural network training, setting and scheduling the learning rate relies on human intuition or requires hyperparameter searches that repeatedly train from start to finish, consuming huge amounts of time and computing resources.</td>
+    </tr>
+    <tr>
+      <th>Means of solution<br>(summary of claim 1)</th>
+      <td>For each of several batches, the method calculates the loss reduction ratio before and after the weight update. If the ratio decreases, the learning rate is raised; if it increases, the previous learning rate is chosen as the base learning rate. The system consists of a learning-rate search unit and a learning-rate scheduling unit that starts from the chosen base rate and adjusts the rate automatically according to changes in the average loss reduction ratio for each epoch.</td>
+    </tr>
+    <tr>
+      <th>Effects</th>
+      <td>By performing the best base learning-rate search and per-epoch dynamic scheduling together within a single training run, the method greatly reduces learning-rate search time and improves the model's convergence stability and predictive performance.</td>
+    </tr>
+    <tr>
+      <th>Connection to Project 1</th>
+      <td>It uses the learning rate (η), batch size (B), epochs, and the decrease curve of the cost function (MSE) from Project 1 as its key control variables. In particular, comparing loss reduction ratios per batch prevents divergence caused by an overly large learning rate, and per-epoch scheduling guides precise convergence near the optimum.</td>
+    </tr>
+  </table>
+
+  <h3>2. Prior Patent 2: Method and system for predicting lifespan of flash-memory-based storage devices using gradient descent</h3>
+  <table>
+    <tr>
+      <th>Basic information</th>
+      <td>
+        • Application No.: 10-2022-0019052 (Registration No.: 10-2689776)<br>
+        • Applicant: Baekseok University Industry-Academic Cooperation Foundation<br>
+        • Title: Method and system for predicting lifespan of flash-memory-based storage devices using gradient descent<br>
+        • Filing date / registration status: February 14, 2022 / Registered (July 25, 2024)
+      </td>
+    </tr>
+    <tr>
+      <th>Problem addressed</th>
+      <td>Existing SSD lifespan predictions rely only on the manufacturer's fixed maximum write warranty count (DWPD) or the remaining spare-block ratio. They cannot reflect the actual defect trend, which rises exponentially after the warranty period, or exceptional situations by usage pattern, so calculating the remaining lifespan accurately has been difficult.</td>
+    </tr>
+    <tr>
+      <th>Means of solution<br>(summary of claim 1)</th>
+      <td>Several sample memories are tested to build a cost matrix that records, for each processing cycle, the number of defects and the min and max cost range. The cost calculated from a target memory's cumulative processing cycles and defect count is compared against the matrix, and the remaining cycles or usable spare-block ratio is used to predict lifespan. When the cost falls outside the range, the cycle and cost are repeatedly corrected.</td>
+    </tr>
+    <tr>
+      <th>Effects</th>
+      <td>Compared with fixed-threshold methods, it accurately predicts extended usable capacity beyond the warranty count based on the actual physical degradation state (about 13% additional use in simulation), and raises prediction reliability through dynamic correction even in exceptional situations with sudden surges in defects.</td>
+    </tr>
+    <tr>
+      <th>Connection to Project 1</th>
+      <td>Just as fish weight (weight_g) is predicted from body length, height, and thickness, it models the degradation slope with the cost function Cost(x) = w(r·x + i), taking as inputs the physical measurements of cumulative processing cycles (x), defects in the interval (r), and initial defects (i). This connects to the linear regression and cost function concepts of Project 1.</td>
+    </tr>
+  </table>
+
+  <!-- ==================== 2부 ==================== -->
+  <h2>Part 2. Interpretation of the given Figures 1–3 and chart analysis (up to 1 page)</h2>
+
+  <div class="chart-grid">
+    <!-- 그림 1 시각화 -->
+    <div class="chart-card">
+      <div class="chart-title">[Visual analysis 1] Conceptual 3D cost surface of the standardized model (corresponds to Figure 1)</div>
+      <svg viewBox="0 0 360 210" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="bowlGrad" cx="50%" cy="55%" r="50%">
+            <stop offset="0%" stop-color="#2563eb" stop-opacity="0.25"/>
+            <stop offset="60%" stop-color="#60a5fa" stop-opacity="0.12"/>
+            <stop offset="100%" stop-color="#dbeafe" stop-opacity="0.05"/>
+          </radialGradient>
+        </defs>
+        <!-- 좌표축 -->
+        <line x1="40" y1="175" x2="320" y2="175" stroke="#94a3b8" stroke-width="1.2"/>
+        <line x1="60" y1="190" x2="60" y2="20" stroke="#94a3b8" stroke-width="1.2"/>
+        <text x="305" y="190" font-size="10" fill="#475569">w1 (Length3)</text>
+        <text x="20" y="25" font-size="10" fill="#475569">MSE</text>
+        <!-- 볼록 그릇 형태 곡면 -->
+        <path d="M 75 40 Q 190 245 305 40" fill="url(#bowlGrad)" stroke="#1d4ed8" stroke-width="2"/>
+        <ellipse cx="190" cy="40" rx="115" ry="18" fill="none" stroke="#93c5fd" stroke-width="1.2" stroke-dasharray="3,3"/>
+        <ellipse cx="190" cy="95" rx="75" ry="12" fill="none" stroke="#60a5fa" stroke-width="1.2"/>
+        <!-- 경사하강 경로 -->
+        <circle cx="95" cy="72" r="4" fill="#ef4444"/>
+        <text x="72" y="65" font-size="9" fill="#b91c1c">Starting point (0,0)</text>
+        <path d="M 95 72 L 122 108 L 152 131 L 176 140 L 190 142" fill="none" stroke="#ef4444" stroke-width="2" stroke-dasharray="4,2"/>
+        <circle cx="122" cy="108" r="3" fill="#ef4444"/>
+        <circle cx="152" cy="131" r="3" fill="#ef4444"/>
+        <circle cx="176" cy="140" r="3" fill="#ef4444"/>
+        <!-- 전역 최적점 -->
+        <polygon points="190,134 193,140 199,141 194,145 196,151 190,148 184,151 186,145 181,141 187,140" fill="#f59e0b" stroke="#b45309" stroke-width="0.8"/>
+        <text x="155" y="165" font-size="9.5" fill="#0f172a">Global optimum (slope = 0)</text>
+      </svg>
+      <div class="chart-caption">Convex bowl shape with a single minimum and the gradient-descent path</div>
+    </div>
+
+    <!-- 그림 2 시각화 -->
+    <div class="chart-card">
+      <div class="chart-title">[Visual analysis 2] Contour comparison by preprocessing and correlation (corresponds to Figure 2)</div>
+      <svg viewBox="0 0 360 210" xmlns="http://www.w3.org/2000/svg">
+        <!-- Case A -->
+        <rect x="8" y="12" width="108" height="175" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+        <text x="62" y="28" font-size="9.5" text-anchor="middle" fill="#1e3a8a">A. Before standardization</text>
+        <ellipse cx="62" cy="105" rx="14" ry="58" fill="none" stroke="#64748b" stroke-width="1.2"/>
+        <ellipse cx="62" cy="105" rx="7" ry="30" fill="none" stroke="#64748b" stroke-width="1.2"/>
+        <polyline points="48,60 75,78 50,95 72,110 62,105" fill="none" stroke="#ef4444" stroke-width="1.5"/>
+        <text x="62" y="178" font-size="8.5" text-anchor="middle" fill="#475569">η=0.00354 (oscillates)</text>
+
+        <!-- Case B -->
+        <rect x="126" y="12" width="108" height="175" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+        <text x="180" y="28" font-size="9.5" text-anchor="middle" fill="#1e3a8a">B. After standardization</text>
+        <circle cx="180" cy="105" r="44" fill="none" stroke="#2563eb" stroke-width="1.2"/>
+        <circle cx="180" cy="105" r="24" fill="none" stroke="#2563eb" stroke-width="1.2"/>
+        <line x1="145" y1="70" x2="180" y2="105" stroke="#16a34a" stroke-width="2"/>
+        <circle cx="180" cy="105" r="3.5" fill="#f59e0b"/>
+        <text x="180" y="178" font-size="8.5" text-anchor="middle" fill="#475569">η=0.264 (straight convergence)</text>
+
+        <!-- Case C -->
+        <rect x="244" y="12" width="108" height="175" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+        <text x="298" y="28" font-size="9.5" text-anchor="middle" fill="#1e3a8a">C. r=0.99 (narrow valley)</text>
+        <ellipse cx="298" cy="105" rx="46" ry="12" transform="rotate(-40 298 105)" fill="none" stroke="#9333ea" stroke-width="1.2"/>
+        <ellipse cx="298" cy="105" rx="28" ry="6" transform="rotate(-40 298 105)" fill="none" stroke="#9333ea" stroke-width="1.2"/>
+        <polyline points="268,78 278,96 286,102" fill="none" stroke="#ef4444" stroke-width="1.8"/>
+        <text x="298" y="178" font-size="8.5" text-anchor="middle" fill="#475569">Did not reach 100 epochs</text>
+      </svg>
+      <div class="chart-caption">Convergence paths for scale differences (A), standardized balance (B), and multicollinearity valley (C)</div>
+    </div>
+
+    <!-- 그림 3 시각화 -->
+    <div class="chart-card full">
+      <div class="chart-title">[Visual analysis 3] Learning curves by learning rate (η) (corresponds to Figure 3)</div>
+      <svg viewBox="0 0 720 190" xmlns="http://www.w3.org/2000/svg">
+        <line x1="60" y1="155" x2="680" y2="155" stroke="#64748b" stroke-width="1.5"/>
+        <line x1="60" y1="155" x2="60" y2="20" stroke="#64748b" stroke-width="1.5"/>
+        <text x="370" y="182" font-size="10" text-anchor="middle" fill="#334155">x-axis: Epoch (0 to 200)</text>
+        <text x="22" y="90" font-size="10" text-anchor="middle" transform="rotate(-90 22 90)" fill="#334155">Training MSE (log scale)</text>
+
+        <!-- 기준선 -->
+        <line x1="60" y1="125" x2="680" y2="125" stroke="#0f172a" stroke-width="1.2" stroke-dasharray="5,4"/>
+        <text x="675" y="119" font-size="9" text-anchor="end" fill="#0f172a">Optimal MSE from LinearRegression</text>
+
+        <!-- η = 0.5 발산 -->
+        <path d="M 60 95 Q 110 70 155 22" fill="none" stroke="#dc2626" stroke-width="2.2"/>
+        <text x="162" y="30" font-size="9.5" fill="#dc2626">η = 0.5 (diverges: steps too large, climbs to the far side of the bowl)</text>
+
+        <!-- η = 0.1 빠른 수렴 -->
+        <path d="M 60 95 Q 110 124 220 125 L 680 125" fill="none" stroke="#16a34a" stroke-width="2.2"/>
+        <text x="235" y="138" font-size="9.5" fill="#16a34a">η = 0.1 (suitable rate: fast convergence)</text>
+
+        <!-- η = 0.01 중간 수렴 -->
+        <path d="M 60 95 Q 240 122 520 125 L 680 125" fill="none" stroke="#2563eb" stroke-width="2"/>
+        <text x="480" y="112" font-size="9.5" fill="#2563eb">η = 0.01</text>
+
+        <!-- η = 0.001 느린 하강 -->
+        <path d="M 60 95 Q 350 103 680 112" fill="none" stroke="#d97706" stroke-width="2.2"/>
+        <text x="675" y="103" font-size="9.5" text-anchor="end" fill="#d97706">η = 0.001 (still descending after 200 epochs)</text>
+      </svg>
+      <div class="chart-caption">With a fixed learning rate, too large a value (0.5) risks divergence and too small a value (0.001) delays convergence</div>
+    </div>
+  </div>
+
+  <div class="qa-box">
+    <div class="qa-q">Question 1. In Figure 1, where is the optimum on the surface, and what is the slope there? Is the point the descent reached the same as the optimum?</div>
+    <div class="qa-a">
+      The MSE cost function of linear regression is a quadratic function of the weights, forming a convex bowl, so the optimum lies at the lowest point of the cost surface (the global minimum). At this point the tangent plane is horizontal, so the gradient for every weight direction is 0. In Figure 1, the path of gradient descent starting from (0, 0) converges to effectively the same location as the analytical optimum marked by a star from LinearRegression, showing that with an appropriate learning rate and enough epochs the global optimum was reached.
+    </div>
+  </div>
+
+  <div class="qa-box">
+    <div class="qa-q">Question 2. In A and B of Figure 2, the same two features (Length3, Height) have a non-diverging learning rate of 0.00354 before standardization and 0.264 after, about 75 times larger. Explain the reason by connecting it to the shape of the contours.</div>
+    <div class="qa-a">
+      Before standardization (A), the physical units and variance differences between Length3 and Height create narrow, elongated elliptical contours, with very steep curvature along one axis and gentle curvature along the other. On such terrain, the gradient along the steep axis becomes very large, so even a slight increase in the learning rate throws the iterate to the opposite wall and causes divergence, limiting the maximum allowable learning rate to 0.00354. After standardization (B), both features have mean 0 and standard deviation 1, so the contours become nearly circular and the curvature becomes gentle in all directions. The optimizer can then head straight toward the center and converge quickly with a learning rate about 75 times larger (0.264) without divergence.
+    </div>
+  </div>
+
+  <div class="qa-box">
+    <div class="qa-q">Question 3. In C of Figure 2, the optimum was not reached even after 100 epochs. Explain by connecting the correlation coefficient of 0.99 between the two features (Length1, Length3) with the shape of the bottom.</div>
+    <div class="qa-a">
+      Length1 and Length3, with a correlation of 0.99, carry nearly the same information redundantly and cause strong multicollinearity. As a result, the bottom of the cost surface becomes a narrow, flat valley stretching in one direction. In the early stage, gradient descent descends quickly along the steep walls of the valley to the central line of the bottom, but once it reaches the bottom, the slope toward the optimum becomes extremely gentle and the gradient magnitude approaches 0. The weight update step shrinks sharply, so it stalls and fails to advance along the long floor of the valley to the optimum even after 100 epochs.
+    </div>
+  </div>
+
+  <div class="qa-box">
+    <div class="qa-q">Question 4. In Figure 3, why did learning rate 0.5 diverge, and why is 0.001 still descending after 200 epochs? What does the x-axis of this figure represent?</div>
+    <div class="qa-a">
+      The x-axis of this figure is the epoch, which is the number of times the weights have been updated using the entire training dataset once. With learning rate 0.5, each step is so large compared with the width of the cost surface that it overshoots the minimum and jumps to a higher point on the opposite side, and this effect grows every epoch, so the loss diverges toward infinity. Conversely, with learning rate 0.001, the step is so small that the MSE decrease per epoch is very slight; even after 200 epochs it has not reached the global optimum and remains in a gradual descent.
+    </div>
+  </div>
+
+  <!-- ==================== 3부 ==================== -->
+  <div class="page-break"></div>
+  <h2>Part 3. Draft of the patent application specification and invention development chart</h2>
+
+  <div class="spec-item">
+    <div class="spec-label">Title of the invention</div>
+    <p>Apparatus and method for predicting remaining folding lifespan of foldable devices using gradient descent with dynamic learning-rate adjustment and multi-sensor data correction</p>
+  </div>
+
+  <div class="spec-item">
+    <div class="spec-label">Technical field</div>
+    <p>The present invention relates to the technical field of device state diagnosis that applies mechanical and electrical sensing data from foldable smartphones to a gradient-descent-based cost model to predict the remaining folding lifespan of hinges and flexible displays in real time.</p>
+  </div>
+
+  <div class="spec-item">
+    <div class="spec-label">Background art</div>
+    <p>With the spread of foldable smartphones, including flip and fold types that can be folded and unfolded, technology for managing the lifespan of hinge gears wearing down from repeated folding, and the accumulated fatigue of ultra-thin tempered glass (UTG) and display panels, has become increasingly important.</p>
+    <p>Conventional foldable device lifespan guidance is limited to simply subtracting the cumulative folding count, counted by a Hall sensor, from a fixed warranty folding count set in laboratory tests (e.g., 200,000 folds). It does not reflect nonlinear degradation acceleration caused by opening and closing in low temperatures, rapid folding at high speed, or initial process variations.</p>
+    <p>Meanwhile, Prior Patent 1 (Application No. 10-2020-0054363) discloses technology that automatically searches and schedules the learning rate using batch-level loss reduction ratios, but it is limited to general-purpose neural network training and is not linked to the degradation sensor characteristics of physical devices. Prior Patent 2 (Application No. 10-2022-0019052) proposes technology that predicts flash memory lifespan with a gradient-descent-based cost matrix and corrects exceptional intervals, but it is a fixed learning model centered on simple write counts (DWPD). It therefore has limitations: it does not address the multicollinearity of foldable mechanisms where multiple physical variables act together, and it lacks dynamic learning-rate control that responds to real-time changes in degradation speed.</p>
+  </div>
+
+  <div class="spec-item">
+    <div class="spec-label">Problem addressed</div>
+    <p>The present invention was devised to solve the problems of the prior art described above. It preprocesses multidimensional folding characteristic data collected from multiple physical sensors built into a foldable smartphone by standardization to prevent distortion and divergence of the cost surface. It combines batch-level loss-reduction-based dynamic learning-rate adjustment with gradient descent to build a nonlinear degradation cost matrix that reflects each user's folding habits and environment. The object is to provide an apparatus and method that accurately predicts the remaining lifespan after the warranty folding count and exceptional rapid-degradation situations.</p>
+  </div>
+
+  <div class="spec-item">
+    <div class="spec-label">Means for solving the problem</div>
+    <p>To achieve the object above, the apparatus for predicting the remaining lifespan of a foldable device according to the present invention is composed of the following hardware and processing modules.</p>
+    <ol>
+      <li><strong>Sensor data collection unit (hardware layer):</strong> includes a Hall sensor that detects hinge angle changes of the foldable terminal, a six-axis inertial measurement unit (IMU) that measures folding angular velocity and impact, a thermistor that measures the temperature around the hinge, and a panel diagnostic circuit that detects minute changes in resistance and current of the display panel.</li>
+      <li><strong>Preprocessing and feature extraction unit:</strong> standardizes the collected cumulative folding cycles (x), folding angular velocity peak per cycle, low-temperature stress index, and micro-degradation indicator of the panel (r) to remove bias of the cost surface caused by scale differences among features. Redundant sensor variables whose correlation coefficient is at or above a threshold (e.g., 0.95) are merged into a principal component or a single representative variable to prevent stagnation on a valley-shaped cost surface.</li>
+      <li><strong>Adaptive gradient descent learning unit:</strong> for multiple batches generated from accelerated lifespan test data of sample terminals, compares the loss reduction ratio (MSE reduction ratio) before and after each weight update to search the base learning rate automatically, and schedules the learning rate to decay according to the average loss reduction ratio per epoch. While doing so, it derives the optimal weights of the folding degradation cost function <em>Cost(x) = w · (r·x + i)</em> and generates a cost matrix of minimum and maximum allowable costs per cycle.</li>
+      <li><strong>Lifespan calculation and exception correction unit:</strong> If the current degradation cost, calculated from the cumulative folding cycles of the device in use and sensor measurements, is within the allowable range for the corresponding cycle in the cost matrix, the remaining lifespan is calculated from the remaining limit folding cycles and the usable fatigue limit ratio. If the current cost exceeds the allowable range due to sudden impact, low-temperature use, or similar factors, the unit searches the cost matrix for the nearest higher cycle that includes the current cost, replaces it with the corrected cycle, recalculates the remaining lifespan, and outputs a warning through the user interface (UI).</li>
+    </ol>
+  </div>
+
+  <div class="spec-item">
+    <div class="spec-label">Effects of the invention</div>
+    <p>According to the present invention, first, by standardizing hinge, temperature, and panel sensor data with different physical units and removing multicollinearity, a degradation model can be trained stably and quickly without divergence from gradient descent. Second, by combining batch-level loss-reduction-based dynamic learning-rate adjustment with exception correction of the cost matrix, it can detect early hinge defect signs in users who use the device roughly, while accurately informing users of stable devices of their remaining lifespan after the warranty folding count.</p>
+  </div>
+
+  <div class="spec-item">
+    <div class="spec-label">Brief description of the drawings</div>
+    <ul>
+      <li><strong>FIG. 1</strong> is a block diagram of the hardware and module configuration of the foldable device remaining-lifespan prediction system according to the present invention.</li>
+      <li><strong>FIG. 2</strong> is a flowchart of cost matrix generation based on dynamic learning-rate adjustment and lifespan correction processing according to the present invention.</li>
+      <li><strong>FIG. 3</strong> is a graph showing a nonlinear degradation cost curve as the folding count increases and the principle of exception correction (C → D) based on the cost matrix.</li>
+    </ul>
+
+    <!-- 발명 구체화 통합 도면 차트 -->
+    <div class="chart-card full" style="margin-top: 12px;">
+      <div class="chart-title">[Patent application drawings] FIG. 1 (system configuration) and FIG. 3 (folding degradation cost curve and lifespan correction principle)</div>
+      <svg viewBox="0 0 760 280" xmlns="http://www.w3.org/2000/svg">
+        <!-- 좌측: 도 1 시스템 구성도 -->
+        <rect x="10" y="10" width="365" height="260" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2"/>
+        <text x="192" y="30" font-size="10.5" text-anchor="middle" fill="#0f172a">[FIG. 1] Block diagram of the foldable device lifespan prediction system</text>
+
+        <!-- 단말부 -->
+        <rect x="25" y="45" width="145" height="145" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.3"/>
+        <text x="97" y="63" font-size="9.5" text-anchor="middle" fill="#1e40af">Foldable terminal (100)</text>
+        <rect x="35" y="72" width="125" height="22" rx="3" fill="#ffffff" stroke="#93c5fd"/>
+        <text x="97" y="86" font-size="8.5" text-anchor="middle" fill="#1e293b">Hall sensor / IMU sensor (110)</text>
+        <rect x="35" y="100" width="125" height="22" rx="3" fill="#ffffff" stroke="#93c5fd"/>
+        <text x="97" y="114" font-size="8.5" text-anchor="middle" fill="#1e293b">Temperature / panel diagnostic circuit (120)</text>
+        <rect x="35" y="128" width="125" height="22" rx="3" fill="#ffffff" stroke="#93c5fd"/>
+        <text x="97" y="142" font-size="8.5" text-anchor="middle" fill="#1e293b">Preprocessing and standardization module (130)</text>
+        <rect x="35" y="156" width="125" height="24" rx="3" fill="#dbeafe" stroke="#2563eb"/>
+        <text x="97" y="171" font-size="8.5" text-anchor="middle" fill="#1e3a8a">Lifespan alert UI output unit (140)</text>
+
+        <!-- 화살표 단말 <-> 서버 -->
+        <line x1="170" y1="115" x2="205" y2="115" stroke="#334155" stroke-width="1.5"/>
+        <polygon points="205,112 211,115 205,118" fill="#334155"/>
+        <line x1="211" y1="168" x2="176" y2="168" stroke="#2563eb" stroke-width="1.5"/>
+        <polygon points="176,165 170,168 176,171" fill="#2563eb"/>
+
+        <!-- 예측 서버부 -->
+        <rect x="212" y="45" width="150" height="210" rx="6" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.3"/>
+        <text x="287" y="63" font-size="9.5" text-anchor="middle" fill="#166534">Lifespan prediction server (200)</text>
+        <rect x="222" y="74" width="130" height="32" rx="3" fill="#ffffff" stroke="#86efac"/>
+        <text x="287" y="88" font-size="8.2" text-anchor="middle" fill="#1e293b">Dynamic learning-rate search and scheduling</text>
+        <text x="287" y="100" font-size="8" text-anchor="middle" fill="#475569">(loss-reduction-based GD, 210)</text>
+
+        <rect x="222" y="114" width="130" height="32" rx="3" fill="#ffffff" stroke="#86efac"/>
+        <text x="287" y="128" font-size="8.2" text-anchor="middle" fill="#1e293b">Folding degradation cost matrix</text>
+        <text x="287" y="140" font-size="8" text-anchor="middle" fill="#475569">Generation and storage DB (220)</text>
+
+        <rect x="222" y="154" width="130" height="36" rx="3" fill="#dcfce7" stroke="#16a34a"/>
+        <text x="287" y="169" font-size="8.2" text-anchor="middle" fill="#14532d">Remaining lifespan calculation and</text>
+        <text x="287" y="182" font-size="8.2" text-anchor="middle" fill="#14532d">cycle exception correction unit (230)</text>
+
+        <rect x="222" y="198" width="130" height="44" rx="3" fill="#ffffff" stroke="#cbd5e1"/>
+        <text x="287" y="213" font-size="8" text-anchor="middle" fill="#334155">Cost function model:</text>
+        <text x="287" y="227" font-size="8.5" text-anchor="middle" fill="#0f172a">Cost(x) = w(r·x + i)</text>
+        <text x="287" y="238" font-size="7.5" text-anchor="middle" fill="#64748b">x: folding cycle, r: degradation indicator, i: initial deviation</text>
+
+        <!-- 우측: 도 3 열화 비용 곡선 및 보정 그래프 -->
+        <rect x="385" y="10" width="365" height="260" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2"/>
+        <text x="567" y="30" font-size="10.5" text-anchor="middle" fill="#0f172a">[FIG. 3] Degradation cost curve by folding count and exception correction</text>
+
+        <!-- 축 -->
+        <line x1="425" y1="225" x2="725" y2="225" stroke="#475569" stroke-width="1.4"/>
+        <line x1="425" y1="225" x2="425" y2="50" stroke="#475569" stroke-width="1.4"/>
+        <text x="580" y="246" font-size="9" text-anchor="middle" fill="#334155">Cumulative folding count (unit: 10k folds)</text>
+        <text x="403" y="140" font-size="9" text-anchor="middle" transform="rotate(-90 403 140)" fill="#334155">Degradation cost Cost(x)</text>
+
+        <!-- 눈금 -->
+        <text x="495" y="236" font-size="8" text-anchor="middle" fill="#64748b">200k (warranty)</text>
+        <text x="565" y="236" font-size="8" text-anchor="middle" fill="#64748b">250k</text>
+        <text x="635" y="236" font-size="8" text-anchor="middle" fill="#64748b">300k</text>
+        <text x="700" y="236" font-size="8" text-anchor="middle" fill="#64748b">350k (limit)</text>
+
+        <!-- 보증구간 수직선 -->
+        <line x1="495" y1="225" x2="495" y2="65" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3,3"/>
+
+        <!-- 허용 비용 밴드 (음영) -->
+        <path d="M 425 212 L 495 208 Q 600 185 695 62 L 712 75 Q 615 205 495 216 L 425 218 Z" fill="#dbeafe" opacity="0.75"/>
+        <!-- 학습된 평균 열화 곡선 -->
+        <path d="M 425 215 L 495 212 Q 608 195 704 68" fill="none" stroke="#1d4ed8" stroke-width="2.2"/>
+        <text x="645" y="62" font-size="8.5" fill="#1e40af">Learned average cost curve</text>
+
+        <!-- 정상 점 B -->
+        <circle cx="565" cy="186" r="4" fill="#16a34a"/>
+        <text x="568" y="200" font-size="8.5" fill="#15803d">B (normal range)</text>
+
+        <!-- 예외 이상치 점 C -> D 보정 -->
+        <circle cx="565" cy="128" r="4.5" fill="#dc2626"/>
+        <text x="556" y="121" font-size="8.5" text-anchor="end" fill="#b91c1c">C (rapid degradation detected)</text>
+        <line x1="570" y1="128" x2="646" y2="128" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="3,2"/>
+        <polygon points="646,125 652,128 646,131" fill="#dc2626"/>
+        <circle cx="655" cy="128" r="4.5" fill="#f59e0b" stroke="#b45309"/>
+        <text x="662" y="132" font-size="8.5" fill="#b45309">D (corrected cycle: 310k)</text>
+      </svg>
+    </div>
+  </div>
+
+  <div class="spec-item">
+    <div class="spec-label">Claims</div>
+    <div class="claim-box">
+      <p><strong>[Claim 1] (Independent claim - apparatus)</strong><br>
+      An apparatus for predicting the remaining lifespan of a foldable device, comprising:<br>
+      a sensor data collection unit that receives cumulative folding cycles and physical degradation characteristic data from a Hall sensor that detects hinge opening and closing of the foldable device, an inertial measurement unit (IMU) that detects folding angular velocity and impact, a temperature sensor, and a display panel diagnostic circuit;<br>
+      a preprocessing unit that standardizes the collected multidimensional physical degradation characteristic data to normalize scale and merges redundant features whose inter-feature correlation coefficient is at or above a preset threshold, thereby preventing distortion of the cost surface;<br>
+      an adaptive learning unit that searches a base learning rate by comparing, for each of multiple batches generated from accelerated lifespan test data of sample foldable devices, the mean squared error (MSE) loss reduction ratio before and after a weight update, dynamically schedules the learning rate to decrease for each epoch based on the average loss reduction ratio per epoch, and generates, by gradient descent, a folding degradation cost matrix that includes the allowable cost range for each cycle; and<br>
+      a lifespan calculation and correction unit that, when the current degradation cost calculated from the cumulative folding cycles and sensor measurements of the target foldable device falls within the cost range for the corresponding cycle in the folding degradation cost matrix, calculates the remaining lifespan based on the remaining limit folding cycles, and when it falls outside the cost range, sets the nearest cycle in the folding degradation cost matrix that includes the current degradation cost as a corrected cycle and recalculates the remaining lifespan.</p>
+    </div>
+
+    <div class="claim-box">
+      <p><strong>[Claim 2] (Dependent claim - specifying the cost function)</strong><br>
+      The apparatus of claim 1,<br>
+      wherein the adaptive learning unit calculates the minimum and maximum cost for each cycle using the degradation cost function <em>Cost(x) = w · (r·x + i)</em>, which reflects a model-specific mechanical design weight (w) of the foldable device, cumulative folding cycles (x), a micro-degradation indicator of the hinge and panel detected in the immediately preceding interval (r), and an initial process deviation at shipment (i).</p>
+    </div>
+
+    <div class="claim-box">
+      <p><strong>[Claim 3] (Dependent claim - learning-rate search and scheduling control)</strong><br>
+      The apparatus of claim 1,<br>
+      wherein, during the initial batch learning process, the adaptive learning unit increases the learning rate by a fixed ratio when the loss reduction ratio of the current batch decreases compared with the previous batch, and when it increases, confirms the immediately preceding learning rate as the base learning rate; and then, in the per-epoch learning process, decays the learning rate by a fixed ratio when the average loss reduction ratio of the current epoch increases compared with the previous epoch, thereby preventing divergence of the lifespan prediction model.</p>
+    </div>
+
+    <div class="claim-box">
+      <p><strong>[Claim 4] (Dependent claim: connection to the device UI and exception alerts)</strong><br>
+      In claim 1,<br>
+      wherein, when the current degradation cost exceeds the maximum cost of the cost matrix and the correction count is raised, the lifetime calculation and correction unit transmits a control signal so that the corrected remaining folding count and a hinge/panel inspection recommendation message are displayed on the display screen of the foldable device. A remaining-lifetime prediction apparatus for a foldable device.</p>
+    </div>
+  </div>
+
+  <div class="spec-item">
+    <div class="spec-label">Prior-art comparison table</div>
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 16%;">Comparison item</th>
+          <th style="width: 28%;">Prior art 1<br>(10-2020-0054363)</th>
+          <th style="width: 28%;">Prior art 2<br>(10-2022-0019052)</th>
+          <th style="width: 28%;">Present invention (draft)<br>Foldable lifetime-prediction apparatus</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th>Target application and hardware</th>
+          <td>General-purpose artificial-neural-network training computing device</td>
+          <td>NAND flash memory (SSD)-based storage device</td>
+          <td>Foldable smartphone with Hall sensor, IMU, temperature sensor, and panel diagnostic circuit</td>
+        </tr>
+        <tr>
+          <th>Input features and preprocessing</th>
+          <td>General training-set batch data (no separate physical sensor preprocessing)</td>
+          <td>Single cumulative write count (DWPD) and number of bad blocks</td>
+          <td>Standardization and multicollinearity removal of multidimensional physical sensor values (folding count, angular velocity, temperature, panel resistance)</td>
+        </tr>
+        <tr>
+          <th>Gradient-descent learning-rate control</th>
+          <td>Basic learning-rate search based on batch loss-reduction ratio + automatic per-generation scheduling</td>
+          <td>Fixed gradient-descent model slope applied (no dynamic learning-rate adjustment)</td>
+          <td>Dynamic learning-rate search and scheduling based on batch loss-reduction ratio, coupled to the degradation cost model</td>
+        </tr>
+        <tr>
+          <th>Lifetime calculation and exception correction</th>
+          <td>No lifetime prediction function (limited to model training optimization)</td>
+          <td>Remaining DWPD calculation from a cost matrix and correction of the count when the range is exceeded</td>
+          <td>Remaining folding count calculated from a folding degradation cost matrix + replacement of the correction count on rapid degradation and UI warning output</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="guide-note">
+    <strong>※ Final checklist before submitting the assignment:</strong>
+    1) Open this HTML file in a browser and use print preview (Ctrl+P) to check that parts 1 and 2 fit within 3 pages.
+    2) In line with the assignment rule ("AI may be used only for literature research and idea generation; write sentences, tables, and figures yourself"), revise the detailed wording of the part 2 answers and part 3 claims once more in your own voice before submitting.
+  </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "w15_assignment2_proposal.html", "en": "w15_assignment2_proposal.en.html", "zh": "w15_assignment2_proposal.zh.html", "ja": "w15_assignment2_proposal.ja.html", "uz": "w15_assignment2_proposal.uz.html", "ru": "w15_assignment2_proposal.ru.html", "vi": "w15_assignment2_proposal.vi.html"}, "cur": "uz", "auto": true, "key": "gradient_descent_zero_lab_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>15-hafta yakuniy 2-loyiha — patent orqali gradiyent tushish (buklanuvchi smartfon bukilish umrini bashorat qilish tizimi)</title>
+<style>
+  @page {
+    size: A4;
+    margin: 15mm 15mm 15mm 15mm;
+  }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  body {
+    font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+    line-height: 1.55;
+    color: #1e293b;
+    background-color: #f8fafc;
+    padding: 20px;
+    font-size: 10.5pt;
+  }
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    background: #ffffff;
+    padding: 36px 44px;
+    border-radius: 10px;
+    box-shadow: 0 4px 20px rgba(15, 23, 42, 0.08);
+  }
+  header {
+    border-bottom: 3px solid #1e3a8a;
+    padding-bottom: 16px;
+    margin-bottom: 24px;
+  }
+  .badge {
+    display: inline-block;
+    background: #dbeafe;
+    color: #1e40af;
+    font-size: 9pt;
+    padding: 3px 10px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+  h1 {
+    font-size: 18pt;
+    color: #0f172a;
+    margin-bottom: 6px;
+    letter-spacing: -0.5px;
+  }
+  .meta-info {
+    font-size: 9.5pt;
+    color: #475569;
+  }
+  h2 {
+    font-size: 13.5pt;
+    color: #1e3a8a;
+    border-left: 4px solid #2563eb;
+    padding-left: 10px;
+    margin: 26px 0 12px 0;
+    background: #eff6ff;
+    padding-top: 6px;
+    padding-bottom: 6px;
+  }
+  h3 {
+    font-size: 11.5pt;
+    color: #0f172a;
+    margin: 18px 0 8px 0;
+    border-bottom: 1px solid #e2e8f0;
+    padding-bottom: 4px;
+  }
+  p {
+    margin-bottom: 10px;
+    text-align: justify;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0 18px 0;
+    font-size: 9.5pt;
+  }
+  th, td {
+    border: 1px solid #cbd5e1;
+    padding: 8px 10px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background-color: #f1f5f9;
+    color: #0f172a;
+    width: 18%;
+  }
+  .chart-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin: 16px 0;
+  }
+  .chart-card {
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 14px;
+    background: #ffffff;
+    text-align: center;
+  }
+  .chart-card.full {
+    grid-column: 1 / -1;
+  }
+  .chart-title {
+    font-size: 10pt;
+    color: #1e3a8a;
+    margin-bottom: 8px;
+  }
+  .chart-caption {
+    font-size: 8.5pt;
+    color: #64748b;
+    margin-top: 6px;
+  }
+  .qa-box {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    padding: 12px 15px;
+    margin-bottom: 12px;
+  }
+  .qa-q {
+    color: #0f172a;
+    margin-bottom: 6px;
+    font-size: 10pt;
+  }
+  .qa-a {
+    color: #334155;
+    font-size: 9.8pt;
+  }
+  .guide-note {
+    background: #fefce8;
+    border-left: 3px solid #eab308;
+    padding: 6px 10px;
+    font-size: 8.8pt;
+    color: #713f12;
+    margin-top: 6px;
+  }
+  .page-break {
+    page-break-before: always;
+    margin-top: 36px;
+    border-top: 2px dashed #cbd5e1;
+    padding-top: 24px;
+  }
+  .spec-item {
+    margin-bottom: 14px;
+  }
+  .spec-label {
+    display: inline-block;
+    background: #1e293b;
+    color: #ffffff;
+    font-size: 9.5pt;
+    padding: 2px 10px;
+    border-radius: 4px;
+    margin-bottom: 6px;
+  }
+  .claim-box {
+    border: 1px solid #cbd5e1;
+    background: #f8fafc;
+    padding: 14px;
+    border-radius: 6px;
+    margin-bottom: 10px;
+  }
+  ul, ol {
+    margin-left: 20px;
+    margin-bottom: 10px;
+  }
+  li {
+    margin-bottom: 4px;
+  }
+  svg {
+    max-width: 100%;
+    height: auto;
+  }
+  @media print {
+    body {
+      background: #ffffff;
+      padding: 0;
+    }
+    .container {
+      box-shadow: none;
+      padding: 0;
+      max-width: 100%;
+    }
+    .page-break {
+      border-top: none;
+      margin-top: 0;
+      padding-top: 0;
+    }
+  }
+</style>
+<link rel="alternate" hreflang="ko" href="w15_assignment2_proposal.html"><link rel="alternate" hreflang="en" href="w15_assignment2_proposal.en.html"><link rel="alternate" hreflang="zh-CN" href="w15_assignment2_proposal.zh.html"><link rel="alternate" hreflang="ja" href="w15_assignment2_proposal.ja.html"><link rel="alternate" hreflang="uz" href="w15_assignment2_proposal.uz.html"><link rel="alternate" hreflang="ru" href="w15_assignment2_proposal.ru.html"><link rel="alternate" hreflang="vi" href="w15_assignment2_proposal.vi.html"><link rel="alternate" hreflang="x-default" href="w15_assignment2_proposal.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+
+<div class="container">
+
+  <header>
+    <span class="badge">Mashinaviy o'qitish loyihalari instituti · 15-hafta yakuniy 2-loyiha (taklif)</span>
+    <h1>Patent orqali gradiyent tushish: buklanuvchi smartfon menteşesi va displeyining qolgan umrini bashorat qilish tizimi</h1>
+    <div class="meta-info">
+      Topshiriq shakli: 2-loyiha (1-qism oldingi patent tahlili + 2-qism xarajat sirti va o'rganish tezligi tahlili + 3-qism patent ariza qoralamasi va chizma/jadvallar)
+    </div>
+  </header>
+
+  <!-- ==================== 1부 ==================== -->
+  <h2>1-qism. Tegishli oldingi patentlar tahlili (2 betgacha)</h2>
+  <p>Ushbu taklif gradiyent tushishning o'rganish tezligini optimallash algoritmini ko'rib chiqqan oldingi 1-patent (10-2610185) va gradiyent tushishga asoslangan nosozlik xarajat modeli bilan xotira umrini bashorat qilgan oldingi 2-patent (10-2689776) ni tahlil qiladi, ularni birlashtirib va rivojlantirib, buklanuvchi smartfon Flip qurilmasining jismoniy bukilish umrini bashorat qilish texnologiyasiga kengaytiradi.</p>
+
+  <h3>1. Oldingi 1-patent: partiyali gradiyent tushish o'rganish tezligini sozlash qurilmasi va usuli</h3>
+  <table>
+    <tr>
+      <th>Asosiy ma'lumot</th>
+      <td>
+        • Ariza raqami: 10-2020-0054363 (ro'yxat raqami: 10-2610185)<br>
+        • Ariza beruvchi: Hana Financial TI kompaniyasi<br>
+        • Ixtiro nomi: Partiyali gradiyent tushish o'rganish tezligini sozlash qurilmasi va usuli<br>
+        • Ariza sanasi / ro'yxatdan o'tish holati: 2020-yil 7-may / ro'yxatdan o'tgan (2023-yil 30-noyabr)
+      </td>
+    </tr>
+    <tr>
+      <th>Hal qilinadigan muammo</th>
+      <td>An'anaviy sun'iy neyron tarmoqni o'qitishda o'rganish tezligi (Learning Rate) ni belgilash va rejalashtirish inson sezgisiga tayangan yoki boshidan oxirigacha takroriy o'qitish orqali giperparametr qidirishni talab qilgan, bu esa katta vaqt va hisoblash resurslarini sarflagan.</td>
+    </tr>
+    <tr>
+      <th>Yechim vositasi<br>(1-bandning qisqacha mazmuni)</th>
+      <td>Bir necha partiyaning har biri uchun vazn yangilanishidan oldingi va keyingi yo'qotish kamayish nisbatini hisoblaydi; kamayish nisbati pasaysa o'rganish tezligini oshiradi, oshsa oldingi o'rganish tezligini asosiy tezlik sifatida tanlaydigan o'rganish tezligi qidiruv qismi va tanlangan asosiy tezlik bilan boshlab, har bir davr (epoch) dagi yo'qotish kamayish nisbatining o'rtacha qiymati o'zgarishiga qarab o'rganish tezligini avtomatik sozlaydigan rejalashtirish qismidan iborat.</td>
+    </tr>
+    <tr>
+      <th>Samara</th>
+      <td>Bitta o'qitish jarayoni ichida eng yaxshi asosiy o'rganish tezligini qidirish va davrma-davr dinamik rejalashtirishni bir vaqtda bajaradi, bu o'rganish tezligi qidiruv vaqtini keskin qisqartiradi va modelning yaqinlashish barqarorligi va bashorat aniqligini oshiradi.</td>
+    </tr>
+    <tr>
+      <th>1-loyiha bilan bog'liqlik</th>
+      <td>1-loyihada tajriba qilingan o'rganish tezligi (η), partiya hajmi (B), davr (Epoch) va xarajat funksiyasi (MSE) kamayish tendensiyasini asosiy boshqaruv o'zgaruvchilari sifatida ishlatamiz. Xususan, partiya darajasidagi yo'qotish kamayish nisbatini solishtirish juda katta o'rganish tezligidan kelib chiqadigan tarqalishni oldini oladi, davr darajasidagi rejalashtirish esa optimal nuqta yaqinida aniq yaqinlashishni ta'minlaydi.</td>
+    </tr>
+  </table>
+
+  <h3>2. Oldingi 2-patent: gradiyent tushish yordamida flesh xotiraga asoslangan saqlash qurilmasining umrini bashorat qilish usuli va tizimi</h3>
+  <table>
+    <tr>
+      <th>Asosiy ma'lumot</th>
+      <td>
+        • Ariza raqami: 10-2022-0019052 (ro'yxat raqami: 10-2689776)<br>
+        • Ariza beruvchi: Baekseok universiteti sanoat-hamkorlik fondi<br>
+        • Ixtiro nomi: Gradiyent tushish yordamida flesh xotiraga asoslangan saqlash qurilmasining umrini bashorat qilish usuli va tizimi<br>
+        • Ariza sanasi / ro'yxatdan o'tish holati: 2022-yil 14-fevral / ro'yxatdan o'tgan (2024-yil 25-iyul)
+      </td>
+    </tr>
+    <tr>
+      <th>Hal qilinadigan muammo</th>
+      <td>Mavjud SSD umr bashorati faqat ishlab chiqaruvchining belgilangan maksimal yozish kafolati soni (DWPD) yoki qolgan zaxira blok ulushiga tayanadi, shuning uchun kafolat muddatidan keyin eksponensial o'sadigan haqiqiy nosozlik tendensiyasi va foydalanish usullariga xos istisnolarni aks ettirmaydi va qolgan umrni aniq hisoblash qiyin edi.</td>
+    </tr>
+    <tr>
+      <th>Yechim vositasi<br>(1-bandning qisqacha mazmuni)</th>
+      <td>Ko'p sonli namuna xotiralarni sinab, har bir qayta ishlash aylanishi bo'yicha nosozliklar soni va eng kam–eng ko'p xarajat oralig'ini o'z ichiga olgan xarajat matritsasini tuzadi, haqiqiy maqsad xotiraning jami qayta ishlash aylanishi va nosozliklar soni bilan hisoblangan xarajatni xarajat matritsasi bilan solishtirib, qolgan aylanish yoki bo'sh zaxira blok ulushi bo'yicha umrni bashorat qiladi, xarajat oralig'idan chiqsa esa aylanish va xarajatni takroriy tuzatadi.</td>
+    </tr>
+    <tr>
+      <th>Samara</th>
+      <td>Belgilangan chegara usuliga nisbatan kafolat soni o'tgandan keyin ham haqiqiy jismoniy eskirish holatiga asoslangan qo'shimcha foydalanish imkoniyatini (simulyatsiya bo'yicha taxminan 13% qo'shimcha foydalanish) aniq bashorat qiladi va keskin nosozlik o'sishi istisno holatlarida ham dinamik tuzatish orqali bashorat ishonchliligini oshiradi.</td>
+    </tr>
+    <tr>
+      <th>1-loyiha bilan bog'liqlik</th>
+      <td>Baliq uzunligi·balandligi·qalinligi xususiyatlaridan og'irlikni (weight_g) bashorat qilgani kabi, bu yerda jami qayta ishlash aylanishi (x), oraliq nosozliklar (r) va boshlang'ich nosozliklar (i) kabi jismoniy o'lchov xususiyatlari kiritilib, Cost(x) = w(r·x + i) xarajat funksiyasi bilan eskirish qiyaligi modellashtiriladi, bu esa 1-loyihadagi chiziqli regressiya va xarajat funksiyasi tushunchalariga yaqin.</td>
+    </tr>
+  </table>
+
+  <!-- ==================== 2부 ==================== -->
+  <h2>2-qism. Berilgan 1–3-rasmlarni talqin qilish va diagrammalar tahlili (1 betgacha)</h2>
+
+  <div class="chart-grid">
+    <!-- 그림 1 시각화 -->
+    <div class="chart-card">
+      <div class="chart-title">[Vizual tahlil 1] Standartlashtirilgan model uchun 3 o'lchamli xarajat sirti tushunchaviy chizmasi (1-rasmga mos)</div>
+      <svg viewBox="0 0 360 210" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="bowlGrad" cx="50%" cy="55%" r="50%">
+            <stop offset="0%" stop-color="#2563eb" stop-opacity="0.25"/>
+            <stop offset="60%" stop-color="#60a5fa" stop-opacity="0.12"/>
+            <stop offset="100%" stop-color="#dbeafe" stop-opacity="0.05"/>
+          </radialGradient>
+        </defs>
+        <!-- 좌표축 -->
+        <line x1="40" y1="175" x2="320" y2="175" stroke="#94a3b8" stroke-width="1.2"/>
+        <line x1="60" y1="190" x2="60" y2="20" stroke="#94a3b8" stroke-width="1.2"/>
+        <text x="305" y="190" font-size="10" fill="#475569">w1 (Length3)</text>
+        <text x="20" y="25" font-size="10" fill="#475569">MSE</text>
+        <!-- 볼록 그릇 형태 곡면 -->
+        <path d="M 75 40 Q 190 245 305 40" fill="url(#bowlGrad)" stroke="#1d4ed8" stroke-width="2"/>
+        <ellipse cx="190" cy="40" rx="115" ry="18" fill="none" stroke="#93c5fd" stroke-width="1.2" stroke-dasharray="3,3"/>
+        <ellipse cx="190" cy="95" rx="75" ry="12" fill="none" stroke="#60a5fa" stroke-width="1.2"/>
+        <!-- 경사하강 경로 -->
+        <circle cx="95" cy="72" r="4" fill="#ef4444"/>
+        <text x="72" y="65" font-size="9" fill="#b91c1c">Boshlang'ich nuqta (0,0)</text>
+        <path d="M 95 72 L 122 108 L 152 131 L 176 140 L 190 142" fill="none" stroke="#ef4444" stroke-width="2" stroke-dasharray="4,2"/>
+        <circle cx="122" cy="108" r="3" fill="#ef4444"/>
+        <circle cx="152" cy="131" r="3" fill="#ef4444"/>
+        <circle cx="176" cy="140" r="3" fill="#ef4444"/>
+        <!-- 전역 최적점 -->
+        <polygon points="190,134 193,140 199,141 194,145 196,151 190,148 184,151 186,145 181,141 187,140" fill="#f59e0b" stroke="#b45309" stroke-width="0.8"/>
+        <text x="155" y="165" font-size="9.5" fill="#0f172a">Global optimal nuqta (gradiyent = 0)</text>
+      </svg>
+      <div class="chart-caption">Pastga qavariq (Convex) yagona eng past nuqta tuzilishi va gradiyent tushish yo'li</div>
+    </div>
+
+    <!-- 그림 2 시각화 -->
+    <div class="chart-card">
+      <div class="chart-title">[Vizual tahlil 2] Oldindan ishlov berish va korrelyatsiyaga ko'ra kontur solishtirish (2-rasmga mos)</div>
+      <svg viewBox="0 0 360 210" xmlns="http://www.w3.org/2000/svg">
+        <!-- Case A -->
+        <rect x="8" y="12" width="108" height="175" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+        <text x="62" y="28" font-size="9.5" text-anchor="middle" fill="#1e3a8a">A. Standartlashtirishgacha</text>
+        <ellipse cx="62" cy="105" rx="14" ry="58" fill="none" stroke="#64748b" stroke-width="1.2"/>
+        <ellipse cx="62" cy="105" rx="7" ry="30" fill="none" stroke="#64748b" stroke-width="1.2"/>
+        <polyline points="48,60 75,78 50,95 72,110 62,105" fill="none" stroke="#ef4444" stroke-width="1.5"/>
+        <text x="62" y="178" font-size="8.5" text-anchor="middle" fill="#475569">η=0,00354 (tebranish)</text>
+
+        <!-- Case B -->
+        <rect x="126" y="12" width="108" height="175" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+        <text x="180" y="28" font-size="9.5" text-anchor="middle" fill="#1e3a8a">B. Standartlashtirishdan keyin</text>
+        <circle cx="180" cy="105" r="44" fill="none" stroke="#2563eb" stroke-width="1.2"/>
+        <circle cx="180" cy="105" r="24" fill="none" stroke="#2563eb" stroke-width="1.2"/>
+        <line x1="145" y1="70" x2="180" y2="105" stroke="#16a34a" stroke-width="2"/>
+        <circle cx="180" cy="105" r="3.5" fill="#f59e0b"/>
+        <text x="180" y="178" font-size="8.5" text-anchor="middle" fill="#475569">η=0,264 (to'g'ri chiziq bo'ylab yaqinlashish)</text>
+
+        <!-- Case C -->
+        <rect x="244" y="12" width="108" height="175" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+        <text x="298" y="28" font-size="9.5" text-anchor="middle" fill="#1e3a8a">C. r=0,99 (tor vodiy)</text>
+        <ellipse cx="298" cy="105" rx="46" ry="12" transform="rotate(-40 298 105)" fill="none" stroke="#9333ea" stroke-width="1.2"/>
+        <ellipse cx="298" cy="105" rx="28" ry="6" transform="rotate(-40 298 105)" fill="none" stroke="#9333ea" stroke-width="1.2"/>
+        <polyline points="268,78 278,96 286,102" fill="none" stroke="#ef4444" stroke-width="1.8"/>
+        <text x="298" y="178" font-size="8.5" text-anchor="middle" fill="#475569">100 epoxada yetib bormadi</text>
+      </svg>
+      <div class="chart-caption">O'lchov farqi (A), standartlashtirilgan muvozanat (B) va ko'p kollinearlik vodiysi (C) ga ko'ra yaqinlashish yo'llari farqi</div>
+    </div>
+
+    <!-- 그림 3 시각화 -->
+    <div class="chart-card full">
+      <div class="chart-title">[Vizual tahlil 3] O'rganish tezligi (η) kattaligiga ko'ra o'rganish egri chizig'i solishtirish (3-rasmga mos)</div>
+      <svg viewBox="0 0 720 190" xmlns="http://www.w3.org/2000/svg">
+        <line x1="60" y1="155" x2="680" y2="155" stroke="#64748b" stroke-width="1.5"/>
+        <line x1="60" y1="155" x2="60" y2="20" stroke="#64748b" stroke-width="1.5"/>
+        <text x="370" y="182" font-size="10" text-anchor="middle" fill="#334155">x o'qi: epoxa (Epoch, 0 ~ 200)</text>
+        <text x="22" y="90" font-size="10" text-anchor="middle" transform="rotate(-90 22 90)" fill="#334155">O'quv MSE (logarifmik shkala)</text>
+
+        <!-- 기준선 -->
+        <line x1="60" y1="125" x2="680" y2="125" stroke="#0f172a" stroke-width="1.2" stroke-dasharray="5,4"/>
+        <text x="675" y="119" font-size="9" text-anchor="end" fill="#0f172a">LinearRegression bo'yicha optimal MSE</text>
+
+        <!-- η = 0.5 발산 -->
+        <path d="M 60 95 Q 110 70 155 22" fill="none" stroke="#dc2626" stroke-width="2.2"/>
+        <text x="162" y="30" font-size="9.5" fill="#dc2626">η = 0,5 (tarqalish: qadam katta, sirt qarshi tomoniga ko'tarilish)</text>
+
+        <!-- η = 0.1 빠른 수렴 -->
+        <path d="M 60 95 Q 110 124 220 125 L 680 125" fill="none" stroke="#16a34a" stroke-width="2.2"/>
+        <text x="235" y="138" font-size="9.5" fill="#16a34a">η = 0,1 (mos o'rganish tezligi: tez yaqinlashish)</text>
+
+        <!-- η = 0.01 중간 수렴 -->
+        <path d="M 60 95 Q 240 122 520 125 L 680 125" fill="none" stroke="#2563eb" stroke-width="2"/>
+        <text x="480" y="112" font-size="9.5" fill="#2563eb">η = 0.01</text>
+
+        <!-- η = 0.001 느린 하강 -->
+        <path d="M 60 95 Q 350 103 680 112" fill="none" stroke="#d97706" stroke-width="2.2"/>
+        <text x="675" y="103" font-size="9.5" text-anchor="end" fill="#d97706">η = 0,001 (200 epoxadan keyin ham pasayish davom etmoqda)</text>
+      </svg>
+      <div class="chart-caption">Doimiy o'rganish tezligi ishlatilganda juda katta (0,5) tarqalish xavfi va juda kichik (0,001) yaqinlashish kechikishi</div>
+    </div>
+  </div>
+
+  <div class="qa-box">
+    <div class="qa-q">Savol 1. 1-rasmda optimal nuqta sirtning qayerida va u nuqtada gradiyent qancha? Gradiyent tushish yetib kelgan nuqta va optimal nuqta bir xilmi?</div>
+    <div class="qa-a">
+      Chiziqli regressiyaning xarajat funksiyasi (MSE) vaznga nisbatan kvadratik funksiya bo'lib, pastga qavariq (Convex) idish shaklidadir, shuning uchun optimal nuqta xarajat sirtining eng past tubi (global minimum) da joylashadi. Bu nuqtada urinma tekislik gorizontal bo'ladi, shuning uchun barcha vazn yo'nalishlari bo'yicha xususiy hosila gradiyenti 0 ga teng bo'ladi. 1-rasmda (0, 0) dan boshlangan gradiyent tushish yo'li yaqinlashgan nuqta va yulduzcha bilan belgilangan LinearRegression analitik optimal nuqtasi amalda mos keladi, bu esa to'g'ri o'rganish tezligi va yetarli epoxa bilan global optimal yechimga erishilganini ko'rsatadi.
+    </div>
+  </div>
+
+  <div class="qa-box">
+    <div class="qa-q">Savol 2. 2-rasmning A va B qismlari bir xil ikki xususiyat (Length3, Height) ga tegishli, lekin tarqalmaydigan o'rganish tezligi standartlashtirishgacha 0,00354, standartlashtirishdan keyin 0,264 — taxminan 75 marta farq qiladi. Kontur shakli bilan bog'lab, sababini tushuntiring.</div>
+    <div class="qa-a">
+      Standartlashtirishgacha (A) Length3 va Height ning fizik birlik o'lchamlari va tarqalish farqi tufayli bir o'q yo'nalishidagi egrilik juda tik, boshqasi esa yassi bo'lgan tor va cho'zilgan elliptik kontur hosil bo'ladi. Bunday relyefda tik o'q yo'nalishida gradiyent haddan tashqari katta hisoblanadi, shuning uchun o'rganish tezligini ozgina oshirsangiz ham qarshi devorga otilib tarqaladi va ruxsat etilgan eng katta o'rganish tezligi 0,00354 bilan cheklanadi. Standartlashtirishdan keyin (B) esa ikki xususiyatning o'lchami o'rtacha 0 va standart og'ish 1 ga tenglashadi, kontur deyarli doira shakliga o'tadi va barcha yo'nalishlardagi egrilik yumshaydi, shuning uchun 75 marta katta 0,264 o'rganish tezligi bilan ham tarqalmasdan markaz tomon to'g'ri chiziq bo'ylab tez yaqinlashish mumkin bo'ladi.
+    </div>
+  </div>
+
+  <div class="qa-box">
+    <div class="qa-q">Savol 3. 2-rasmning C qismida 100 epoxadan keyin ham optimal nuqtaga yetib bormadi. Ikki xususiyat (Length1, Length3) ning korrelyatsiya koeffitsienti 0,99 va tubining shaklini bog'lab tushuntiring.</div>
+    <div class="qa-a">
+      Korrelyatsiya koeffitsienti 0,99 ga yetgan Length1 va Length3 deyarli bir xil ma'lumotni takroran o'z ichiga oladi va kuchli ko'p kollinearlikni keltirib chiqaradi; natijada xarajat sirtining tubi bir yo'nalishda uzun, tor va tekis vodiy (chuqurlik) shaklini oladi. Gradiyent tushish dastlabki bosqichda vodiyning tik yon devorlarida tez pastga tushadi va o'rtadagi chiziqqa yetadi, ammo tubga yetgandan keyin optimal nuqta yo'nalishidagi qiyalik juda yassi bo'lib, gradiyent kattaligi 0 ga yaqinlashadi. Natijada vazn yangilanish qadami keskin kamayadi va 100 epoxadan keyin ham vodiyning uzun tubi bo'ylab optimal nuqtaga yetib bormay turib qoladi.
+    </div>
+  </div>
+
+  <div class="qa-box">
+    <div class="qa-q">Savol 4. 3-rasmda o'rganish tezligi 0,5 nega tarqaldi va 0,001 nega 200 epoxadan keyin ham hali pasayish davom etmoqda? Bu rasmning x o'qi nima?</div>
+    <div class="qa-a">
+      Bu rasmning x o'qi barcha o'quv ma'lumotlarini bir marta to'liq ishlatib vaznlarni yangilash soni — epoxa (Epoch) ni bildiradi. O'rganish tezligi 0,5 da bir qadamdagi siljish xarajat sirtining kengligidan juda katta bo'lgani uchun minimumdan o'tib qarama-qarshi tomondagi yuqoriroq nuqtaga sakrash har bir epoxada kuchayadi va yo'qotish cheksizlikka tarqaladi. Aksincha, o'rganish tezligi 0,001 da qadam juda kichik bo'lgani uchun har bir epoxada MSE ning kamayishi juda sezilmas bo'ladi, shuning uchun 200 epoxa takrorlansa ham global optimal nuqtaga yetmay, hali sekin pasayish jarayonida qoladi.
+    </div>
+  </div>
+
+  <!-- ==================== 3부 ==================== -->
+  <div class="page-break"></div>
+  <h2>3-qism. Patent ariza qoralamasi va ixtironi aniqlash jadvali</h2>
+
+  <div class="spec-item">
+    <div class="spec-label">Ixtiro nomi</div>
+    <p>Dinamik o'rganish tezligini sozlashga asoslangan gradiyent tushish va ko'p sensor ma'lumotlarini tuzatish yordamida buklanuvchi qurilmaning qolgan buklash umrini bashorat qilish qurilmasi va usuli</p>
+  </div>
+
+  <div class="spec-item">
+    <div class="spec-label">Texnika sohasi</div>
+    <p>Ushbu ixtiro buklanuvchi smartfonning mexanik va elektr sensor ma'lumotlarini gradiyent tushishga asoslangan xarajat modeliga qo'llab, menteşe va egiluvchan displeyning qolgan buklash umrini real vaqtda bashorat qiluvchi qurilma holatini tashxislash texnologiyasi sohasiga tegishli.</p>
+  </div>
+
+  <div class="spec-item">
+    <div class="spec-label">Fon texnikasi</div>
+    <p>Ekranini bukish va yozish mumkin bo'lgan Flip va Fold turidagi buklanuvchi smartfonlar keng tarqalgan sari, takroriy buklash (Folding) harakati tufayli menteşe shesternyasining eskirishi va o'ta yupqa mustahkamlangan shisha (UTG) hamda displey panelining charchash to'planishi umrini boshqarish texnologiyasi muhim bo'lib bormoqda.</p>
+    <p>An'anaviy burmali qurilma umr haqidagi ko'rsatma ishlab chiqaruvchi laboratoriyada belgilagan qat'iy kafolatlangan burish soni (masalan, 200 000 aylanish) dan Hall sensori hisoblagan yig'ilgan burish sonini oddiy ayirishga tayanadi; bu past haroratda ochish-yopish, tez burish yoki dastlabki ishlab chiqarish og'ishi natijasida paydo bo'ladigan chiziqli bo'lmagan eskirish tezlanishini hisobga olmaydi.</p>
+    <p>Shu bilan birga, oldingi 1-patent (ariza raqami 10-2020-0054363) partiya darajasidagi yo'qotish kamayish nisbatidan foydalanib o'rganish tezligini avtomatik qidirish va rejalashtirish texnologiyasini ochib bergan, ammo umumiy sun'iy neyron tarmoq o'qitishga cheklangan bo'lib, jismoniy qurilmaning eskirish sensor xususiyatlari bilan bog'lanmagan; oldingi 2-patent (ariza raqami 10-2022-0019052) gradiyent tushishga asoslangan xarajat matritsasi bilan flesh xotira umrini bashorat qilib istisno oraliqlarni tuzatgan, ammo faqat oddiy yozish soni (DWPD) ga asoslangan qat'iy o'rganish modeli bo'lgani uchun, murakkab fizik omillar ta'sir qiladigan buklanuvchi mexanizmdagi ko'p kollinearlik muammosi yoki real vaqtdagi eskirish tezligi o'zgarishiga javob beradigan dinamik o'rganish tezligi nazorati yetarli emas.</p>
+  </div>
+
+  <div class="spec-item">
+    <div class="spec-label">Hal qilinadigan muammo</div>
+    <p>Ushbu ixtiro yuqorida ko'rsatilgan oldingi texnika muammolarini hal qilish uchun ishlab chiqilgan bo'lib, buklanuvchi smartfonga o'rnatilgan bir necha fizik sensorlardan yig'ilgan ko'p o'lchovli buklash xususiyati ma'lumotlarini standartlashtirish orqali oldindan ishlovdan o'tkazadi va xarajat sirtining buzilishi va tarqalishini oldini oladi, partiyaviy yo'qotish kamayish nisbatiga asoslangan dinamik o'rganish tezligi sozlashini birlashtirgan gradiyent tushish orqali foydalanuvchi buklash odati va muhitiga bog'liq chiziqsiz eskirish xarajat matritsasini tuzadi, shu bilan kafolat buklash soni o'tgandan keyingi qolgan umr va keskin eskirish istisno holatlarini aniq bashorat qiluvchi qurilma va usulni taqdim etishni maqsad qiladi.</p>
+  </div>
+
+  <div class="spec-item">
+    <div class="spec-label">Muammoni hal qilish vositalari</div>
+    <p>Yuqoridagi maqsadga erishish uchun ushbu ixtiroga ko'ra buklanuvchi qurilma qolgan umrini bashorat qilish qurilmasi quyidagi apparat va ishlov modullaridan iborat.</p>
+    <ol>
+      <li><strong>Sensor ma'lumotlarini yig'uvchi qism (apparat qatlami):</strong> buklanuvchi terminal menteşe burchagi o'zgarishini sezuvchi Hall sensori, buklash burchak tezligi va zarbani o'lchovchi 6 o'qli inersiya o'lchash sensori (IMU), menteşe atrofidagi haroratni o'lchovchi termistor va displey panelining qarshilik va tok nozik o'zgarishini aniqlovchi panel tashxis sxemasini o'z ichiga oladi.</li>
+      <li><strong>Oldindan ishlov va xususiyat ajratish qismi:</strong> yig'ilgan jami buklash aylanishi (x), aylanishdagi buklash burchak tezligi cho'qqisi, past harorat stress ko'rsatkichi va panelning nozik eskirish ko'rsatkichi (r) standartlashtiriladi (Standardization), shu bilan xususiyatlar o'lchovi farqi tufayli xarajat sirtining egilishi yo'qotiladi, korrelyatsiya koeffitsienti chegara qiymati (masalan, 0,95) dan yuqori bo'lgan takroriy sensor o'zgaruvchilari bosh komponent yoki bitta vakillik o'zgaruvchisi bilan birlashtirilib, vodiy shaklidagi xarajat sirtida turib qolishning oldi olinadi.</li>
+      <li><strong>Moslashuvchan gradiyent tushish o'qitish qismi:</strong> namuna terminallarning tezlashtirilgan umr sinovi ma'lumotlaridan hosil bo'lgan bir necha partiya uchun vazn yangilanishidan oldingi va keyingi yo'qotish kamayish nisbati (MSE kamayish nisbati) solishtiriladi, asosiy o'rganish tezligi avtomatik qidiriladi va har bir davr (Epoch) dagi yo'qotish kamayish nisbatining o'rtacha qiymatiga ko'ra o'rganish tezligi so'nish rejalashtirilgan holda buklash eskirish xarajat funksiyasi <em>Cost(x) = w · (r·x + i)</em> ning optimal vaznlari aniqlanadi va har bir aylanish uchun eng kam va eng ko'p ruxsat etilgan xarajat matritsasi tuziladi.</li>
+      <li><strong>Umr hisoblash va istisnoni tuzatish qismi:</strong> haqiqiy foydalanishdagi terminalning jami buklash aylanishi va sensor o'lchovlari bilan hisoblangan joriy eskirish xarajati xarajat matritsasidagi tegishli aylanish ruxsat etilgan oralig'ida bo'lsa, qolgan chegaraviy buklash aylanishi va qolgan charchash chegarasi bo'yicha qolgan umr hisoblanadi; keskin zarba yoki past haroratda foydalanish tufayli joriy xarajat ruxsat etilgan oraliqdan chiqsa, xarajat matritsasida joriy xarajatni o'z ichiga olgan eng yaqin yuqori aylanish qidirilib, tuzatilgan aylanish bilan almashtiriladi va qolgan umr qayta hisoblanib, foydalanuvchi interfeysi (UI) orqali ogohlantirish chiqariladi.</li>
+    </ol>
+  </div>
+
+  <div class="spec-item">
+    <div class="spec-label">Ixtironing samaralari</div>
+    <p>Ushbu ixtiroga ko'ra birinchidan, turli fizik birlikka ega menteşe, harorat va panel sensor ma'lumotlarini standartlashtirish va ko'p kollinearlikni yo'qotish orqali gradiyent tushishning tarqalishisiz barqaror va tez eskirish modelini o'rgatish mumkin. Ikkinchidan, partiyaviy yo'qotish kamayish nisbatiga asoslangan dinamik o'rganish tezligi sozlash va xarajat matritsasi istisnosini tuzatishni birlashtirib, qattiq foydalanuvchining menteşe nuqsonining erta belgilarini oldindan aniqlash bilan birga, barqaror foydalanuvchi qurilmasining kafolatlangan buklash sonidan keyingi qolgan umrini aniq ko'rsatish mumkin.</p>
+  </div>
+
+  <div class="spec-item">
+    <div class="spec-label">Chizmalarning qisqacha tavsifi</div>
+    <ul>
+      <li><strong>1-rasm</strong> — ushbu ixtiroga ko'ra buklanuvchi qurilma qolgan umrini bashorat qilish tizimining apparat va modul tuzilmasi blok-sxemasi.</li>
+      <li><strong>2-rasm</strong> — ushbu ixtironing dinamik o'rganish tezligiga asoslangan xarajat matritsasini tuzish va umrni tuzatish ishlov oqim diagrammasi.</li>
+      <li><strong>3-rasm</strong> — buklash sonining oshishiga ko'ra chiziqsiz eskirish xarajat egri chizig'i va xarajat matritsasiga asoslangan istisnoni tuzatish tamoyili (C → D) ko'rsatilgan grafik.</li>
+    </ul>
+
+    <!-- 발명 구체화 통합 도면 차트 -->
+    <div class="chart-card full" style="margin-top: 12px;">
+      <div class="chart-title">[Patent ariza chizmasi] 1-rasm (tizim tuzilmasi) va 3-rasm (buklash eskirish xarajat egri chizig'i va umrni tuzatish tamoyili)</div>
+      <svg viewBox="0 0 760 280" xmlns="http://www.w3.org/2000/svg">
+        <!-- 좌측: 도 1 시스템 구성도 -->
+        <rect x="10" y="10" width="365" height="260" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2"/>
+        <text x="192" y="30" font-size="10.5" text-anchor="middle" fill="#0f172a">[1-rasm] Buklanuvchi qurilma umr bashorati tizimi blok-sxemasi</text>
+
+        <!-- 단말부 -->
+        <rect x="25" y="45" width="145" height="145" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.3"/>
+        <text x="97" y="63" font-size="9.5" text-anchor="middle" fill="#1e40af">Buklanuvchi terminal (100)</text>
+        <rect x="35" y="72" width="125" height="22" rx="3" fill="#ffffff" stroke="#93c5fd"/>
+        <text x="97" y="86" font-size="8.5" text-anchor="middle" fill="#1e293b">Hall sensori / IMU sensori (110)</text>
+        <rect x="35" y="100" width="125" height="22" rx="3" fill="#ffffff" stroke="#93c5fd"/>
+        <text x="97" y="114" font-size="8.5" text-anchor="middle" fill="#1e293b">Harorat / panel tashxis sxemasi (120)</text>
+        <rect x="35" y="128" width="125" height="22" rx="3" fill="#ffffff" stroke="#93c5fd"/>
+        <text x="97" y="142" font-size="8.5" text-anchor="middle" fill="#1e293b">Oldindan ishlov va standartlashtirish moduli (130)</text>
+        <rect x="35" y="156" width="125" height="24" rx="3" fill="#dbeafe" stroke="#2563eb"/>
+        <text x="97" y="171" font-size="8.5" text-anchor="middle" fill="#1e3a8a">Umr ogohlantirish UI chiqarish qismi (140)</text>
+
+        <!-- 화살표 단말 <-> 서버 -->
+        <line x1="170" y1="115" x2="205" y2="115" stroke="#334155" stroke-width="1.5"/>
+        <polygon points="205,112 211,115 205,118" fill="#334155"/>
+        <line x1="211" y1="168" x2="176" y2="168" stroke="#2563eb" stroke-width="1.5"/>
+        <polygon points="176,165 170,168 176,171" fill="#2563eb"/>
+
+        <!-- 예측 서버부 -->
+        <rect x="212" y="45" width="150" height="210" rx="6" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.3"/>
+        <text x="287" y="63" font-size="9.5" text-anchor="middle" fill="#166534">Umr bashorati serveri (200)</text>
+        <rect x="222" y="74" width="130" height="32" rx="3" fill="#ffffff" stroke="#86efac"/>
+        <text x="287" y="88" font-size="8.2" text-anchor="middle" fill="#1e293b">Dinamik o'rganish tezligi qidiruvi va rejalashtirish</text>
+        <text x="287" y="100" font-size="8" text-anchor="middle" fill="#475569">(yo'qotish kamayish nisbatiga asoslangan GD, 210)</text>
+
+        <rect x="222" y="114" width="130" height="32" rx="3" fill="#ffffff" stroke="#86efac"/>
+        <text x="287" y="128" font-size="8.2" text-anchor="middle" fill="#1e293b">Buklash eskirish xarajat matritsasi</text>
+        <text x="287" y="140" font-size="8" text-anchor="middle" fill="#475569">Yaratish va saqlash DB (220)</text>
+
+        <rect x="222" y="154" width="130" height="36" rx="3" fill="#dcfce7" stroke="#16a34a"/>
+        <text x="287" y="169" font-size="8.2" text-anchor="middle" fill="#14532d">Qolgan umrni hisoblash va</text>
+        <text x="287" y="182" font-size="8.2" text-anchor="middle" fill="#14532d">aylanish istisnosini tuzatish qismi (230)</text>
+
+        <rect x="222" y="198" width="130" height="44" rx="3" fill="#ffffff" stroke="#cbd5e1"/>
+        <text x="287" y="213" font-size="8" text-anchor="middle" fill="#334155">Xarajat funksiyasi modeli:</text>
+        <text x="287" y="227" font-size="8.5" text-anchor="middle" fill="#0f172a">Cost(x) = w(r·x + i)</text>
+        <text x="287" y="238" font-size="7.5" text-anchor="middle" fill="#64748b">x: buklash aylanishi, r: eskirish ko'rsatkichi, i: boshlang'ich og'ish</text>
+
+        <!-- 우측: 도 3 열화 비용 곡선 및 보정 그래프 -->
+        <rect x="385" y="10" width="365" height="260" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2"/>
+        <text x="567" y="30" font-size="10.5" text-anchor="middle" fill="#0f172a">[3-rasm] Buklash sonlari bo'yicha eskirish xarajat egri chizig'i va istisnoni tuzatish</text>
+
+        <!-- 축 -->
+        <line x1="425" y1="225" x2="725" y2="225" stroke="#475569" stroke-width="1.4"/>
+        <line x1="425" y1="225" x2="425" y2="50" stroke="#475569" stroke-width="1.4"/>
+        <text x="580" y="246" font-size="9" text-anchor="middle" fill="#334155">Jami buklash soni (birlik: ming aylanish)</text>
+        <text x="403" y="140" font-size="9" text-anchor="middle" transform="rotate(-90 403 140)" fill="#334155">Eskirish xarajati Cost(x)</text>
+
+        <!-- 눈금 -->
+        <text x="495" y="236" font-size="8" text-anchor="middle" fill="#64748b">200 000 (kafolat)</text>
+        <text x="565" y="236" font-size="8" text-anchor="middle" fill="#64748b">250 000</text>
+        <text x="635" y="236" font-size="8" text-anchor="middle" fill="#64748b">300 000</text>
+        <text x="700" y="236" font-size="8" text-anchor="middle" fill="#64748b">350 000 (chegara)</text>
+
+        <!-- 보증구간 수직선 -->
+        <line x1="495" y1="225" x2="495" y2="65" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3,3"/>
+
+        <!-- 허용 비용 밴드 (음영) -->
+        <path d="M 425 212 L 495 208 Q 600 185 695 62 L 712 75 Q 615 205 495 216 L 425 218 Z" fill="#dbeafe" opacity="0.75"/>
+        <!-- 학습된 평균 열화 곡선 -->
+        <path d="M 425 215 L 495 212 Q 608 195 704 68" fill="none" stroke="#1d4ed8" stroke-width="2.2"/>
+        <text x="645" y="62" font-size="8.5" fill="#1e40af">O'rganilgan o'rtacha xarajat egri chizig'i</text>
+
+        <!-- 정상 점 B -->
+        <circle cx="565" cy="186" r="4" fill="#16a34a"/>
+        <text x="568" y="200" font-size="8.5" fill="#15803d">B (me'yoriy oraliq)</text>
+
+        <!-- 예외 이상치 점 C -> D 보정 -->
+        <circle cx="565" cy="128" r="4.5" fill="#dc2626"/>
+        <text x="556" y="121" font-size="8.5" text-anchor="end" fill="#b91c1c">C (keskin eskirish aniqlandi)</text>
+        <line x1="570" y1="128" x2="646" y2="128" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="3,2"/>
+        <polygon points="646,125 652,128 646,131" fill="#dc2626"/>
+        <circle cx="655" cy="128" r="4.5" fill="#f59e0b" stroke="#b45309"/>
+        <text x="662" y="132" font-size="8.5" fill="#b45309">D (tuzatish aylanishi: 310 000)</text>
+      </svg>
+    </div>
+  </div>
+
+  <div class="spec-item">
+    <div class="spec-label">Da'vo doirasi</div>
+    <div class="claim-box">
+      <p><strong>[1-da'vo] (mustaqil band — qurilma)</strong><br>
+      Buklanuvchi qurilmaning qolgan umrini bashorat qiluvchi qurilmada: <br>
+      buklanuvchi qurilmaning menteşe ochilib-yopilishini sezuvchi Hall sensori, buklash burchak tezligi va zarbani aniqlovchi inersiya o'lchash sensori (IMU), harorat sensori va displey panel tashxis sxemasidan jami buklash aylanishi va fizik eskirish xususiyati ma'lumotlarini qabul qiluvchi sensor ma'lumotlarini yig'uvchi qism;<br>
+      yig'ilgan ko'p o'lchovli fizik eskirish xususiyati ma'lumotlarini standartlashtirib (Standardization) o'lchovni normallashtiruvchi va xususiyatlar orasidagi korrelyatsiya koeffitsienti oldindan belgilangan chegaradan yuqori bo'lgan takroriy xususiyatlarni birlashtirib xarajat sirti buzilishining oldini oluvchi oldindan ishlov qismi;<br>
+      namuna buklanuvchi qurilmalarning tezlashtirilgan umr sinovi ma'lumotlaridan hosil bo'lgan har bir partiya uchun vazn yangilanishidan oldingi va keyingi o'rtacha kvadrat xato (MSE) yo'qotish kamayish nisbatini solishtirib asosiy o'rganish tezligini qidiruvchi, davr (Epoch) bo'yicha yo'qotish kamayish nisbatining o'rtacha qiymatiga asoslanib o'rganish tezligini dinamik kamaytirib rejalashtirgan holda gradiyent tushish bilan aylanish bo'yicha ruxsat etilgan xarajat oralig'ini o'z ichiga olgan buklash eskirish xarajat matritsasini yaratuvchi moslashuvchan o'qitish qismi; va<br>
+      bashorat qilinayotgan buklanuvchi qurilmaning jami buklash aylanishi va sensor o'lchovlaridan hisoblangan joriy eskirish xarajati buklash eskirish xarajat matritsasining tegishli aylanish xarajat oralig'ida bo'lsa qolgan chegaraviy buklash aylanishiga asoslanib qolgan umrni hisoblaydi, oraliqdan chiqsa esa buklash eskirish xarajat matritsasida joriy eskirish xarajatini o'z ichiga olgan eng yaqin aylanishni tuzatilgan aylanish sifatida belgilab qolgan umrni qayta hisoblaydigan umr hisoblash va tuzatish qismini o'z ichiga olishi bilan ajralib turuvchi buklanuvchi qurilmaning qolgan umrini bashorat qilish qurilmasi.</p>
+    </div>
+
+    <div class="claim-box">
+      <p><strong>[2-da'vo] (bog'liq band — xarajat funksiyasini aniqlashtirish)</strong><br>
+      1-bandda, <br>
+      moslashuvchan o'qitish qismi buklanuvchi qurilma modeli bo'yicha konstruksiya loyiha vazni (w), jami buklash aylanishi (x), oldingi oraliqda aniqlangan menteşe va panelning nozik eskirish ko'rsatkichi (r) va jo'natishdagi boshlang'ich ishlab chiqarish og'ishi (i) ni aks ettiruvchi eskirish xarajat funksiyasi <em>Cost(x) = w · (r·x + i)</em> yordamida har bir aylanish uchun eng kam va eng ko'p xarajatni hisoblashi bilan ajralib turuvchi buklanuvchi qurilmaning qolgan umrini bashorat qilish qurilmasi.</p>
+    </div>
+
+    <div class="claim-box">
+      <p><strong>[3-da'vo] (bog'liq band — o'rganish tezligini qidirish va rejalashtirishni boshqarish)</strong><br>
+      1-bandda,<br>
+      moslashuvchan o'qitish qismi dastlabki partiyali o'qitish jarayonida joriy partiyaning yo'qotish kamayish nisbati oldingi partiyadan kamaysa o'rganish tezligini ma'lum nisbatda oshiradi, oshsa oldingi o'rganish tezligini asosiy tezlik sifatida belgilaydi, keyingi davrli o'qitish jarayonida esa joriy davrning yo'qotish kamayish nisbatining o'rtacha qiymati oldingi davrdan oshsa o'rganish tezligini ma'lum nisbatda so'ndirib, umr bashorati modelining tarqalishini oldini olishi bilan ajralib turuvchi buklanuvchi qurilmaning qolgan umrini bashorat qilish qurilmasi.</p>
+    </div>
+
+    <div class="claim-box">
+      <p><strong>【2-chi da'vo】 (Qaram band — birlashtirilgan UI va ogohlantirish)</strong><br>
+      1-banddagi qurilma,<br>
+      Umrni hisoblash va tuzatish bo'limi joriy eskirish xarajati xarajat matritsasining maksimal qiymatidan oshib, tuzatish aylanmasi ko'tarilgan bo'lsa, tuzatilgan qolgan burish soni va bloklar/panel uchun tekshiruv tavsiyasi xabarini buklanuvchi qurilma displeyida chiqarish uchun boshqaruv signalini yuboradi. Buklanuvchi qurilmaning qolgan umrini bashorat qilish qurilmasi.</p>
+    </div>
+  </div>
+
+  <div class="spec-item">
+    <div class="spec-label">Oldingi patentlar bilan solishtirish jadvali</div>
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 16%;">Taqqoslash mezoni</th>
+          <th style="width: 28%;">Oldingi patent 1<br>(10-2020-0054363)</th>
+          <th style="width: 28%;">Oldingi patent 2<br>(10-2022-0019052)</th>
+          <th style="width: 28%;">Ushbu ixtiro (ariza loyihasi)<br>Buklanuvchi umr bashorati qurilmasi</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th>Qo'llanish sohasi va apparat</th>
+          <td>Umumiy sun'iy neyron tarmoq o'qitish hisoblash qurilmasi</td>
+          <td>NAND flesh xotira (SSD) asosidagi saqlash qurilmasi</td>
+          <td>Hall sensori, IMU, harorat sensori va panel diagnostika zanjiri bilan jihozlangan buklanuvchi smartfon</td>
+        </tr>
+        <tr>
+          <th>Kirish xususiyatlari va oldindan ishlov</th>
+          <td>Umumiy o'quv to'plami paketli ma'lumotlari (alohida fizik sensor oldindan ishlovi yo'q)</td>
+          <td>Yagona yig'ma yozish soni (DWPD) va yomon bloklar soni</td>
+          <td>Ko'p o'lchovli fizik sensor qiymatlari (buklash soni, burchak tezligi, harorat, panel qarshiligi) ning standartlashtirilishi va multikollinearlik yo'qotilishi</td>
+        </tr>
+        <tr>
+          <th>Gradiyent tushish o'rganish tezligini boshqarish</th>
+          <td>Partiya yo'qotish kamayish nisbatiga asoslangan dastlabki o'rganish tezligi qidiruvi + avlodma-avlod avtomatik jadvallash</td>
+          <td>Qat'iy gradiyent tushish modeli qiyaligi qo'llanadi (dinamik o'rganish tezligi sozlashi yo'q)</td>
+          <td>Partiya yo'qotish kamayish nisbatiga asoslangan dinamik o'rganish tezligi qidiruvi va jadvallashni eskirish xarajati modeliga bog'lash</td>
+        </tr>
+        <tr>
+          <th>Umrni hisoblash va istisno tuzatish</th>
+          <td>Umr bashorati funksiyasi yo'q (faqat model o'qitish optimallashtirishi bilan cheklangan)</td>
+          <td>Xarajat matritsasiga asoslangan qolgan DWPD hisobi va diapazondan chiqqanda aylanmani tuzatish</td>
+          <td>Buklash eskirish xarajati matritsasiga asoslangan qolgan burish soni hisobi + tez eskirishda tuzatish aylanmasini almashtirish va UI ogohlantirish chiqarish</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="guide-note">
+    <strong>※ Topshiriqni topshirishdan oldingi yakuniy tekshiruv ro'yxati:</strong>
+    1) Ushbu HTML faylni brauzerda oching va chop etish (Ctrl+P) oldindan ko'rinishi orqali 1- va 2-qismlar 3 sahifa ichiga joylashganini tekshiring.
+    2) Topshiriq talablariga ("AI faqat ma'lumot qidirish va g'oyalar uchun ishlatiladi, matn, jadval va chizmalar o'zingiz yozadi") muvofiq, 2-qism javoblari va 3-qism da'vo bandlarining aniq ifodalarini yana bir bor o'z uslubingizda tahrirlab topshiring.
+  </div>
+
+</div>
+
+</body>
+</html>

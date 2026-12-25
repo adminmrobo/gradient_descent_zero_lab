@@ -1,0 +1,106 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "fig00_gd_intro.html", "en": "fig00_gd_intro.en.html", "zh": "fig00_gd_intro.zh.html", "ja": "fig00_gd_intro.ja.html", "uz": "fig00_gd_intro.uz.html", "ru": "fig00_gd_intro.ru.html", "vi": "fig00_gd_intro.vi.html"}, "cur": "vi", "auto": true, "key": "gradient_descent_zero_lab_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher --><meta name="viewport" content="width=device-width,initial-scale=1"><title>Hiểu gradient descent bằng hình ảnh — 3D và 2D</title><link rel="stylesheet" href="common.css">
+<style>
+body{padding:4px 2px 8px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:720px){.duo{grid-template-columns:1fr}}
+.pane{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff}
+.pane h3{font-size:15px;margin:0 0 2px}
+.pane .s{font-size:13px;color:var(--ink2);margin:0 0 8px}
+.stage{position:relative;width:100%;height:300px}
+.stage canvas,.stage svg{position:absolute;inset:0;width:100%;height:100%}
+.kv{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--ink2);margin-top:6px;font-variant-numeric:tabular-nums}
+.kv b{color:var(--ink)}
+.row{margin:0 0 8px}
+</style><link rel="alternate" hreflang="ko" href="fig00_gd_intro.html"><link rel="alternate" hreflang="en" href="fig00_gd_intro.en.html"><link rel="alternate" hreflang="zh-CN" href="fig00_gd_intro.zh.html"><link rel="alternate" hreflang="ja" href="fig00_gd_intro.ja.html"><link rel="alternate" hreflang="uz" href="fig00_gd_intro.uz.html"><link rel="alternate" hreflang="ru" href="fig00_gd_intro.ru.html"><link rel="alternate" hreflang="vi" href="fig00_gd_intro.vi.html"><link rel="alternate" hreflang="x-default" href="fig00_gd_intro.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head><body>
+<div class="row"><button id="play">▶ Phát lại</button><span class="sub" style="margin:0">Hai hình minh họa cùng một việc: đo độ dốc, rồi lặp lại việc dịch chuyển nhẹ về phía ngược lại cho đến khi tới đáy.</span></div>
+<div class="duo">
+<div class="pane"><h3>3D — khi có hai hệ số</h3><p class="s">Độ cao là cost. Bạn có thể kéo để xoay.</p>
+<div class="row" id="mode"><button data-m="bowl" class="on">Cái bát (mô hình hồi quy)</button><button data-m="bumpy">Gồ ghề (ví dụ mạng nơ-ron)</button></div>
+<div class="stage"><canvas id="c3"></canvas></div>
+<div class="kv" id="k3"></div></div>
+<div class="pane"><h3>2D — khi chỉ có một hệ số (3 con cá)</h3><p class="s">Khối lượng = chiều dài<sup>n</sup>. Bắt đầu từ n = 2.</p>
+<div class="row" id="lrs"><button data-v="0.0002">Tốc độ học 0.0002 (chậm)</button><button data-v="0.002" class="on">0.002 (vừa phải)</button><button data-v="0.006">0.006 (quá đà)</button></div>
+<div class="stage"><svg id="s2" viewBox="0 0 420 300"></svg></div>
+<div class="kv" id="k2"></div></div>
+</div>
+<script src="common.js"></script><script>
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* ---------- 3D ---------- */
+const cv=document.getElementById('c3'),g=cv.getContext('2d');let mode='bowl',rot=-0.75,tilt=0.62,drag=null,t3=0;
+const F={bowl:(x,y)=>0.9*x*x+2.6*y*y,
+ bumpy:(x,y)=>0.35*(x*x+y*y)-2.2*Math.exp(-((x-1.1)**2+(y+0.9)**2)/0.5)-1.6*Math.exp(-((x+1.2)**2+(y-0.8)**2)/0.45)+1.4*Math.exp(-((x+0.2)**2+(y+0.1)**2)/0.35)};
+const DF=(f,x,y)=>{const h=1e-4;return[(f(x+h,y)-f(x-h,y))/(2*h),(f(x,y+h)-f(x,y-h))/(2*h)]};
+function path(m,sx,sy,lr,k){const f=F[m],p=[[sx,sy]];let x=sx,y=sy;for(let i=0;i<k;i++){const d=DF(f,x,y);x-=lr*d[0];y-=lr*d[1];p.push([x,y])}return p}
+let P3=[];function make3(){P3=mode==='bowl'?[{c:'#f47230',p:path('bowl',-1.8,1.6,0.16,26)}]:[{c:'#f47230',p:path('bumpy',0.25,1.75,0.09,60)},{c:'#7F77DD',p:path('bumpy',-0.15,-1.9,0.09,60)}]}
+const N=34,R=2.2;let zmin,zmax;
+function col(t){const s=[[0,[37,125,224]],[.35,[120,190,240]],[.6,[200,232,200]],[.8,[250,205,130]],[1,[240,110,70]]];for(let i=1;i<s.length;i++)if(t<=s[i][0]){const k=(t-s[i-1][0])/(s[i][0]-s[i-1][0]),a=s[i-1][1],b=s[i][1];return a.map((v,j)=>Math.round(v+(b[j]-v)*k))}return s[4][1]}
+function draw3(){const r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);cv.width=r.width*d;cv.height=r.height*d;g.setTransform(d,0,0,d,0,0);const W=r.width,H=r.height;g.clearRect(0,0,W,H);
+ const f=F[mode];zmin=1e9;zmax=-1e9;const Z=[];for(let j=0;j<=N;j++){Z.push([]);for(let i=0;i<=N;i++){const v=f(-R+2*R*i/N,-R+2*R*j/N);Z[j].push(v);zmin=Math.min(zmin,v);zmax=Math.max(zmax,v)}}
+ const P=(x,y,z)=>{const cx=Math.cos(rot),sx=Math.sin(rot),X=x*cx-y*sx,Y=x*sx+y*cx,zz=(z-zmin)/(zmax-zmin)*1.5,ct=Math.cos(tilt),st=Math.sin(tilt),s=Math.min(W*0.85,H*1.05)/5.6;return[W/2+X*s,H*0.64+(Y*ct)*s*0.9-zz*st*s,Y*st-zz*ct]};
+ const q=[];for(let j=0;j<N;j++)for(let i=0;i<N;i++){const xs=[-R+2*R*i/N,-R+2*R*(i+1)/N],ys=[-R+2*R*j/N,-R+2*R*(j+1)/N];const pts=[P(xs[0],ys[0],Z[j][i]),P(xs[1],ys[0],Z[j][i+1]),P(xs[1],ys[1],Z[j+1][i+1]),P(xs[0],ys[1],Z[j+1][i])];const z=(Z[j][i]+Z[j][i+1]+Z[j+1][i+1]+Z[j+1][i])/4;q.push({pts,d:pts.reduce((a,p)=>a+p[2],0)/4,c:col((z-zmin)/(zmax-zmin))})}
+ q.sort((a,b)=>b.d-a.d);for(const o of q){g.beginPath();o.pts.forEach((p,k)=>k?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.closePath();g.fillStyle=`rgb(${o.c})`;g.fill();g.strokeStyle='rgba(255,255,255,.35)';g.lineWidth=.5;g.stroke()}
+ let info=[];P3.forEach(o=>{const n=Math.max(1,Math.floor(o.p.length*Math.min(1,t3)));g.lineWidth=2.5;g.strokeStyle=o.c;g.beginPath();for(let k=0;k<n;k++){const [x,y]=o.p[k],p=P(x,y,f(x,y)+(zmax-zmin)*0.02);k?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1])}g.stroke();
+  for(let k=0;k<n;k+=Math.max(1,Math.floor(o.p.length/12))){const [x,y]=o.p[k],p=P(x,y,f(x,y)+(zmax-zmin)*0.02);g.fillStyle='#fff';g.strokeStyle=o.c;g.lineWidth=1.5;g.beginPath();g.arc(p[0],p[1],3.2,0,7);g.fill();g.stroke()}
+  const [x,y]=o.p[n-1],p=P(x,y,f(x,y)+(zmax-zmin)*0.02);g.fillStyle=o.c;g.beginPath();g.arc(p[0],p[1],6,0,7);g.fill();info.push({c:o.c,v:f(x,y),k:n-1})});
+ g.fillStyle='#57606a';g.font='12px sans-serif';g.fillText('cost',8,16);
+ document.getElementById('k3').innerHTML=mode==='bowl'?`<span>Số lần đã chỉnh <b>${info[0].k}</b></span><span>cost <b>${info[0].v.toFixed(2)}</b> (đáy 0)</span><span>Chỉ có một đáy nên xuất phát từ đâu cũng tới cùng một chỗ</span>`:info.map((o,i)=>`<span style="color:${o.c}">Điểm xuất phát ${i+1}: cost <b style="color:${o.c}">${o.v.toFixed(2)}</b></span>`).join('')+'<span>Nếu có nhiều đáy, tùy điểm xuất phát mà có thể mắc kẹt ở đáy khác</span>'}
+cv.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)});cv.addEventListener('pointermove',e=>{if(!drag)return;rot+=(e.clientX-drag[0])*0.01;tilt=Math.min(1.2,Math.max(0.25,tilt+(e.clientY-drag[1])*0.006));drag=[e.clientX,e.clientY];draw3()});cv.addEventListener('pointerup',()=>drag=null);cv.style.touchAction='none';
+/* ---------- 2D ---------- */
+let lr=0.002,P2=[],t2=0;function make2(){P2=[2];let n=2;for(let i=0;i<12;i++){n=n-lr*powGrad(n);if(!isFinite(n)||n<1.4||n>3.8)break;P2.push(n)}}
+const X0=1.8,X1=3.3,YM=Math.max(powCost(1.8),powCost(3.3))*1.05,xs=n=>40+(n-X0)/(X1-X0)*360,ys=c=>260-Math.min(c,YM)/YM*230;
+function draw2(){let s=`<line x1="40" y1="260" x2="400" y2="260" stroke="#c2c2c2"/><line x1="40" y1="20" x2="40" y2="260" stroke="#c2c2c2"/><text x="44" y="16" font-size="12" fill="#57606a">cost</text><text x="398" y="288" font-size="12" text-anchor="end" fill="#57606a">n</text>`;
+ for(let v=1.8;v<=3.31;v+=0.3)s+=`<text x="${xs(v)}" y="276" font-size="11" text-anchor="middle" fill="#57606a">${v.toFixed(1)}</text>`;
+ let d='';for(let n=X0;n<=X1+1e-9;n+=0.02)d+=(d?'L':'M')+xs(n).toFixed(1)+' '+ys(powCost(n)).toFixed(1);s+=`<path d="${d}" fill="none" stroke="#1f2328" stroke-width="2"/>`;
+ const A=2.973;s+=`<line x1="${xs(A)}" y1="${ys(powCost(A))}" x2="${xs(A)}" y2="260" stroke="#e0a100" stroke-dasharray="4 4"/><circle cx="${xs(A)}" cy="${ys(powCost(A))}" r="7" fill="#e0a100"/><text x="${xs(A)}" y="${ys(powCost(A))-14}" font-size="12" text-anchor="middle" fill="#a07000">Đáy n≈2.97</text>`;
+ s+=`<line x1="${xs(2)}" y1="${ys(powCost(2))}" x2="${xs(2)}" y2="260" stroke="#8b949e" stroke-dasharray="4 4"/><text x="${xs(2)}" y="252" font-size="11" text-anchor="middle" fill="#57606a">Xuất phát n=2</text>`;
+ const m=Math.max(1,Math.min(P2.length,Math.floor(P2.length*Math.min(1,t2))+1));
+ for(let i=1;i<m;i++){const a=P2[i-1],b=P2[i],x1=xs(a),y1=ys(powCost(a)),x2=xs(b),y2=ys(powCost(b)),mx=(x1+x2)/2,my=Math.min(y1,y2)-18;s+=`<path d="M${x1} ${y1} Q${mx} ${my} ${x2} ${y2}" fill="none" stroke="#257de0" stroke-width="1.4" marker-end="url(#ar)"/>`}
+ for(let i=0;i<m;i++)s+=`<circle cx="${xs(P2[i])}" cy="${ys(powCost(P2[i]))}" r="6" fill="#1f4fa0"/>`;
+ s='<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#257de0"/></marker></defs>'+s;document.getElementById('s2').innerHTML=s;
+ const n=P2[m-1],gr=powGrad(n);document.getElementById('k2').innerHTML=`<span>Số lần đã chỉnh <b>${m-1}</b></span><span>n <b>${n.toFixed(3)}</b></span><span>Độ dốc <b>${gr.toFixed(1)}</b></span><span>n mới = n − ${lr} × độ dốc</span>`}
+/* ---------- 재생 ---------- */
+let t0=null;function tick(ts){if(t0===null)t0=ts;const e=(ts-t0)/1000;t3=e/4.5;t2=e/4.5;draw3();draw2();postHeight();if(e<4.6)requestAnimationFrame(tick)}
+function play(){make3();make2();if(RM){t3=t2=1;draw3();draw2();return}t0=null;requestAnimationFrame(tick)}
+document.getElementById('play').onclick=play;
+document.querySelectorAll('#mode button').forEach(b=>b.onclick=()=>{mode=b.dataset.m;document.querySelectorAll('#mode button').forEach(x=>x.classList.toggle('on',x===b));play()});
+document.querySelectorAll('#lrs button').forEach(b=>b.onclick=()=>{lr=+b.dataset.v;document.querySelectorAll('#lrs button').forEach(x=>x.classList.toggle('on',x===b));play()});
+addEventListener('resize',()=>{draw3();draw2()});play();
+</script></body></html>

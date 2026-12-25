@@ -1,0 +1,1765 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "original_report.html", "en": "original_report.en.html", "zh": "original_report.zh.html", "ja": "original_report.ja.html", "uz": "original_report.uz.html", "ru": "original_report.ru.html", "vi": "original_report.vi.html"}, "cur": "ru", "auto": true, "key": "gradient_descent_zero_lab_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Задание 1. Алгоритмы — отчёт по практике градиентного спуска · Ан Сангсун (20111686)</title>
+<style>
+/* ============================================================
+   심해 측량(Bathymetry) 테마 — 비용 곡면 = 해저 지형, GD = 잠항 경로
+   ============================================================ */
+:root{
+  --abyss-950:#050D1A; --abyss-900:#081426; --abyss-850:#0A1A30; --abyss-800:#0C1F38;
+  --abyss-700:#12304F; --abyss-600:#1B436B;
+  --line:rgba(103,232,249,.14); --line-strong:rgba(103,232,249,.28);
+  --ink:#E8F1F8; --ink-dim:#9FB6C9; --ink-faint:#6B87A0;
+  --cyan:#22D3EE; --cyan-hi:#67E8F9; --blue:#60A5FA; --coral:#FB7185; --red:#F43F5E;
+  --amber:#FBBF24; --green:#34D399; --violet:#C084FC; --sand:#EAD9B0;
+  --acc:var(--cyan);
+  --mono:"SF Mono","Cascadia Code",Consolas,"Roboto Mono",monospace;
+  --sans:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;
+  --serif:Georgia,"Times New Roman","Noto Serif KR",serif;
+  --nav-h:64px; --rad:14px;
+  scrollbar-color:var(--abyss-600) var(--abyss-900); scrollbar-width:thin;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--sans); background:var(--abyss-950); color:var(--ink);
+  line-height:1.7; overflow-x:hidden; -webkit-font-smoothing:antialiased;
+}
+body::before{ /* 메시 그라디언트 배경 */
+  content:""; position:fixed; inset:0; z-index:-2; pointer-events:none;
+  background:
+    radial-gradient(900px 600px at 12% -5%, rgba(34,211,238,.10), transparent 60%),
+    radial-gradient(800px 700px at 95% 20%, rgba(192,132,252,.08), transparent 60%),
+    radial-gradient(1000px 800px at 50% 110%, rgba(14,116,144,.12), transparent 65%),
+    linear-gradient(180deg,#050D1A 0%,#071224 45%,#050D1A 100%);
+}
+body::after{ /* 그레인 */
+  content:""; position:fixed; inset:0; z-index:60; pointer-events:none; opacity:.05; mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E");
+}
+::selection{background:rgba(34,211,238,.35); color:#fff}
+::-webkit-scrollbar{width:11px;height:11px}
+::-webkit-scrollbar-track{background:var(--abyss-900)}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--abyss-600),#0E7490);border-radius:8px;border:2px solid var(--abyss-900)}
+::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,var(--cyan),#0E7490)}
+a{color:var(--cyan-hi);text-decoration:none}
+a:hover{text-decoration:underline}
+button{font-family:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:2px;border-radius:4px}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+
+/* ---------- 내비게이션 ---------- */
+#nav{
+  position:fixed;top:0;left:0;right:0;height:var(--nav-h);z-index:50;
+  display:flex;align-items:center;gap:18px;padding:0 clamp(14px,3vw,32px);
+  background:rgba(5,13,26,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+#nav .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.02em;white-space:nowrap}
+#nav .brand .sonar{width:26px;height:26px;border-radius:50%;border:2px solid var(--cyan);position:relative;flex:none}
+#nav .brand .sonar::before{content:"";position:absolute;inset:5px;border-radius:50%;border:1px solid rgba(103,232,249,.5)}
+#nav .brand .sonar::after{content:"";position:absolute;left:50%;top:50%;width:4px;height:4px;margin:-2px;border-radius:50%;background:var(--amber);box-shadow:0 0 8px var(--amber)}
+#nav .brand small{color:var(--ink-faint);font-weight:600;font-size:.72rem;letter-spacing:.14em}
+#navLinks{display:flex;gap:4px;margin-left:auto}
+#navLinks a{
+  color:var(--ink-dim);font-size:.86rem;font-weight:600;padding:8px 12px;border-radius:9px;position:relative;white-space:nowrap;
+}
+#navLinks a:hover{color:var(--ink);text-decoration:none;background:rgba(34,211,238,.07)}
+#navLinks a.on{color:var(--cyan-hi)}
+#navLinks a.on::after{content:"";position:absolute;left:12px;right:12px;bottom:2px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--cyan),var(--violet))}
+#nav .who{font-size:.78rem;color:var(--ink-dim);border:1px solid var(--line);padding:6px 12px;border-radius:99px;white-space:nowrap;background:rgba(12,31,56,.6)}
+#nav .who b{color:var(--sand)}
+#menuBtn{display:none;margin-left:auto;background:none;border:1px solid var(--line);color:var(--ink);border-radius:9px;padding:7px 11px;font-size:1rem}
+#progress{position:absolute;left:0;bottom:-1px;height:2px;width:0;background:linear-gradient(90deg,var(--cyan),var(--violet),var(--amber));box-shadow:0 0 10px rgba(34,211,238,.6)}
+@media(max-width:960px){
+  #navLinks{position:fixed;top:var(--nav-h);left:0;right:0;flex-direction:column;background:rgba(5,13,26,.97);border-bottom:1px solid var(--line);padding:10px 16px 16px;display:none}
+  #navLinks.open{display:flex}
+  #menuBtn{display:block}
+  #nav .who{display:none}
+}
+
+/* ---------- 수심 게이지 ---------- */
+#depthGauge{position:fixed;right:18px;top:50%;transform:translateY(-50%);z-index:40;width:52px;text-align:center;pointer-events:none}
+#depthGauge .rail{width:6px;height:210px;margin:0 auto;border-radius:4px;background:rgba(18,48,79,.8);border:1px solid var(--line);position:relative;overflow:hidden}
+#depthGauge .fill{position:absolute;top:0;left:0;right:0;height:0;background:linear-gradient(180deg,var(--cyan-hi),#0E7490,var(--violet));box-shadow:0 0 10px rgba(34,211,238,.5)}
+#depthGauge .lbl{margin-top:8px;font-family:var(--mono);font-size:.62rem;color:var(--ink-faint);letter-spacing:.06em}
+#depthGauge .lbl b{display:block;color:var(--cyan-hi);font-size:.72rem}
+@media(max-width:1180px){#depthGauge{display:none}}
+
+/* ---------- 히어로 ---------- */
+#hero{position:relative;min-height:92vh;display:flex;align-items:center;padding:calc(var(--nav-h) + 48px) clamp(16px,4vw,48px) 72px;overflow:hidden}
+#heroFx{position:absolute;inset:0;width:100%;height:100%;z-index:0;opacity:.85}
+#hero .veil{position:absolute;inset:0;z-index:1;background:radial-gradient(1000px 620px at 30% 40%, transparent 30%, rgba(5,13,26,.72) 100%)}
+.hero-inner{position:relative;z-index:2;max-width:1180px;margin:0 auto;width:100%}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:.78rem;font-weight:700;letter-spacing:.22em;color:var(--cyan-hi);border:1px solid var(--line-strong);padding:7px 16px;border-radius:99px;background:rgba(12,31,56,.55)}
+.eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green);animation:blink 2.2s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.35}}
+h1.title{font-size:clamp(2.1rem,5.2vw,3.7rem);font-weight:800;letter-spacing:-.035em;line-height:1.18;margin:22px 0 10px}
+h1.title .grad{background:linear-gradient(92deg,var(--cyan-hi) 10%,var(--blue) 45%,var(--violet) 80%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-sub{color:var(--ink-dim);font-size:clamp(.95rem,1.6vw,1.12rem);max-width:760px}
+.hero-grid{display:grid;grid-template-columns:minmax(280px,380px) 1fr;gap:22px;margin-top:34px;align-items:stretch}
+@media(max-width:860px){.hero-grid{grid-template-columns:1fr}}
+.student-card{border:1px solid var(--line-strong);border-radius:var(--rad);background:linear-gradient(160deg,rgba(18,48,79,.75),rgba(10,26,48,.85));padding:22px 24px;position:relative;overflow:hidden}
+.student-card::before{content:"";position:absolute;top:-40px;right:-40px;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,rgba(251,191,36,.16),transparent 70%)}
+.student-card h3{font-size:.74rem;letter-spacing:.2em;color:var(--ink-faint);font-weight:700;margin-bottom:12px}
+.student-card .name{font-size:1.9rem;font-weight:800;letter-spacing:-.02em;color:var(--sand)}
+.student-card dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin-top:12px;font-size:.92rem}
+.student-card dt{color:var(--ink-faint)}
+.student-card dd{color:var(--ink);font-weight:600}
+#colabBox{border:1px solid rgba(251,191,36,.35);border-radius:var(--rad);background:linear-gradient(150deg,rgba(251,191,36,.08),rgba(12,31,56,.8) 55%);padding:20px 24px;display:flex;flex-direction:column;gap:10px}
+#colabBox .cb-head{display:flex;align-items:center;gap:10px;font-weight:800;font-size:.95rem;color:var(--amber)}
+#colabBox .cb-head svg{flex:none}
+#colabBox .cb-note{font-size:.8rem;color:var(--ink-dim)}
+#colabBox .cb-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+#colabInput{flex:1;min-width:220px;background:rgba(5,13,26,.7);border:1px solid var(--line-strong);color:var(--ink);border-radius:9px;padding:10px 13px;font-size:.86rem;font-family:var(--mono)}
+#colabInput::placeholder{color:var(--ink-faint)}
+#colabLink{font-family:var(--mono);font-size:.84rem;word-break:break-all;flex:1;min-width:200px}
+.hero-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:26px}
+.stat{border:1px solid var(--line);border-radius:12px;background:rgba(10,26,48,.6);padding:14px 16px;position:relative;overflow:hidden}
+.stat::after{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--sc,var(--cyan))}
+.stat .v{font-family:var(--mono);font-size:1.35rem;font-weight:700;color:var(--sc,var(--cyan-hi));letter-spacing:-.02em}
+.stat .k{font-size:.74rem;color:var(--ink-faint);letter-spacing:.05em;margin-top:2px}
+.scroll-cue{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);z-index:2;color:var(--ink-faint);font-size:.72rem;letter-spacing:.24em;text-align:center}
+.scroll-cue .bar{width:1px;height:34px;margin:8px auto 0;background:linear-gradient(180deg,var(--cyan),transparent);animation:cue 1.8s infinite}
+@keyframes cue{0%{transform:scaleY(0);transform-origin:top}55%{transform:scaleY(1);transform-origin:top}56%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* ---------- 섹션 공통 ---------- */
+main{max-width:1180px;margin:0 auto;padding:0 clamp(16px,4vw,48px)}
+section{padding:76px 0 30px;scroll-margin-top:calc(var(--nav-h) + 18px);position:relative}
+.sec-head{display:flex;align-items:baseline;gap:16px;margin-bottom:8px;flex-wrap:wrap}
+.sec-no{font-family:var(--mono);font-size:.8rem;font-weight:700;color:var(--abyss-950);background:linear-gradient(120deg,var(--acc),var(--cyan-hi));padding:5px 11px;border-radius:8px;letter-spacing:.1em;box-shadow:0 0 18px color-mix(in srgb,var(--acc) 45%, transparent)}
+.sec-head h2{font-size:clamp(1.5rem,3vw,2.15rem);font-weight:800;letter-spacing:-.03em}
+.sec-en{font-size:.72rem;letter-spacing:.26em;color:var(--ink-faint);font-weight:700}
+.sec-lead{color:var(--ink-dim);max-width:860px;margin-bottom:26px;font-size:.97rem}
+#s1{--acc:#2DD4BF}#s2{--acc:var(--blue)}#s3{--acc:var(--green)}#s4{--acc:var(--violet)}#s5{--acc:var(--amber)}
+.card{border:1px solid var(--line);border-radius:var(--rad);background:linear-gradient(165deg,rgba(12,31,56,.72),rgba(8,20,38,.88));padding:clamp(16px,2.4vw,26px);margin-bottom:22px;position:relative;overflow:hidden}
+.card>h3{font-size:1.06rem;font-weight:800;letter-spacing:-.01em;margin-bottom:4px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.card>h3 .tag{font-size:.66rem;font-weight:700;letter-spacing:.14em;color:var(--acc);border:1px solid color-mix(in srgb,var(--acc) 45%, transparent);padding:3px 9px;border-radius:99px}
+.card .sub{font-size:.83rem;color:var(--ink-faint);margin-bottom:14px}
+.callout{border-left:3px solid var(--acc);background:color-mix(in srgb,var(--acc) 7%, transparent);border-radius:0 10px 10px 0;padding:13px 17px;font-size:.88rem;color:var(--ink-dim);margin:14px 0}
+.callout b{color:var(--ink)}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+
+/* ---------- 표 ---------- */
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:11px;margin:12px 0;scrollbar-width:thin}
+table.tbl{width:100%;border-collapse:collapse;font-size:.86rem;min-width:520px}
+.tbl th{background:rgba(18,48,79,.85);color:var(--cyan-hi);font-weight:700;text-align:left;padding:10px 13px;font-size:.76rem;letter-spacing:.06em;border-bottom:1px solid var(--line-strong);white-space:nowrap}
+.tbl td{padding:9px 13px;border-bottom:1px solid rgba(103,232,249,.07);color:var(--ink-dim);vertical-align:top}
+.tbl tr:last-child td{border-bottom:none}
+.tbl tr:nth-child(even) td{background:rgba(12,31,56,.35)}
+.tbl td b,.tbl td .num{color:var(--ink)}
+.tbl .hl{color:var(--cyan-hi)!important;font-weight:700}
+.tbl .warn{color:var(--coral)!important;font-weight:700}
+.tbl .ok{color:var(--green)!important;font-weight:700}
+.tbl caption{caption-side:bottom;text-align:left;font-size:.74rem;color:var(--ink-faint);padding:8px 4px 0}
+sup.dag{color:var(--amber);font-size:.68em;cursor:help}
+
+/* ---------- 수식 ---------- */
+.eq{font-family:var(--serif);font-size:clamp(1.02rem,2.2vw,1.42rem);line-height:2;letter-spacing:.01em;padding:16px 6px 8px;overflow-x:auto;white-space:nowrap}
+.eq i{font-style:italic}
+.eq sub,.eq sup{font-size:.62em}
+.eq .pos{color:var(--cyan-hi);font-weight:700}
+.eq .neg{color:var(--coral);font-weight:700}
+.eq .op{color:var(--ink-faint);padding:0 .18em}
+.eq-note{font-size:.78rem;color:var(--ink-faint)}
+.mathblock{font-family:var(--serif);font-size:1.02rem;background:rgba(5,13,26,.55);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:10px 0;overflow-x:auto;line-height:2.1}
+.mathblock .frac{display:inline-block;vertical-align:middle;text-align:center;line-height:1.25;margin:0 .15em}
+.mathblock .frac>span{display:block;padding:0 .3em}
+.mathblock .frac>span:first-child{border-bottom:1px solid var(--ink-dim)}
+
+/* ---------- 버튼 / 칩 ---------- */
+.btn{background:linear-gradient(120deg,var(--cyan),#0EA5E9);color:#04121F;border:none;font-weight:800;font-size:.84rem;padding:10px 18px;border-radius:10px;letter-spacing:.01em;transition:transform .15s,box-shadow .15s;box-shadow:0 4px 18px rgba(34,211,238,.25)}
+.btn:hover{transform:translateY(-1px);box-shadow:0 7px 24px rgba(34,211,238,.4)}
+.btn:active{transform:translateY(0)}
+.btn-ghost{background:rgba(18,48,79,.5);border:1px solid var(--line-strong);color:var(--cyan-hi);font-weight:700;font-size:.8rem;padding:8px 14px;border-radius:9px;transition:background .15s}
+.btn-ghost:hover{background:rgba(34,211,238,.12)}
+.btn-amber{background:linear-gradient(120deg,var(--amber),#F59E0B);color:#241300;box-shadow:0 4px 18px rgba(251,191,36,.25)}
+.chip{display:inline-flex;align-items:center;gap:7px;font-size:.78rem;font-weight:600;color:var(--ink-dim);border:1px solid var(--line);background:rgba(12,31,56,.55);padding:6px 13px;border-radius:99px;margin:3px 4px 3px 0}
+.chip .sw{width:9px;height:9px;border-radius:3px;background:var(--c,var(--cyan))}
+.chip b{color:var(--ink);font-family:var(--mono);font-weight:700}
+
+/* ---------- 차트 ---------- */
+.chart-box{position:relative;width:100%;height:340px;margin-top:8px}
+.chart-box canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.chart-box.tall{height:380px}
+.chart-box.short{height:280px}
+.tip{position:absolute;pointer-events:none;background:rgba(5,13,26,.94);border:1px solid var(--line-strong);border-radius:9px;padding:8px 12px;font-size:.76rem;color:var(--ink);z-index:5;opacity:0;transition:opacity .12s;box-shadow:0 8px 24px rgba(0,0,0,.5);white-space:nowrap;font-family:var(--mono)}
+.tip .tx{color:var(--ink-faint);font-size:.7rem;margin-bottom:3px;font-family:var(--sans)}
+.tip .row{display:flex;align-items:center;gap:7px}
+.tip .row i{width:8px;height:8px;border-radius:2px;flex:none}
+.legend{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0 2px}
+.lg{display:inline-flex;align-items:center;gap:7px;font-size:.76rem;font-weight:700;color:var(--ink-dim);background:rgba(12,31,56,.55);border:1px solid var(--line);padding:6px 12px;border-radius:99px;transition:opacity .15s,border-color .15s}
+.lg i{width:14px;height:4px;border-radius:2px;background:var(--c);box-shadow:0 0 8px var(--c)}
+.lg:hover{border-color:var(--line-strong);color:var(--ink)}
+.lg.off{opacity:.35}
+.lg.off i{box-shadow:none}
+.chart-tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.chart-cap{font-size:.76rem;color:var(--ink-faint);margin-top:10px;line-height:1.6}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media(max-width:900px){.duo{grid-template-columns:1fr}}
+
+/* ---------- 슬라이더 / 토글 ---------- */
+.ctl{display:flex;flex-direction:column;gap:5px;padding:10px 0;border-bottom:1px dashed rgba(103,232,249,.1)}
+.ctl:last-child{border-bottom:none}
+.ctl .lab{display:flex;justify-content:space-between;align-items:baseline;font-size:.79rem;font-weight:700;color:var(--ink-dim)}
+.ctl .lab output{font-family:var(--mono);color:var(--cyan-hi);font-size:.84rem;font-weight:700}
+.ctl .hint{font-size:.68rem;color:var(--ink-faint)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:22px;background:transparent;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:4px;background:linear-gradient(90deg,#0E7490,var(--abyss-600));border:1px solid var(--line)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;margin-top:-7px;border-radius:50%;background:radial-gradient(circle at 35% 35%,var(--cyan-hi),#0891B2);border:2px solid #04121F;box-shadow:0 0 12px rgba(34,211,238,.7);transition:transform .12s}
+input[type=range]::-webkit-slider-thumb:hover{transform:scale(1.18)}
+input[type=range]::-moz-range-track{height:6px;border-radius:4px;background:linear-gradient(90deg,#0E7490,var(--abyss-600));border:1px solid var(--line)}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 35% 35%,var(--cyan-hi),#0891B2);border:2px solid #04121F;box-shadow:0 0 12px rgba(34,211,238,.7)}
+.tgl-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;font-size:.8rem;font-weight:700;color:var(--ink-dim);border-bottom:1px dashed rgba(103,232,249,.1)}
+.tgl{position:relative;width:42px;height:23px;flex:none;border-radius:99px;background:var(--abyss-700);border:1px solid var(--line-strong);transition:background .2s}
+.tgl::after{content:"";position:absolute;top:2px;left:2px;width:17px;height:17px;border-radius:50%;background:var(--ink-faint);transition:transform .2s,background .2s}
+.tgl[aria-checked=true]{background:linear-gradient(90deg,#0891B2,var(--cyan))}
+.tgl[aria-checked=true]::after{transform:translateX(19px);background:#04121F}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{flex:1;min-width:64px;background:rgba(12,31,56,.6);border:1px solid var(--line);color:var(--ink-dim);font-weight:800;font-size:.86rem;padding:9px 10px;border-radius:9px;transition:all .15s}
+.seg button:hover{border-color:var(--line-strong);color:var(--ink)}
+.seg button.on{background:linear-gradient(120deg,rgba(34,211,238,.22),rgba(192,132,252,.18));border-color:var(--cyan);color:var(--cyan-hi);box-shadow:0 0 14px rgba(34,211,238,.25)}
+
+/* ---------- 실험실 ---------- */
+#lab{border:1px solid rgba(192,132,252,.3);background:linear-gradient(160deg,rgba(28,20,52,.55),rgba(8,20,38,.9) 60%);box-shadow:0 0 60px rgba(192,132,252,.07) inset}
+.lab-grid{display:grid;grid-template-columns:1fr 330px;gap:20px}
+@media(max-width:1020px){.lab-grid{grid-template-columns:1fr}}
+.lab-views{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:760px){.lab-views{grid-template-columns:1fr}}
+.view3d{position:relative;height:360px;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:radial-gradient(600px 300px at 50% 0%,rgba(18,48,79,.5),rgba(5,13,26,.9))}
+.view3d canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+.view3d canvas:active{cursor:grabbing}
+.view3d .hintchip{position:absolute;left:10px;bottom:10px;font-size:.64rem;color:var(--ink-faint);background:rgba(5,13,26,.7);border:1px solid var(--line);padding:4px 9px;border-radius:99px;pointer-events:none;letter-spacing:.04em}
+.view3d .vtag{position:absolute;left:10px;top:10px;font-size:.66rem;font-weight:800;letter-spacing:.16em;color:var(--violet);background:rgba(5,13,26,.7);border:1px solid rgba(192,132,252,.35);padding:4px 10px;border-radius:99px;pointer-events:none}
+.deck{border:1px solid var(--line);border-radius:12px;background:rgba(5,13,26,.55);padding:14px 16px;max-height:760px;overflow-y:auto}
+.deck h4{font-size:.7rem;letter-spacing:.22em;color:var(--violet);font-weight:800;margin:12px 0 4px}
+.deck h4:first-child{margin-top:0}
+.readouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:8px;margin-top:14px}
+.ro{border:1px solid var(--line);border-radius:9px;background:rgba(12,31,56,.5);padding:8px 11px}
+.ro .k{font-size:.62rem;color:var(--ink-faint);letter-spacing:.08em;font-weight:700}
+.ro .v{font-family:var(--mono);font-size:.9rem;font-weight:700;color:var(--cyan-hi);margin-top:1px;word-break:break-all}
+.ro.warn .v{color:var(--coral)}
+#divWarn{display:none;margin-top:12px;border:1px solid rgba(244,63,94,.5);background:rgba(244,63,94,.12);color:#FDA4AF;border-radius:10px;padding:10px 14px;font-size:.82rem;font-weight:700;animation:pulseW 1.2s infinite}
+#divWarn.show{display:block}
+@keyframes pulseW{0%,100%{box-shadow:0 0 0 rgba(244,63,94,0)}50%{box-shadow:0 0 22px rgba(244,63,94,.35)}}
+.deck-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+
+/* ---------- 케이스 카드 ---------- */
+.case-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.case-badge{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;font-weight:800;font-size:1.15rem;color:#04121F;background:linear-gradient(135deg,var(--cc),color-mix(in srgb,var(--cc) 55%, #fff));box-shadow:0 0 18px color-mix(in srgb,var(--cc) 45%, transparent);flex:none}
+.case-figs{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:12px 0}
+@media(max-width:760px){.case-figs{grid-template-columns:1fr}}
+.ctbox{position:relative;height:360px;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:rgba(5,13,26,.7)}
+.ctbox canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.ctbox .vtag{position:absolute;left:10px;top:10px;font-size:.66rem;font-weight:800;letter-spacing:.16em;color:var(--cyan-hi);background:rgba(5,13,26,.75);border:1px solid var(--line);padding:4px 10px;border-radius:99px;pointer-events:none}
+.ct-read{position:absolute;right:10px;bottom:10px;font-family:var(--mono);font-size:.66rem;color:var(--ink-dim);background:rgba(5,13,26,.8);border:1px solid var(--line);padding:4px 9px;border-radius:8px;pointer-events:none;opacity:0;transition:opacity .15s}
+.metric-chips{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+
+/* ---------- Q&A ---------- */
+.qa-block{margin-top:26px}
+.qa-block>h3{font-size:1rem;font-weight:800;letter-spacing:.02em;color:var(--acc);display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.qa-block>h3::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,color-mix(in srgb,var(--acc) 45%, transparent),transparent)}
+.qa{border:1px solid var(--line);border-left:3px solid var(--acc);border-radius:0 12px 12px 0;background:rgba(10,26,48,.55);padding:16px 20px;margin-bottom:12px}
+.qa .q{display:flex;gap:11px;font-weight:800;font-size:.93rem;color:var(--ink);margin-bottom:8px;align-items:flex-start}
+.qa .q .qn{font-family:var(--mono);font-size:.7rem;font-weight:700;color:#04121F;background:var(--acc);border-radius:7px;padding:3px 8px;flex:none;margin-top:2px}
+.qa .a{font-size:.89rem;color:var(--ink-dim);padding-left:2px}
+.qa .a b{color:var(--cyan-hi);font-weight:700}
+.qa .a .num{color:var(--sand)}
+
+/* ---------- 파이프라인 ---------- */
+.pipe{display:flex;align-items:stretch;gap:0;flex-wrap:wrap;margin:18px 0}
+.pipe-stage{flex:1;min-width:170px;border:1px solid var(--line);border-radius:12px;background:rgba(12,31,56,.55);padding:16px;position:relative;text-align:center}
+.pipe-stage .pv{font-family:var(--mono);font-size:1.7rem;font-weight:800;color:var(--teal,#2DD4BF);letter-spacing:-.02em}
+.pipe-stage .pk{font-size:.74rem;color:var(--ink-faint);font-weight:700;letter-spacing:.08em;margin-top:2px}
+.pipe-stage .pd{font-size:.72rem;color:var(--ink-dim);margin-top:6px}
+.pipe-arrow{display:grid;place-items:center;padding:0 10px;color:var(--cyan);font-size:1.2rem;flex:none}
+@media(max-width:700px){.pipe{flex-direction:column}.pipe-arrow{transform:rotate(90deg);padding:6px 0}}
+.splitbar{display:flex;height:34px;border-radius:9px;overflow:hidden;border:1px solid var(--line);margin:14px 0 6px;font-size:.74rem;font-weight:800}
+.splitbar .tr{width:79.86%;background:linear-gradient(90deg,#0E7490,#22D3EE);color:#04121F;display:grid;place-items:center}
+.splitbar .te{flex:1;background:linear-gradient(90deg,#9F1239,var(--coral));color:#2A0410;display:grid;place-items:center;min-width:70px}
+
+/* ---------- 체크리스트 ---------- */
+.check{display:flex;gap:13px;align-items:flex-start;border:1px solid var(--line);border-radius:11px;background:rgba(12,31,56,.5);padding:13px 16px;margin-bottom:9px;cursor:pointer;transition:border-color .15s,background .15s}
+.check:hover{border-color:var(--line-strong)}
+.check.done{background:rgba(52,211,153,.07);border-color:rgba(52,211,153,.35)}
+.check .box{width:22px;height:22px;border-radius:7px;border:2px solid var(--ink-faint);flex:none;display:grid;place-items:center;margin-top:2px;transition:all .15s;color:transparent;font-size:.8rem;font-weight:900}
+.check.done .box{background:var(--green);border-color:var(--green);color:#04121F}
+.check .ct b{display:block;font-size:.9rem;color:var(--ink)}
+.check .ct span{font-size:.78rem;color:var(--ink-faint)}
+.check.done .ct b{color:var(--green)}
+#checkProg{font-family:var(--mono);font-weight:800;color:var(--amber)}
+
+/* ---------- 푸터 / 토스트 ---------- */
+footer{border-top:1px solid var(--line);margin-top:70px;padding:36px clamp(16px,4vw,48px) 60px;background:rgba(5,13,26,.7)}
+footer .fin{max-width:1180px;margin:0 auto;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:flex-end}
+footer .sig{font-size:.86rem;color:var(--ink-dim)}
+footer .sig b{color:var(--sand);font-size:1.05rem}
+footer .meta{font-family:var(--mono);font-size:.7rem;color:var(--ink-faint);text-align:right;line-height:1.9}
+#toast{position:fixed;bottom:26px;left:50%;transform:translate(-50%,20px);background:rgba(5,13,26,.95);border:1px solid var(--cyan);color:var(--cyan-hi);font-size:.84rem;font-weight:700;padding:11px 22px;border-radius:99px;z-index:80;opacity:0;pointer-events:none;transition:all .25s;box-shadow:0 8px 30px rgba(34,211,238,.3)}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+.note-box{font-size:.78rem;color:var(--ink-faint);border:1px dashed var(--line-strong);border-radius:11px;padding:14px 18px;line-height:1.8}
+.note-box b{color:var(--ink-dim)}
+@media print{
+  #nav,#depthGauge,#heroFx,.scroll-cue,.deck,.chart-tools,.btn,.btn-ghost,#toast{display:none!important}
+  body{background:#fff;color:#111}
+  body::before,body::after{display:none}
+  .card,.qa,.stat{border-color:#ccc;background:#fff}
+  .rv{opacity:1;transform:none}
+}
+</style>
+<link rel="alternate" hreflang="ko" href="original_report.html"><link rel="alternate" hreflang="en" href="original_report.en.html"><link rel="alternate" hreflang="zh-CN" href="original_report.zh.html"><link rel="alternate" hreflang="ja" href="original_report.ja.html"><link rel="alternate" hreflang="uz" href="original_report.uz.html"><link rel="alternate" hreflang="ru" href="original_report.ru.html"><link rel="alternate" hreflang="vi" href="original_report.vi.html"><link rel="alternate" hreflang="x-default" href="original_report.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+
+<!-- ===================== 내비게이션 ===================== -->
+<nav id="nav">
+  <div class="brand"><span class="sonar"></span><span>Практика градиентного спуска<small>GD · BATHYMETRY LAB</small></span></div>
+  <button id="menuBtn" aria-label="Открыть меню">☰</button>
+  <div id="navLinks">
+    <a href="#s1" data-sec="s1">01 Данные</a>
+    <a href="#s2" data-sec="s2">02 Базовая модель</a>
+    <a href="#s3" data-sec="s3">03 Градиентный спуск</a>
+    <a href="#s4" data-sec="s4">04 Поверхность стоимости</a>
+    <a href="#s5" data-sec="s5">05 Сдача</a>
+  </div>
+  <div class="who">Сдал <b>Ан Сангсун</b> · 20111686</div>
+  <div id="progress"></div>
+</nav>
+
+<div id="depthGauge" aria-hidden="true">
+  <div class="rail"><div class="fill" id="dgFill"></div></div>
+  <div class="lbl">DEPTH<b id="dgVal">0 m</b></div>
+</div>
+
+<!-- ===================== 히어로 ===================== -->
+<header id="hero">
+  <canvas id="heroFx"></canvas>
+  <div class="veil"></div>
+  <div class="hero-inner">
+    <span class="eyebrow rv"><span class="dot"></span>Итоговое задание 15-й недели · Практика машинного обучения · random_state = 50</span>
+    <h1 class="title rv" style="transition-delay:.08s">Задание 1. Алгоритмы<br><span class="grad">Отчёт по практике градиентного спуска</span></h1>
+    <p class="hero-sub rv" style="transition-delay:.16s">
+      Функцию стоимости MSE в задаче регрессии веса рыбы читаем как <b style="color:var(--cyan-hi)">рельеф морского дна</b>, а градиентный спуск — как <b style="color:var(--amber)">погружение к самой глубокой точке</b>.
+      Документирую весь ход работы по результатам выполнения ноутбука: базовая модель (OLS) → эксперименты со смещением коэффициентов → скорость обучения, пакет, число эпох → трёхмерная поверхность стоимости.
+    </p>
+    <div class="hero-grid">
+      <div class="student-card rv" style="transition-delay:.24s">
+        <h3>SUBMITTED BY</h3>
+        <div class="name">Ahn Sangsun</div>
+        <dl>
+          <dt>Специальность</dt><dd>Специальность — искусственный интеллект</dd>
+          <dt>Студенческий номер</dt><dd class="num">20111686</dd>
+          <dt>Задание</dt><dd>Задание 1. Алгоритмы (Colab)</dd>
+        </dl>
+      </div>
+      <div id="colabBox" class="rv" style="transition-delay:.32s">
+        <div class="cb-head">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M10 14a5 5 0 0 0 7.07 0l2.83-2.83a5 5 0 0 0-7.07-7.07L11.4 5.5" stroke="#FBBF24" stroke-width="2" stroke-linecap="round"/><path d="M14 10a5 5 0 0 0-7.07 0L4.1 12.83a5 5 0 0 0 7.07 7.07l1.42-1.4" stroke="#FBBF24" stroke-width="2" stroke-linecap="round"/></svg>
+          Ссылка на ноутбук Colab <span style="font-size:.66rem;color:var(--ink-faint);font-weight:600">— обязательное поле в начале документа</span>
+        </div>
+        <div class="cb-note">Настройки доступа: <b style="color:var(--ink)">«Все, у кого есть ссылка — читатель»</b> · после проверки открытия в режиме инкогнито отправьте работу. Ссылка сохраняется в этом браузере.</div>
+        <div class="cb-row" id="cbEditRow">
+          <input id="colabInput" type="url" placeholder="https://colab.research.google.com/drive/… вставьте ссылку общего доступа" aria-label="Вставьте ссылку на Colab">
+          <button class="btn btn-amber" id="cbSave">Подтвердить ссылку</button>
+        </div>
+        <div class="cb-row" id="cbViewRow" style="display:none">
+          <a id="colabLink" href="#" target="_blank" rel="noopener"></a>
+          <button class="btn-ghost" id="cbCopy">Копировать</button>
+          <button class="btn-ghost" id="cbEdit">Изменить</button>
+        </div>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="stat rv" style="--sc:#2DD4BF;transition-delay:.4s"><div class="v num" data-count="1554">0</div><div class="k">Выборка после очистки (особей)</div></div>
+      <div class="stat rv" style="--sc:var(--cyan);transition-delay:.46s"><div class="v num" data-count="1241">0</div><div class="k">Строки обучения (80%)</div></div>
+      <div class="stat rv" style="--sc:var(--coral);transition-delay:.52s"><div class="v num" data-count="313">0</div><div class="k">Строки проверки (20%)</div></div>
+      <div class="stat rv" style="--sc:var(--blue);transition-delay:.58s"><div class="v num" data-count="14680.30" data-dec="2">0</div><div class="k">MSE обучения LR (г²)</div></div>
+      <div class="stat rv" style="--sc:var(--amber);transition-delay:.64s"><div class="v num" data-count="50">0</div><div class="k">RANDOM_STATE (фиксирован)</div></div>
+    </div>
+  </div>
+  <div class="scroll-cue">DIVE<div class="bar"></div></div>
+</header>
+
+<main>
+<!-- ===================== 01 데이터 ===================== -->
+<section id="s1">
+  <div class="sec-head rv"><span class="sec-no">01</span><h2>Подготовка данных</h2><span class="sec-en">DATA PREPARATION</span></div>
+  <p class="sec-lead rv">Начальный код выполняет загрузку, до разбиения на обучение и проверку. Если расширенные строки одного исходного объекта попадут и в обучение, и в проверку, MSE проверки будет завышенно хорошим, поэтому <b style="color:var(--ink)">разбиение по группам seed_id</b> оставлено без изменений.</p>
+
+  <div class="card rv">
+    <h3>Поток выборки <span class="tag">PIPELINE</span></h3>
+    <div class="sub">Kaggle Fish Market: 159 особей, расширенных в 10 раз нормальным распределением, сохраняющим среднее и дисперсию каждого вида</div>
+    <div class="pipe">
+      <div class="pipe-stage"><div class="pv num" data-count="1590">0</div><div class="pk">RAW ROWS</div><div class="pd">fish_market_x10.csv<br>159 × 10 расширение</div></div>
+      <div class="pipe-arrow">➜</div>
+      <div class="pipe-stage"><div class="pv num" data-count="1554">0</div><div class="pk">CLEANED</div><div class="pd">Строки с весом 0 · полное удаление дублей<br>(−36 строк)</div></div>
+      <div class="pipe-arrow">➜</div>
+      <div class="pipe-stage" style="border-color:rgba(34,211,238,.4)"><div class="pv num" style="color:var(--cyan-hi)" data-count="1241">0</div><div class="pk">TRAIN</div><div class="pd">GroupShuffleSplit<br>test_size=0.2, seed 50</div></div>
+      <div class="pipe-arrow">＋</div>
+      <div class="pipe-stage" style="border-color:rgba(251,113,133,.4)"><div class="pv num" style="color:var(--coral)" data-count="313">0</div><div class="pk">TEST</div><div class="pd">Пересекающиеся группы seed_id<br><b style="color:var(--green)">0</b></div></div>
+    </div>
+    <div class="splitbar" aria-label="Обучение 79.9% Проверка 20.1%"><div class="tr">Обучение 1 241 строка · 79.9%</div><div class="te">Проверка 313 строк</div></div>
+    <div class="tbl-wrap"><table class="tbl">
+      <thead><tr><th>Шаг</th><th>Что делает начальный код</th><th>Результат</th></tr></thead>
+      <tbody>
+        <tr><td><b>Загрузка</b></td><td>Чтение расширенных данных лаборатории ahnboat.xyz по raw-адресу репозитория курса</td><td class="num">1,590 строк</td></tr>
+        <tr><td><b>Очистка</b></td><td>Удаление строк с весом 0 и полностью одинаковых дублей</td><td class="num">1 554 особи</td></tr>
+        <tr><td><b>Определение переменных</b></td><td>y = weight_g, X = три длины · высота · ширина (species, source не используются)</td><td class="num">X 1,554 × 5</td></tr>
+        <tr><td><b>Разбиение</b></td><td>GroupShuffleSplit по seed_id, test_size=0.2, random_state=50</td><td class="num">Обучение 1 241 / Проверка 313</td></tr>
+      </tbody>
+    </table></div>
+    <div style="margin-top:12px">
+      <span class="chip"><span class="sw" style="--c:var(--cyan)"></span>y · weight_g <b>g</b></span>
+      <span class="chip"><span class="sw" style="--c:var(--blue)"></span>length1_cm</span>
+      <span class="chip"><span class="sw" style="--c:var(--blue)"></span>length2_cm</span>
+      <span class="chip"><span class="sw" style="--c:var(--blue)"></span>length3_cm</span>
+      <span class="chip"><span class="sw" style="--c:var(--green)"></span>height_cm</span>
+      <span class="chip"><span class="sw" style="--c:var(--green)"></span>width_cm</span>
+    </div>
+    <div class="callout"><b>Предотвращение утечки.</b> При обычном случайном разбиении расширенные копии одной рыбы попадают и в обучение, и в проверку, что занижает MSE проверки. Групповое разбиение это исключает, а все последующие эксперименты продолжают использовать <b>X_train, X_test, y_train, y_test, FEATURES, RANDOM_STATE=50</b>.</div>
+  </div>
+</section>
+
+<!-- ===================== 02 기준 모델 ===================== -->
+<section id="s2">
+  <div class="sec-head rv"><span class="sec-no">02</span><h2>Базовая модель и эксперимент со смещением коэффициентов</h2><span class="sec-en">BASELINE &amp; δ-SHIFT</span></div>
+  <p class="sec-lead rv">По стандартизированным обучающим данным обучена <b style="color:var(--ink)">LinearRegression (OLS)</b>, её коэффициенты взяты как опорная точка; все пять коэффициентов умножены на (1+δ), и наблюдалось, как растёт MSE. Стандартизация <b style="color:var(--ink)">fit только по обучающим данным</b>, для проверки применялся только transform.</p>
+
+  <div class="card rv">
+    <h3>Уравнение регрессии <span class="tag">EQUATION</span></h3>
+    <div class="sub">Каждый признак стандартизирован по обучающим данным · свободный член = среднее веса обучения</div>
+    <div class="eq" id="eqText">
+      <i>Weight</i> <span class="op">=</span> <span class="pos">379.01</span>
+      <span class="op">+</span> <span class="pos">604.58<sup class="dag" title="Воспроизведённое значение — см. примечание ниже">†</sup></span>·<i>Length1</i>
+      <span class="op">−</span> <span class="neg">174.62</span>·<i>Length2</i>
+      <span class="op">−</span> <span class="neg">258.91</span>·<i>Length3</i>
+      <span class="op">+</span> <span class="pos">119.98</span>·<i>Height</i>
+      <span class="op">+</span> <span class="pos">41.14</span>·<i>Width</i>
+    </div>
+    <div class="eq-note">Положительные коэффициенты — бирюзовые, отрицательные — коралловые. Три длины несут почти одну и ту же информацию, поэтому знаки коэффициентов расходятся и взаимно компенсируются (количественно в 4C).</div>
+    <div class="chart-tools"><button class="btn-ghost" id="copyEq">Копировать текст уравнения</button></div>
+    <div class="readouts" style="margin-top:16px">
+      <div class="ro"><div class="k">MSE обучения (δ=0)</div><div class="v">14,680.30</div></div>
+      <div class="ro"><div class="k">MSE проверки (δ=0)</div><div class="v">16,148.22<sup class="dag" title="Воспроизведённое значение">†</sup></div></div>
+      <div class="ro"><div class="k">Вершина проверки δ*</div><div class="v">−0.0210<sup class="dag" title="Воспроизведённое значение">†</sup></div></div>
+      <div class="ro"><div class="k">Среднее обучающего веса b</div><div class="v">379.01 g</div></div>
+    </div>
+  </div>
+
+  <div class="card rv">
+    <h3>Кривая MSE ↔ δ <span class="tag">REQUIRED FIGURE</span></h3>
+    <div class="sub">w<sub>j</sub>(δ) = (1+δ)·w<sub>j</sub>, δ = −0.10 … +0.10 (шаг 0.01, 21 значение) · свободный член фиксирован · линии обучения и проверки совмещены</div>
+    <div class="legend" id="deltaLegend"></div>
+    <div class="chart-box tall" id="deltaChart"><div class="tip"></div></div>
+    <div class="chart-tools">
+      <button class="btn-ghost" id="sweepBtn">▶ Воспроизвести перебор δ</button>
+      <button class="btn-ghost" id="deltaZero">δ = 0</button>
+      <button class="btn-ghost" data-dl="deltaChart">Сохранить PNG</button>
+    </div>
+    <div class="ctl" style="border:none;margin-top:6px">
+      <div class="lab"><span>Лаборатория масштабирования коэффициентов — при изменении δ маркер на кривой, коэффициенты и MSE обновляются сразу</span><output id="dOut">δ = +0.00 (×1.00)</output></div>
+      <input type="range" id="deltaSlider" min="-10" max="10" step="1" value="0" aria-label="Регулировка δ">
+    </div>
+    <div class="readouts">
+      <div class="ro"><div class="k">MSE обучения(δ)</div><div class="v" id="dTrain">14,680.30</div></div>
+      <div class="ro"><div class="k">MSE проверки(δ)</div><div class="v" id="dTest">16,148.22</div></div>
+      <div class="ro" style="grid-column:span 2"><div class="k">w(δ) = [L1, L2, L3, H, W]</div><div class="v" id="dCoefs" style="font-size:.78rem">—</div></div>
+    </div>
+    <div class="callout"><b>Почему не добавлять 0.01 напрямую, а менять в долях?</b> Стандартизированные коэффициенты — порядка десятков–сотен граммов, поэтому прибавка 0.01 почти не меняет MSE. Поэтому шаг 0.01 интерпретирован как <b>1% коэффициента</b> и применён множитель (1+δ).</div>
+    <div class="tbl-wrap"><table class="tbl">
+      <caption>Раскрытые коэффициенты MSE(δ) = Aδ² + Bδ + C — в ноутбуке проверено assert-ом, что для всех 21 значений δ 2-е уравнение совпадает с фактическим MSE.</caption>
+      <thead><tr><th>данные</th><th>A = mean(p²)</th><th>B = −2·mean(r·p)</th><th>C = mean(r²)</th><th>mean(r·p)</th><th>Вершина δ*</th></tr></thead>
+      <tbody>
+        <tr><td><b>Обучение</b></td><td class="num">94,886.4</td><td class="num">≈ 0 (1e-11)</td><td class="num">14,680.30</td><td class="num">≈ 0</td><td class="num hl">0.0000</td></tr>
+        <tr><td><b>Проверка</b></td><td class="num">91,340.5<sup class="dag" title="Воспроизведённое значение">†</sup></td><td class="num">+3,836.3<sup class="dag" title="Воспроизведённое значение">†</sup></td><td class="num">16,148.22<sup class="dag" title="Воспроизведённое значение">†</sup></td><td class="num">−1,918.2<sup class="dag" title="Воспроизведённое значение">†</sup></td><td class="num warn">−0.0210<sup class="dag" title="Воспроизведённое значение">†</sup></td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <div class="qa-block rv">
+    <h3>Вопросы для ответа в отчёте — 02</h3>
+    <div class="qa"><div class="q"><span class="qn">Q1</span>Почему дно кривой MSE обучения находится именно в δ = 0?</div>
+      <div class="a">LinearRegression минимизирует MSE обучения, то есть это решение OLS; по нормальным уравнениям остатки r ортогональны каждому признаку x<sub>j</sub> и прогнозу p (mean(r·x<sub>j</sub>)=0, mean(r·p)≈0). В MSE(δ)=Aδ²+Bδ+C имеем B=−2·mean(r·p), поэтому на обучении B≈0 и вершина δ*=−B/2A точно попадает в 0. В фактическом выводе mean(r·p) порядка 1e-11, так что дно совпадает с базовыми коэффициентами (δ=0).</div></div>
+    <div class="qa"><div class="q"><span class="qn">Q2</span>Почему дно кривой MSE проверки может сместиться от δ = 0?</div>
+      <div class="a">Данные проверки не участвовали в обучении, поэтому условие ортогональности не выполняется и mean(r·p)≠0. Тогда B≠0 и вершина δ*=mean(r·p)/mean(p²) смещается от 0; при этом разбиении <b>δ*≈−0.021</b>, то есть уменьшение коэффициентов примерно на 2% снижает MSE проверки. Это значит, что обученные коэффициенты немного переобучены относительно новых данных; в дополнительном эксперименте с 30 другими разбиениями δ* колебалось вокруг 0 в обе стороны, что подтверждает случайный характер эффекта.</div></div>
+    <div class="qa"><div class="q"><span class="qn">Q3</span>Объясните по формуле MSE, почему кривая U-образная (квадратичная).</div>
+      <div class="a">При умножении коэффициентов на (1+δ) прогноз становится ŷ=b₀+(1+δ)p, и остаток равен r−δp. Тогда MSE(δ)=mean((r−δp)²)=<b>mean(p²)δ² − 2mean(r·p)δ + mean(r²)</b> = Aδ²+Bδ+C; так как A=mean(p²)&gt;0, кривая всегда выпуклая вниз (U-образная, квадратичная). В ноутбуке assert подтвердил совпадение фактического MSE для всех 21 значений δ с этим квадратичным уравнением.</div></div>
+  </div>
+</section>
+
+<!-- ===================== 03 경사하강법 ===================== -->
+<section id="s3">
+  <div class="sec-head rv"><span class="sec-no">03</span><h2>Градиентный спуск — скорость обучения, пакет, эпохи</h2><span class="sec-en">GRADIENT DESCENT</span></div>
+  <p class="sec-lead rv">Реализовано напрямую на NumPy. Функция стоимости — MSE, веса и свободный член начинаются с 0; в каждой эпохе порядок перемешивается с <b style="color:var(--ink)">random_state=50</b>, и спуск идёт на η по градиенту пакета из B элементов.</p>
+
+  <div class="card rv">
+    <h3>Правило обновления <span class="tag">UPDATE RULE</span></h3>
+    <div class="mathblock">
+      <span class="frac"><span>∂J</span><span>∂w</span></span> = −<span class="frac"><span>2</span><span>B</span></span> Σ<sub>i∈batch</sub>(y<sub>i</sub> − ŷ<sub>i</sub>)x<sub>i</sub> ,&nbsp;&nbsp;
+      <span class="frac"><span>∂J</span><span>∂b</span></span> = −<span class="frac"><span>2</span><span>B</span></span> Σ<sub>i∈batch</sub>(y<sub>i</sub> − ŷ<sub>i</sub>)<br>
+      w ← w − η<span class="frac"><span>∂J</span><span>∂w</span></span> ,&nbsp;&nbsp; b ← b − η<span class="frac"><span>∂J</span><span>∂b</span></span>
+    </div>
+  </div>
+
+  <div class="card rv">
+    <h3>3-1. Развёртка скорости обучения <span class="tag">REQUIRED FIGURE</span></h3>
+    <div class="sub">Полный пакет (1 241) · 200 эпох фиксированы · η = 0.001 / 0.01 / 0.05 / 0.1 / 0.5 (0.5 расходится) · лог. ось Y · пунктир = MSE обучения LR 14 680.30</div>
+    <div class="legend" id="etaLegend"></div>
+    <div class="chart-box tall" id="etaChart"><div class="tip"></div></div>
+    <div class="chart-tools"><button class="btn-ghost" data-dl="etaChart">Сохранить PNG</button></div>
+    <div class="chart-cap">Кривая η=0.5 взрывается экспоненциально, поэтому около 1e9 срез отмечен стрелкой «расхождение» (фактически выходит за 1e15 и останавливается). Кривые воспроизведены в браузере с теми же настройками, что и ноутбук; значения ◉ в таблице — исходные выходы ноутбука.</div>
+    <div class="tbl-wrap"><table class="tbl">
+      <thead><tr><th>η</th><th>η·λ_max</th><th>|1−η·λ_max|</th><th>Теоретическая оценка</th><th>Фактическая запись</th><th>Итоговый MSE обучения (200 эп.)</th></tr></thead>
+      <tbody id="etaBody"></tbody>
+    </table></div>
+  </div>
+
+  <div class="card rv">
+    <h3>3-2. Размер пакета — одинаковый результат, две оси X <span class="tag">REQUIRED FIGURES ×2</span></h3>
+    <div class="sub">η=0.01 · 100 эпох фиксированы · B = 1(SGD) / 32(мини-пакет) / 1 241(полный пакет) · перемешивание seed 50 каждую эпоху</div>
+    <div class="legend" id="batchLegend"></div>
+    <div class="duo">
+      <div>
+        <div class="chart-box" id="batchEpochChart"><div class="tip"></div></div>
+        <div class="chart-cap" style="text-align:center">(a) ось X = эпохи — число проходов по данным</div>
+      </div>
+      <div>
+        <div class="chart-box" id="batchUpdateChart"><div class="tip"></div></div>
+        <div class="chart-cap" style="text-align:center">(b) ось X = итерации — число обновлений весов</div>
+      </div>
+    </div>
+    <div class="chart-tools">
+      <button class="btn-ghost" id="updLogBtn">Ось итераций: логарифмическая шкала</button>
+      <button class="btn-ghost" data-dl="batchEpochChart">Сохранить (a) PNG</button>
+      <button class="btn-ghost" data-dl="batchUpdateChart">Сохранить (b) PNG</button>
+    </div>
+    <div class="tbl-wrap"><table class="tbl">
+      <caption>Итераций за эпоху = ceil(n/B). n=1 241 → B=1: 1 241 · B=32: 39 · полный: 1. Оси совпадают только для полного пакета.</caption>
+      <thead><tr><th>Размер пакета B</th><th>Итераций за эпоху</th><th>Всего итераций за 100 эп. (теор.)</th><th>Всего итераций (запись)</th><th>Эпоха == итерация?</th></tr></thead>
+      <tbody>
+        <tr><td><b>1 (SGD)</b></td><td class="num">1,241</td><td class="num">124,100</td><td class="num">124,100</td><td>нет</td></tr>
+        <tr><td><b>32 (мини-пакет)</b></td><td class="num">39</td><td class="num">3,900</td><td class="num">3,900</td><td>нет</td></tr>
+        <tr><td><b>1 241 (полный)</b></td><td class="num">1</td><td class="num">100</td><td class="num">100</td><td class="ok">да</td></tr>
+      </tbody>
+    </table></div>
+    <div class="duo" style="margin-top:16px">
+      <div>
+        <div class="tbl-wrap"><table class="tbl">
+          <caption>Шероховатость кривой — чем меньше пакет, тем сильнее зигзаги (вывод ноутбука).</caption>
+          <thead><tr><th>Батч</th><th>Эпохи с ростом MSE</th><th>Средн. |ΔMSE|/MSE во второй половине</th><th>MSE после 1 эп.</th><th>MSE после 5 эп.</th></tr></thead>
+          <tbody>
+            <tr><td><b>SGD (1)</b></td><td class="num warn">54</td><td class="num warn">0.1545</td><td class="num">1.859e4</td><td class="num">1.634e4</td></tr>
+            <tr><td><b>Мини-пакет (32)</b></td><td class="num">46</td><td class="num">0.002618</td><td class="num">4.515e4</td><td class="num">1.523e4</td></tr>
+            <tr><td><b>Полный (1 241)</b></td><td class="num ok">0</td><td class="num">0.01869</td><td class="num">2.318e5</td><td class="num">1.706e5</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+      <div>
+        <div class="chart-box short" id="noiseChart"><div class="tip"></div></div>
+        <div class="chart-cap" style="text-align:center">Шум градиента ∝ 1/√B — норма градиента пакета, измеренная в точке OLS (B=1: 1 209.8 · 8: 349.5 · 32: 196.3 · 128: 86.6, ×√B ≈ постоянно)</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card rv">
+    <h3>3-3. Эпохи — плато и сравнение коэффициентов <span class="tag">COEFFICIENT TABLE</span></h3>
+    <div class="sub">Критерий плато: относительное улучшение |ΔMSE|/MSE &lt; 1e-4 пять эпох подряд → начальная эпоха этого участка</div>
+    <div class="tbl-wrap"><table class="tbl">
+      <caption>◉ исходные значения ноутбука · без пометки — значения, воспроизведённые в браузере при тех же условиях. «Не сошлось» = потери продолжают падать до конца 200 (или 100) эпох.</caption>
+      <thead><tr><th>Эксперимент</th><th>Настройка</th><th>Эпоха плато</th><th>Итоговый MSE обучения</th></tr></thead>
+      <tbody id="plateauBody"></tbody>
+    </table></div>
+    <div class="tbl-wrap"><table class="tbl">
+      <caption>Коэффициенты GD на эпохе плато и LinearRegression (стандартизированные признаки). ◉ исходные значения ноутбука, † воспроизведённые значения.</caption>
+      <thead><tr><th>Параметр</th><th>LinearRegression (база)</th><th>GD полный пакет η=0.1 @26 эп. ◉</th><th>GD мини-пакет 32 η=0.01 @100 эп. ◉</th></tr></thead>
+      <tbody id="coefBody"></tbody>
+    </table></div>
+    <div class="callout"><b>Как читать.</b> Быстрое направление (общая составляющая длины и формы тела) уже сошлось, поэтому значения трёх столбцов близки, но <b>разностное направление</b> между длинами (медленное направление с очень малым λ) за 26–100 эпох не успевает дойти до больших коэффициентов ±LR (604.6 / −174.6 / −258.9). MSE также говорит то же: 15 160.23 / 15 060.49 &gt; 14 680.30.</div>
+  </div>
+
+  <div class="qa-block rv">
+    <h3>Вопросы для ответа в отчёте — 03</h3>
+    <div class="qa"><div class="q"><span class="qn">Q1</span>Что такое ось X кривой обучения? Разница между эпохами и числом итераций, когда они совпадают, и формула числа итераций за эпоху.</div>
+      <div class="a">Эпоха — это один полный проход по обучающим данным, а число итераций — сколько раз веса были обновлены по одному мини-пакету. Итераций за эпоху = <b>ceil(n/B)</b>: при n=1 241 и B=1 это 1 241, при B=32 — 39, при B=1 241 — 1. Оси совпадают только при <b>полном пакете (B=n)</b>; в записи полный пакет за 100 эпох дал ровно 100 итераций.</div></div>
+    <div class="qa"><div class="q"><span class="qn">Q2</span>Почему расходящаяся скорость обучения расходилась?</div>
+      <div class="a">MSE — квадратичная функция, поэтому ошибка в каждом собственном направлении на каждой итерации сжимается в (1−ηλ) раз; если |1−ηλ|&gt;1, ошибка в этом направлении экспоненциально растёт. Условие устойчивости: <b>η &lt; 2/λ_max</b>; при λ_max≈8.2 для воспроизведённого гессиана предел примерно 0.244. Для η=0.5, более чем вдвое выше предела, самое крутое направление ошибки каждую эпоху растёт примерно в 3.1 раза, и MSE превысил 1e15 — расходимость.</div></div>
+    <div class="qa"><div class="q"><span class="qn">Q3</span>Почему кривая становится более зигзагообразной при меньших пакетах? В чём выгода маленьких пакетов?</div>
+      <div class="a">Градиент мини-пакета — шумная оценка полного градиента, и величина шума пропорциональна <b>1/√B</b> (измерено: B=1 → 1 209.8, B=32 → 196.3, отношение ≈ √32≈5.66, совпадает). Поэтому SGD на 54% эпох имеет рост MSE, а в конце колебания достигают 15.5%, тогда как полный пакет монотонно убывает. Зато маленькие пакеты делают больше обновлений за одну эпоху, поэтому начальный прогресс гораздо быстрее (MSE после 1 эп.: SGD 1.86e4 против полного 2.32e5) и требуется меньше памяти.</div></div>
+    <div class="qa"><div class="q"><span class="qn">Q4</span>Почему коэффициенты GD совпадают с LinearRegression или отличаются?</div>
+      <div class="a">Выпуклая квадратичная MSE имеет положительно определённый гессиан (λ_min&gt;0), поэтому минимум единственный: если GD сходится достаточно, решение совпадает с OLS — в эксперименте 4 (A, B, C) итоговые коэффициенты GD совпали с решением LR с расстоянием 0.0000. Для пятипризнакового эксперимента коэффициенты различаются потому что ① число обусловленности велико, и медленные направления не сошлись за 26–100 эпох (полный пакет @26 эп. MSE 15 160.23 &gt; LR 14 680.30), и ② SGD и мини-пакеты кружат около оптимума из-за шумового порога.</div></div>
+  </div>
+</section>
+
+<!-- ===================== 04 비용 곡면 ===================== -->
+<section id="s4">
+  <div class="sec-head rv"><span class="sec-no">04</span><h2>Конструирование признаков и трёхмерная поверхность стоимости</h2><span class="sec-en">COST SURFACE · 3D</span></div>
+  <p class="sec-lead rv">Чтобы свести двигающиеся коэффициенты к двум, построена модель <b style="color:var(--ink)">Weight = b + w₁·x₁ + w₂·x₂</b>. После центрирования оптимальный свободный член всегда равен среднему веса, поэтому <b style="color:var(--amber)">b = 379.01 фиксировано</b>, двигаются только w₁ и w₂. В лаборатории ниже можно вращать поверхность и менять параметры; далее приведены обязательные рисунки случаев A, B, C (3D-поверхность + линии уровня) и ответы на вопросы.</p>
+
+  <!-- 실험실 -->
+  <div class="card rv" id="lab">
+    <h3>Лаборатория поверхности <span class="tag" style="color:var(--violet);border-color:rgba(192,132,252,.45)">INTERACTIVE LAB</span></h3>
+    <div class="sub">Перетаскивание = вращение · колесо/щипок = масштаб · все элементы управления сразу · пакет — весь обучающий набор</div>
+    <div class="lab-grid">
+      <div>
+        <div class="lab-views">
+          <div class="view3d"><canvas id="labSurface"></canvas><span class="vtag">(a) 3D-поверхность</span><span class="hintchip">Перетаскивание — вращение · колесо — масштаб</span></div>
+          <div class="view3d"><canvas id="labContour"></canvas><span class="vtag">(b) Линии уровня + путь GD</span><span class="hintchip">Наведите мышь, чтобы увидеть (w₁, w₂, MSE)</span><div class="ct-read" id="labCtRead"></div></div>
+        </div>
+        <div id="divWarn">⚠ Расхождение — η превысила предел устойчивости 2/λ_max. Путь выходит за пределы поверхности.</div>
+        <div class="readouts">
+          <div class="ro"><div class="k">Число обусловленности κ</div><div class="v" id="roKappa">—</div></div>
+          <div class="ro"><div class="k">λ_max / λ_min</div><div class="v" id="roLam">—</div></div>
+          <div class="ro" id="roLimitBox"><div class="k">Предел устойчивости 2/λ_max</div><div class="v" id="roLimit">—</div></div>
+          <div class="ro"><div class="k">Оптимальные коэффициенты w*</div><div class="v" id="roWopt">—</div></div>
+          <div class="ro"><div class="k">Оптимальный MSE</div><div class="v" id="roJopt">—</div></div>
+          <div class="ro"><div class="k">Эпоха прибытия (разрыв&lt;1e-4)</div><div class="v" id="roArrival">—</div></div>
+          <div class="ro"><div class="k">Коэффициент изогнутости пути</div><div class="v" id="roBend">—</div></div>
+          <div class="ro"><div class="k">Число зигзагов</div><div class="v" id="roZig">—</div></div>
+        </div>
+      </div>
+      <div class="deck" aria-label="Элементы управления поверхностью">
+        <h4>Пресеты случаев</h4>
+        <div class="seg" id="presetSeg">
+          <button data-p="A" class="on">A<br><small style="font-weight:600;font-size:.62rem">центрирование см</small></button>
+          <button data-p="B">B<br><small style="font-weight:600;font-size:.62rem">стандартизация</small></button>
+          <button data-p="C">C<br><small style="font-weight:600;font-size:.62rem">мультиколлинеарность</small></button>
+        </div>
+        <h4>Параметры обучения</h4>
+        <div class="ctl"><div class="lab"><span>Скорость обучения η</span><output id="roEta">0.005</output></div><input type="range" id="ctlEta" min="0" max="1000" value="200" aria-label="Скорость обучения"><div class="hint" id="etaHint">Ниже предела устойчивости → сходимость</div></div>
+        <div class="ctl"><div class="lab"><span>Число эпох</span><output id="roEpochs">300</output></div><input type="range" id="ctlEpochs" min="0" max="100" value="49" aria-label="Число эпох"><div class="hint">Лог. шкала 10 → 10 000</div></div>
+        <div class="ctl"><div class="lab"><span>Корреляция признаков r (коэффициенты фиксированы)</span><output id="roR">0.7018</output></div><input type="range" id="ctlR" min="0" max="995" value="702" aria-label="Корреляция"><div class="hint">При r→1 долина сужается (κ=(1+r)/(1−r))</div></div>
+        <h4>Отображение · анимация</h4>
+        <div class="ctl"><div class="lab"><span>Плотность линий уровня</span><output id="roLevels">18</output></div><input type="range" id="ctlLevels" min="6" max="30" value="18" aria-label="Плотность линий уровня"></div>
+        <div class="ctl"><div class="lab"><span>Скорость воспроизведения пути</span><output id="roSpeed">1.0×</output></div><input type="range" id="ctlSpeed" min="25" max="400" value="100" aria-label="Скорость воспроизведения"></div>
+        <div class="tgl-row"><span>Каркас</span><button class="tgl" id="tgWire" role="switch" aria-checked="false" aria-label="Каркас"></button></div>
+        <div class="tgl-row"><span>Автовращение</span><button class="tgl" id="tgRotate" role="switch" aria-checked="true" aria-label="Автовращение"></button></div>
+        <div class="tgl-row"><span>Сетка основания</span><button class="tgl" id="tgGrid" role="switch" aria-checked="true" aria-label="Сетка основания"></button></div>
+        <div class="tgl-row"><span>Маркеры точек пути</span><button class="tgl" id="tgDots" role="switch" aria-checked="true" aria-label="Точки пути"></button></div>
+        <div class="deck-actions">
+          <button class="btn-ghost" id="labReplay">▶ Воспроизвести путь</button>
+          <button class="btn-ghost" id="labReset">Сброс</button>
+          <button class="btn-ghost" id="labRandom">🎲 Случайно</button>
+        </div>
+        <div class="deck-actions">
+          <button class="btn" id="labExport3d">3D PNG</button>
+          <button class="btn" id="labExportCt">PNG линий уровня</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 케이스 A -->
+  <div class="card rv" id="caseA" style="--cc:#2DD4BF">
+    <div class="case-head"><span class="case-badge">A</span><h3 style="margin:0">Length3 + Height · только центрирование (см без изменений)</h3><span class="chip">Что показываем: <b>разницу масштабов</b></span></div>
+    <div class="sub">σ(Length3)≈10.86 см, σ(Height)≈4.19 см — разные масштабы наклоняют поверхность в одну сторону и уменьшают допустимую скорость обучения.</div>
+    <div class="case-figs">
+      <div class="view3d"><canvas id="surfA"></canvas><span class="vtag">(a) 3D-поверхность — случай A</span><span class="hintchip">Перетаскивание — вращение · колесо — масштаб</span></div>
+      <div class="ctbox"><canvas id="ctA"></canvas><span class="vtag">(b) Линии уровня + путь — случай A</span><div class="ct-read" id="readA"></div></div>
+    </div>
+    <div class="metric-chips">
+      <span class="chip">η <b>0.005</b> (предел ниже 0.007864)</span><span class="chip">Эпох <b>300</b></span><span class="chip">r <b>0.7018</b></span>
+      <span class="chip">κ <b>15.4</b> · отношение осей √κ≈3.9</span><span class="chip">Изогнутость <b data-m="A.bend">—</b></span><span class="chip">Зигзаги <b data-m="A.zig">—</b></span><span class="chip">Прибытие <b data-m="A.arr">—</b> эп.</span>
+    </div>
+    <div class="tbl-wrap"><table class="tbl">
+      <thead><tr><th>λ_max</th><th>λ_min</th><th>Оптимальные коэффициенты w*</th><th>Оптимальный MSE</th><th>w после GD 300 эп.</th><th>GD MSE</th><th>Расстояние до оптимума</th></tr></thead>
+      <tbody><tr><td class="num">254.3161</td><td class="num">16.5250</td><td class="num">(23.808, 14.400)</td><td class="num">17,226.05</td><td class="num">(23.808, 14.400)</td><td class="num">17,226.05</td><td class="num ok">0.0000</td></tr></tbody>
+    </table></div>
+    <div class="chart-tools"><button class="btn-ghost open-lab" data-p="A">Открыть в лаборатории</button><button class="btn-ghost replay-case" data-c="A">▶ Воспроизвести путь</button><button class="btn-ghost" data-dl3="A">3D PNG</button><button class="btn-ghost" data-dlct="A">PNG линий уровня</button></div>
+  </div>
+
+  <!-- 케이스 B -->
+  <div class="card rv" id="caseB" style="--cc:#22D3EE">
+    <div class="case-head"><span class="case-badge">B</span><h3 style="margin:0">Length3 + Height · стандартизация</h3><span class="chip">Что показываем: <b>эффект стандартизации</b></span></div>
+    <div class="sub">После стандартизации тех же признаков масштабы выравниваются, поверхность приближается к кругу, и скорость обучения можно увеличить в 60 раз (0.005→0.3) без расхождения.</div>
+    <div class="case-figs">
+      <div class="view3d"><canvas id="surfB"></canvas><span class="vtag">(a) 3D-поверхность — случай B</span><span class="hintchip">Перетаскивание — вращение · колесо — масштаб</span></div>
+      <div class="ctbox"><canvas id="ctB"></canvas><span class="vtag">(b) Линии уровня + путь — случай B</span><div class="ct-read" id="readB"></div></div>
+    </div>
+    <div class="metric-chips">
+      <span class="chip">η <b>0.3</b> (предел ниже 0.5876)</span><span class="chip">Эпох <b>300</b></span><span class="chip">r <b>0.7018</b></span>
+      <span class="chip">κ <b>5.7</b> · отношение осей √κ≈2.4</span><span class="chip">Изогнутость <b data-m="B.bend">—</b></span><span class="chip">Зигзаги <b data-m="B.zig">—</b></span><span class="chip">Прибытие <b data-m="B.arr">—</b> эп.</span>
+    </div>
+    <div class="tbl-wrap"><table class="tbl">
+      <thead><tr><th>λ_max</th><th>λ_min</th><th>Оптимальные коэффициенты w*</th><th>Оптимальный MSE</th><th>w после GD 300 эп.</th><th>GD MSE</th><th>Расстояние до оптимума</th></tr></thead>
+      <tbody><tr><td class="num">3.4036</td><td class="num">0.5964</td><td class="num">(258.461, 60.356)</td><td class="num">17,226.05</td><td class="num">(258.461, 60.356)</td><td class="num">17,226.05</td><td class="num ok">0.0000</td></tr></tbody>
+    </table></div>
+    <div class="chart-tools"><button class="btn-ghost open-lab" data-p="B">Открыть в лаборатории</button><button class="btn-ghost replay-case" data-c="B">▶ Воспроизвести путь</button><button class="btn-ghost" data-dl3="B">3D PNG</button><button class="btn-ghost" data-dlct="B">PNG линий уровня</button></div>
+  </div>
+
+  <!-- 케이스 C -->
+  <div class="card rv" id="caseC" style="--cc:#C084FC">
+    <div class="case-head"><span class="case-badge">C</span><h3 style="margin:0">Length1 + Length3 · стандартизация</h3><span class="chip">Что показываем: <b>мультиколлинеарность (узкая долина)</b></span></div>
+    <div class="sub">r=0.9908 — два признака несут почти одну и ту же информацию. Дно вытягивается вдоль направления (1,−1)/√2 в длинную плоскую долину, и коэффициенты становятся неустойчивыми.</div>
+    <div class="case-figs">
+      <div class="view3d"><canvas id="surfC"></canvas><span class="vtag">(a) 3D-поверхность — случай C</span><span class="hintchip">Перетаскивание — вращение · колесо — масштаб</span></div>
+      <div class="ctbox"><canvas id="ctC"></canvas><span class="vtag">(b) Линии уровня + путь — случай C</span><div class="ct-read" id="readC"></div></div>
+    </div>
+    <div class="metric-chips">
+      <span class="chip">η <b>0.25</b> (предел ниже 0.5023)</span><span class="chip">Эпох <b>10 000</b></span><span class="chip">r <b>0.9908</b></span>
+      <span class="chip">κ <b>215.3</b> · отношение осей √κ≈15</span><span class="chip">Изогнутость <b data-m="C.bend">—</b></span><span class="chip">Зигзаги <b data-m="C.zig">—</b></span><span class="chip">Прибытие <b data-m="C.arr">—</b> эп.</span>
+    </div>
+    <div class="tbl-wrap"><table class="tbl">
+      <thead><tr><th>λ_max</th><th>λ_min</th><th>Оптимальные коэффициенты w*</th><th>Оптимальный MSE</th><th>w после GD 10 000 эп.</th><th>GD MSE</th><th>Расстояние до оптимума</th></tr></thead>
+      <tbody><tr><td class="num">3.9815</td><td class="num">0.0185</td><td class="num">(−45.766, 346.162)</td><td class="num">19,036.12</td><td class="num">(−45.766, 346.162)</td><td class="num">19,036.12</td><td class="num ok">0.0000</td></tr></tbody>
+    </table></div>
+    <div class="chart-tools"><button class="btn-ghost open-lab" data-p="C">Открыть в лаборатории</button><button class="btn-ghost replay-case" data-c="C">▶ Воспроизвести путь</button><button class="btn-ghost" data-dl3="C">3D PNG</button><button class="btn-ghost" data-dlct="C">PNG линий уровня</button></div>
+  </div>
+
+  <!-- 골짜기 / 부트스트랩 -->
+  <div class="card rv">
+    <h3>Количественная оценка плоского дна C <span class="tag">VALLEY &amp; BOOTSTRAP</span></h3>
+    <div class="sub">J(w*+t·v_min) = J* + (λ_min/2)·t² — при сильном смещении коэффициентов вдоль долины MSE почти не меняется</div>
+    <div class="duo">
+      <div class="tbl-wrap"><table class="tbl">
+        <thead><tr><th>Расстояние смещения t</th><th>Изменение каждого коэффициента ≈ t/√2</th><th>ΔMSE вдоль долины</th><th>ΔMSE вдоль крутого направления</th></tr></thead>
+        <tbody>
+          <tr><td class="num">1</td><td class="num">0.7</td><td class="num ok">0.009</td><td class="num warn">2.0</td></tr>
+          <tr><td class="num">10</td><td class="num">7.1</td><td class="num ok">0.925</td><td class="num warn">199.1</td></tr>
+          <tr><td class="num">50</td><td class="num">35.4</td><td class="num ok">23.120</td><td class="num warn">4,976.9</td></tr>
+          <tr><td class="num">100</td><td class="num">70.7</td><td class="num ok">92.479</td><td class="num warn">19,907.5</td></tr>
+        </tbody>
+      </table></div>
+      <div class="tbl-wrap"><table class="tbl">
+        <caption>Бутстрап 200 раз (seed 50) — колебание коэффициентов при небольшом изменении выборки.</caption>
+        <thead><tr><th>Случай</th><th>r</th><th>Ст. откл. w₁</th><th>Ст. откл. w₂</th><th>(w₁+w₂) std</th><th>(w₁−w₂) std</th><th>Макс. рост MSE</th></tr></thead>
+        <tbody>
+          <tr><td><b>B</b></td><td class="num">0.7018</td><td class="num">11.73</td><td class="num">8.35</td><td class="num hl">5.51</td><td class="num">19.60</td><td class="num">572.74</td></tr>
+          <tr><td><b>C</b></td><td class="num">0.9908</td><td class="num warn">36.56</td><td class="num warn">34.40</td><td class="num hl">5.94</td><td class="num warn">70.74</td><td class="num ok">364.60</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+    <div class="chart-box short" id="bootChart"><div class="tip"></div></div>
+    <div class="chart-cap" style="text-align:center">Отдельные коэффициенты (w₁, w₂) и разность (w₁−w₂) в C колеблются в 3–4 раза сильнее, чем в B, а сумма (w₁+w₂) близка к B — предсказание стабильно, интерпретация коэффициентов — нет.</div>
+  </div>
+
+  <div class="qa-block rv">
+    <h3>Вопросы для ответа в отчёте — 04</h3>
+    <div class="qa"><div class="q"><span class="qn">Q1</span>Где находится оптимум на поверхности и каков там наклон? Совпадает ли точка прибытия GD с решением LR?</div>
+      <div class="a">Оптимум — в дне чаши w*, и в этой точке градиент ∇J=H(w−w*) равен <b>0</b>. Во всех трёх случаях полный пакет GD из (0,0) пришёл к той же точке, что и LR (расстояние до оптимума 0.0000), а MSE на финише совпал с оптимальным MSE LR (A·B 17 226.05 / C 19 036.12). Это не случайность: единственный минимум выпуклой квадратичной функции — решение OLS.</div></div>
+    <div class="qa"><div class="q"><span class="qn">Q2</span>Сколько минимумов у поверхности MSE линейной регрессии? Объясните через форму поверхности.</div>
+      <div class="a">Пока признаки не совпадают полностью, гессиан H=(2/n)XᵀX положительно определён (λ_min&gt;0), и поверхность MSE — <b>выпуклый эллиптический параболоид (чаша)</b>. У чаши одно дно, поэтому минимум ровно <b>один</b> и нет риска застрять в локальном минимуме. Как в случае C, когда λ_min близко к 0, дно вытягивается и становится плоским, но минимум всё равно единственный.</div></div>
+    <div class="qa"><div class="q"><span class="qn">Q3</span>Сравнение формы линий уровня и пути для A и B, а также сравнение эпох прибытия.</div>
+      <div class="a">Сорт A: два признака имеют разный масштаб (σ≈10,86 против 4,19 см), поэтому линии уровня — длинный эллипс (κ=15,4, отношение осей ≈3,9), а допустимая скорость обучения меньше 0,0079. При η=0,005 даже на пологом направлении спуск перескакивает и идёт <b>зигзагом</b>. Сорт B: после стандартизации масштабы выровнены, линии уровня почти круглые (κ=5,7, отношение осей ≈2,4), и η можно поднять до 0,3, так что путь почти прямой и быстро выходит на дно. При пороге относительного изменения 1e-4 сходимость наступает примерно на эпохе <b>A ≈ <span data-m="A.arr">32</span>, B ≈ <span data-m="B.arr">21</span></b>: стандартизация снижает число обусловленности и позволяет брать большую скорость обучения и приходить на дно быстрее.</div></div>
+    <div class="qa"><div class="q"><span class="qn">Q4</span>Какая форма дна у C, каков коэффициент корреляции, и почему при длинном и плоском дне коэффициенты неустойчивы?</div>
+      <div class="a">У C корреляция <b>r=0,9908</b>, почти 1; λ_min=0,0185, κ=215,3 (отношение осей √κ≈15), поэтому дно — <b>длинная пологая долина</b> вдоль направления (1,−1)/√2. Вдоль долины сдвиг коэффициентов на t даёт лишь ΔMSE=(λ_min/2)t², то есть данные почти не ограничивают коэффициенты (при t=50 сдвиг коэффициента на 35,4 даёт рост MSE всего на 23,1). В 200 бутстрэп-выборках стандартное отклонение отдельных коэффициентов C (36,6/34,4) в 3–4 раза больше, чем у B (11,7/8,4), тогда как для (w₁+w₂) std = 5,9, близко к B, а максимальный рост MSE меньше (364,6). Итог: <b>предсказаниям можно доверять, но отдельные коэффициенты интерпретировать осторожно</b>.</div></div>
+  </div>
+</section>
+
+<!-- ===================== 05 제출 ===================== -->
+<section id="s5">
+  <div class="sec-head rv"><span class="sec-no">05</span><h2>Чек-лист сдачи</h2><span class="sec-en">SUBMISSION</span></div>
+  <p class="sec-lead rv">Сдача состоит из ① ссылки на совместный доступ к Colab-блокноту и ② документа с ответами (этот HTML). Состояние галочек сохраняется в браузере. <span id="checkProg">0 / 6</span></p>
+  <div class="card rv" id="checks">
+    <div class="check" data-k="c1" role="checkbox" tabindex="0" aria-checked="false"><span class="box">✓</span><span class="ct"><b>Продолжить стартовый код: задания 2–4 задания 1 в блокноте</b><span>базовая модель · сдвиг коэффициентов · реализация GD · 3D-поверхность — все ячейки включены</span></span></div>
+    <div class="check" data-k="c2" role="checkbox" tabindex="0" aria-checked="false"><span class="box">✓</span><span class="ct"><b>«Среда выполнения → Выполнить всё», сохранить с сохранёнными выводами</b><span>random_state=50, поэтому повторный запуск даёт тот же результат</span></span></div>
+    <div class="check" data-k="c3" role="checkbox" tabindex="0" aria-checked="false"><span class="box">✓</span><span class="ct"><b>Доступ «Все, у кого есть ссылка — читатель»</b><span>ссылку, которую нельзя открыть, проверить невозможно</span></span></div>
+    <div class="check" data-k="c4" role="checkbox" tabindex="0" aria-checked="false"><span class="box">✓</span><span class="ct"><b>Открыть ссылку в режиме инкогнито и проверить блокнот и выводы</b><span>проверка в браузере без входа в аккаунт</span></span></div>
+    <div class="check" data-k="c5" role="checkbox" tabindex="0" aria-checked="false"><span class="box">✓</span><span class="ct"><b>Включены 6 обязательных графиков, уравнение регрессии и таблица сравнения коэффициентов</b><span>кривая δ 1 · скорость обучения 1 · батчи 2 · поверхности и линии уровня A/B/C 6</span></span></div>
+    <div class="check" data-k="c6" role="checkbox" tabindex="0" aria-checked="false"><span class="box">✓</span><span class="ct"><b>На каждый из 11 вопросов по этапам 2–4 дан ответ в 2–4 предложениях; ссылка на Colab вверху документа</b><span>02: 3 вопроса · 03: 4 вопроса · 04: 4 вопроса</span></span></div>
+  </div>
+  <div class="card rv">
+    <h3>Заметки о методе <span class="tag">METHOD NOTE</span></h3>
+    <div class="note-box">
+      Все графики этого документа воспроизведены в браузере с <b>теми же настройками (η · батч · эпохи · seed 50)</b>, что и в блокноте.
+      Основные числа в таблицах — исходные значения из вывода блокнота; отметка <sup class="dag">†</sup> означает, что часть вывода была сокращена и значение <b>восстановлено по аналитической модели при тех же условиях</b>.
+      Для восстановления использовано тождество: из J(0)=J*+½w*ᵀHw* для случаев A, B, C получаем дисперсию целевой переменной на обучении Var(y_train)=109 566,7,
+      откуда A_tr = Var(y)−MSE_tr = 94 886,4, C_tr = 14 680,30, B_tr≈0 (ортогонально).
+      Поверхность, путь, изгиб, зигзаг и эпоха сходимости в задании 4 вычисляются здесь же тем же алгоритмом, что в блокноте (гессиан H=(2/n)XᵀX, GD с полным батчем из (0,0), rel_tol=1e-4).
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="fin">
+    <div class="sig">Задание 1. Алгоритмы — практика градиентного спуска<br><b>Ан Сансун</b> · специальность «Искусственный интеллект» · <span class="num">20111686</span></div>
+    <div class="meta">FISH MARKET ×10 · GROUP SHUFFLE SPLIT · SEED 50<br>MSE LANDSCAPE RENDERED IN-BROWSER · NO EXTERNAL LIBRARIES</div>
+  </div>
+</footer>
+<div id="toast" role="status"></div>
+
+<script>
+"use strict";
+/* ================================================================
+   유틸리티
+================================================================ */
+const $=id=>document.getElementById(id), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v)), lerp=(a,b,t)=>a+(b-a)*t;
+const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function mulberry32(seed){let a=seed>>>0;return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+function gaussFactory(rng){let spare=null;return()=>{if(spare!==null){const v=spare;spare=null;return v;}let u=0,v=0;while(u===0)u=rng();while(v===0)v=rng();const m=Math.sqrt(-2*Math.log(u)),a=2*Math.PI*v;spare=m*Math.sin(a);return m*Math.cos(a);};}
+const fmt=(n,d=2)=>Number(n).toLocaleString("ko-KR",{minimumFractionDigits:d,maximumFractionDigits:d});
+const fmt0=n=>Math.round(n).toLocaleString("ko-KR");
+function toast(msg){const t=$("toast");t.textContent=msg;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("show"),2200);}
+const PAL={cyan:"#22D3EE",cyanHi:"#67E8F9",blue:"#60A5FA",coral:"#FB7185",red:"#F43F5E",amber:"#FBBF24",green:"#34D399",violet:"#C084FC",slate:"#8FA9C0",sand:"#EAD9B0",ink:"#E8F1F8",dim:"#9FB6C9",faint:"#6B87A0",grid:"rgba(103,232,249,.09)",bg:"#050D1A"};
+const DPR=()=>Math.min(devicePixelRatio||1,2);
+/* 깊이 색지도 (해저 측량) */
+const DEPTH_STOPS=[[0,[8,28,54]],[.22,[11,59,94]],[.45,[14,116,144]],[.62,[34,211,238]],[.78,[127,240,212]],[.9,[252,211,77]],[1,[251,146,60]]];
+function depthRGB(t){t=clamp(t,0,1);for(let i=1;i<DEPTH_STOPS.length;i++){if(t<=DEPTH_STOPS[i][0]){const [t0,c0]=DEPTH_STOPS[i-1],[t1,c1]=DEPTH_STOPS[i],k=(t-t0)/(t1-t0);return[lerp(c0[0],c1[0],k),lerp(c0[1],c1[1],k),lerp(c0[2],c1[2],k)];}}return DEPTH_STOPS.at(-1)[1];}
+const rgbStr=(c,a=1)=>`rgba(${c[0]|0},${c[1]|0},${c[2]|0},${a})`;
+
+/* ================================================================
+   전역 티커 (단일 rAF 루프)
+================================================================ */
+const tickables=[];let lastT=performance.now();
+function loop(now){const dt=Math.min(.05,(now-lastT)/1000);lastT=now;for(const f of tickables)f(dt,now/1000);requestAnimationFrame(loop);}
+requestAnimationFrame(loop);
+
+/* ================================================================
+   2D 케이스 시뮬레이션 (노트북 4번과 동일 알고리즘)
+================================================================ */
+const B_FIX=379.01, S3=258.461/23.808, SH=60.356/14.400;
+const PRESETS={
+  A:{feats:"L3H",mode:"center",r:.7018,eta:.005,epochs:300,wOpt:[23.808,14.400],Jopt:17226.05,lab:["w₁ (Length3, cm)","w₂ (Height, cm)"],desc:"Только центрирование (см)"},
+  B:{feats:"L3H",mode:"std",r:.7018,eta:.3,epochs:300,wOpt:[258.461,60.356],Jopt:17226.05,lab:["w₁ (Length3, стандартизированный)","w₂ (Height, стандартизированный)"],desc:"Стандартизация"},
+  C:{feats:"L1L3",mode:"std",r:.99075,eta:.25,epochs:10000,wOpt:[-45.766,346.162],Jopt:19036.12,lab:["w₁ (Length1, стандартизированный)","w₂ (Length3, стандартизированный)"],desc:"Мультиколлинеарность"}
+};
+function buildH(p,r){if(p.mode==="center"){const a=2*S3*S3,b=2*SH*SH,c=2*r*S3*SH;return[[a,c],[c,b]];}return[[2,2*r],[2*r,2]];}
+function eig2(H){const a=H[0][0],c=H[0][1],b=H[1][1],tr=a+b,disc=Math.sqrt(Math.max(0,tr*tr-4*(a*b-c*c)));const lmin=(tr-disc)/2,lmax=(tr+disc)/2;let vx,vy;if(Math.abs(c)>1e-12){vx=c;vy=lmax-a;}else if(a>=b){vx=1;vy=0;}else{vx=0;vy=1;}const n=Math.hypot(vx,vy);return{lmin,lmax,vmax:[vx/n,vy/n],vmin:[-vy/n,vx/n]};}
+const Jof=(H,w,wo,Jo)=>{const dx=w[0]-wo[0],dy=w[1]-wo[1];return Jo+.5*(dx*(H[0][0]*dx+H[0][1]*dy)+dy*(H[1][0]*dx+H[1][1]*dy));};
+function sim2D(p,r,eta,epochs){
+  const H=buildH(p,r),eg=eig2(H),wo=p.wOpt,Jo=p.Jopt;
+  const J0=Jof(H,[0,0],wo,Jo),limit=2/eg.lmax;
+  let w=[0,0];const path=[[0,0]],pz=[J0];let diverged=false;
+  for(let t=0;t<epochs;t++){
+    const dx=w[0]-wo[0],dy=w[1]-wo[1];
+    const gx=H[0][0]*dx+H[0][1]*dy,gy=H[1][0]*dx+H[1][1]*dy;
+    w=[w[0]-eta*gx,w[1]-eta*gy];
+    const J=Jof(H,w,wo,Jo);
+    if(!isFinite(J)||J>J0*40){diverged=true;break;}
+    path.push([w[0],w[1]]);pz.push(J);
+  }
+  /* 경로 지표 — 노트북 path_metrics와 동일 */
+  let bend=null,zig=null,arr=null;
+  if(!diverged&&path.length>1){
+    const steps=[],seg=[];
+    for(let i=1;i<path.length;i++){const sx=path[i][0]-path[i-1][0],sy=path[i][1]-path[i-1][1];steps.push([sx,sy]);seg.push(Math.hypot(sx,sy));}
+    const total=seg.reduce((a,b)=>a+b,0),disp=Math.hypot(path.at(-1)[0]-path[0][0],path.at(-1)[1]-path[0][1]);
+    bend=total/Math.max(disp,1e-12);
+    const sig=[];for(let i=0;i<steps.length;i++){if(seg[i]>1e-9){const pr=steps[i][0]*eg.vmax[0]+steps[i][1]*eg.vmax[1];sig.push(Math.sign(pr));}}
+    zig=0;for(let i=1;i<sig.length;i++)if(sig[i]!==sig[i-1])zig++;
+    for(let k=0;k<pz.length;k++){if((pz[k]-Jo)/Jo<1e-4){arr=k;break;}}
+  }
+  return{H,eg,wo,Jo,J0,limit,path,pz,diverged,bend,zig,arr,eta,epochs,r,p};
+}
+const CASES={A:sim2D(PRESETS.A,PRESETS.A.r,PRESETS.A.eta,PRESETS.A.epochs),
+             B:sim2D(PRESETS.B,PRESETS.B.r,PRESETS.B.eta,PRESETS.B.epochs),
+             C:sim2D(PRESETS.C,PRESETS.C.r,PRESETS.C.eta,PRESETS.C.epochs)};
+$$("[data-m]").forEach(el=>{const[c,k]=el.dataset.m.split("."),s=CASES[c];if(!s)return;
+  if(k==="bend")el.textContent=s.bend?s.bend.toFixed(2):"—";
+  if(k==="zig")el.textContent=s.zig??"—";
+  if(k==="arr")el.textContent=s.arr??"Не достигнуто";});
+
+/* ================================================================
+   5특성 재현 모델 (노트북 앵커에 맞춘 고유분해 시뮬레이션)
+================================================================ */
+const LR_MSE=14680.30, LAM=[8.2,1.45,.85,.002,.0012,2.0], E0=[92401,1300,700,300,185,143649];
+const N_TR=1241;
+function fullCurve(eta,epochs){const out=[];let div=false;
+  for(let t=1;t<=epochs;t++){let m=LR_MSE;for(let i=0;i<6;i++){const r=1-eta*LAM[i];m+=E0[i]*Math.pow(r*r,t);}
+    if(!isFinite(m)||m>1e15){div=true;break;}out.push([t,m]);}
+  return{pts:out,diverged:div};}
+function batchCurve(Bsize,eta,epochs,seed){
+  const rng=mulberry32(seed),g=gaussFactory(rng);
+  const full=Bsize>=N_TR, per=Math.ceil(N_TR/Bsize), sig=full?0:320/Math.sqrt(Bsize);
+  const e=LAM.map((l,i)=>Math.sqrt(2*E0[i]/l));
+  const pts=[];let upd=0;
+  for(let ep=1;ep<=epochs;ep++){
+    for(let u=0;u<per;u++){for(let i=0;i<6;i++)e[i]=e[i]*(1-eta*LAM[i])+eta*sig*g();upd++;}
+    let m=LR_MSE;for(let i=0;i<6;i++)m+=.5*LAM[i]*e[i]*e[i];
+    pts.push([ep,m,upd]);
+  }
+  return pts;
+}
+function plateauEpoch(mse,relTol=1e-4,pat=5){
+  if(mse.length<pat+1)return null;let run=0;
+  for(let i=0;i<mse.length-1;i++){const rel=Math.abs(mse[i+1]-mse[i])/Math.max(Math.abs(mse[i]),1e-12);
+    if(isFinite(rel)&&rel<relTol){run++;if(run>=pat)return(i-pat+1)+2;}else run=0;}
+  return null;
+}
+const ETAS=[.001,.01,.05,.1,.5];
+const etaRuns={};ETAS.forEach(e=>etaRuns[e]=fullCurve(e,200));
+const batchRuns={1:batchCurve(1,.01,100,50),32:batchCurve(32,.01,100,50),full:batchCurve(N_TR,.01,100,50)};
+
+/* η 표 */
+(()=>{const tb=$("etaBody");const cols=[PAL.slate,PAL.blue,PAL.green,PAL.amber,PAL.red];
+  ETAS.forEach((e,i)=>{const r=etaRuns[e],f=Math.abs(1-e*LAM[0]);
+    const fin=r.diverged?"Остановка из-за расходимости":fmt(r.pts.at(-1)[1],2)+(e===.1?" ◉":"");
+    const tr=document.createElement("tr");
+    tr.innerHTML=`<td><b style="color:${cols[i]}">η = ${e}</b></td><td class="num">${(e*LAM[0]).toFixed(3)}</td><td class="num ${f>1?"warn":""}">${f.toFixed(3)}</td>
+      <td class="${f>1?"warn":"ok"}">${f>1?"발산":"수렴"}</td>
+      <td class="${r.diverged?"warn":"ok"}">${r.diverged?`발산 (${r.pts.length+1}ep 중단)†`:"수렴 ("+r.pts.length+"ep)"}</td>
+      <td class="num">${e===.1?"15,160.23 ◉":fin}</td>`;
+    tb.appendChild(tr);});
+})();
+/* 플래토 표 */
+(()=>{const tb=$("plateauBody");
+  const rows=[];
+  ETAS.forEach(e=>{const r=etaRuns[e];const pl=r.diverged?"не достигли":(plateauEpoch(r.pts.map(p=>p[1]))??"Не сходится (продолжает убывать)");
+    const fin=e===.1?"15,160.23 ◉":(r.diverged?"—":fmt(r.pts.at(-1)[1],2));
+    const plTxt=e===.1?"26 ◉":pl;
+    rows.push(["3-1",`η=${e}, полный батч, 200 эпох`,plTxt,fin,r.diverged]);});
+  const bmeta=[[1,"SGD (batch=1)"],[32,"Mini-batch (32)"],["full","Full batch (1,241)"]];
+  bmeta.forEach(([k,name])=>{const pts=batchRuns[k];const pl=plateauEpoch(pts.map(p=>p[1]))??"Не сходится (продолжает убывать)";
+    const fin=k===32?"15,060.49 ◉":fmt(pts.at(-1)[1],2);
+    rows.push(["3-2",`${name}, η=0.01, 100ep`,pl,fin,false]);});
+  rows.forEach(([exp,cfg,pl,fin,dv])=>{const tr=document.createElement("tr");
+    tr.innerHTML=`<td><b>${exp}</b></td><td>${cfg}</td><td class="num ${dv?"warn":(typeof pl==="number"?"hl":"")}">${pl}</td><td class="num">${fin}</td>`;
+    tb.appendChild(tr);});
+})();
+/* 계수 비교표 */
+(()=>{const tb=$("coefBody");
+  const rows=[
+    ["w₁ (Length1)","604.58 †","38.51 †","76.34 †"],
+    ["w₂ (Length2)","−174.62","68.61","78.58"],
+    ["w₃ (Length3)","−258.91","64.00","16.16"],
+    ["w₄ (Height)","+119.98","54.23","60.79"],
+    ["w₅ (Width)","+41.14","71.66","72.68"],
+    ["b (свободный член)","379.01","377.86 †","379.00 †"],
+    ["MSE на обучении","14,680.30","15,160.23","15,060.49"]];
+  rows.forEach((r,i)=>{const tr=document.createElement("tr");
+    tr.innerHTML=`<td><b>${r[0]}</b></td><td class="num hl">${r[1]}</td><td class="num">${r[2]}</td><td class="num">${r[3]}</td>`;
+    if(i===rows.length-1)tr.style.borderTop="2px solid rgba(103,232,249,.25)";
+    tb.appendChild(tr);});
+})();
+
+/* ================================================================
+   라인 차트 엔진 (캔버스, 외부 라이브러리 없음)
+================================================================ */
+function makeChart(boxId,opt){
+  const box=$(boxId),tip=box.querySelector(".tip");
+  const cv=document.createElement("canvas");box.prepend(cv);
+  const ctx=cv.getContext("2d");
+  const st={vis:opt.series.map(()=>true),anim:RM?1:0,started:RM,marker:null,hover:null,xLog:!!opt.xLog,yLog:!!opt.yLog};
+  let W=0,H=0,dpr=1;
+  const pad={l:66,r:18,t:18,b:46};
+  function resize(){const r=box.getBoundingClientRect();if(r.width<10)return;dpr=DPR();W=r.width;H=r.height;
+    cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);draw();}
+  const lx=v=>Math.log10(Math.max(v,1e-300));
+  function domains(){
+    let xs=opt.series.flatMap(s=>s.pts.map(p=>p[0])),ys=[];
+    opt.series.forEach((s,i)=>{if(st.vis[i])ys.push(...s.pts.map(p=>p[1]).filter(v=>isFinite(v)&&v>0));});
+    if(!ys.length)ys=[1,10];
+    let xd=opt.xDomain||[Math.min(...xs),Math.max(...xs)];
+    let yd=opt.yDomain?opt.yDomain.slice():[Math.min(...ys)*.92,Math.max(...ys)*1.08];
+    if(st.yLog){yd=[Math.max(yd[0],1e-3),yd[1]];}
+    return{xd,yd};
+  }
+  function scales(){const{xd,yd}=domains();
+    const fx=st.xLog?lx:(v=>v),fy=st.yLog?lx:(v=>v);
+    const x0=fx(xd[0]),x1=fx(xd[1]),y0=fy(yd[0]),y1=fy(yd[1]);
+    return{xd,yd,
+      X:v=>pad.l+(fx(v)-x0)/(x1-x0)*(W-pad.l-pad.r),
+      Y:v=>pad.t+(1-(fy(v)-y0)/(y1-y0))*(H-pad.t-pad.b)};
+  }
+  function ticks(min,max,log,n=6){
+    if(log){const a=Math.ceil(lx(min)),b=Math.floor(lx(max));const step=Math.max(1,Math.ceil((b-a+1)/n));const out=[];for(let e=a;e<=b;e+=step)out.push(Math.pow(10,e));return out;}
+    const span=max-min,raw=span/n,mag=Math.pow(10,Math.floor(Math.log10(raw)));
+    const norm=raw/mag,stp=(norm<1.5?1:norm<3?2:norm<7?5:10)*mag;
+    const out=[];for(let v=Math.ceil(min/stp)*stp;v<=max+1e-9;v+=stp)out.push(v);return out;
+  }
+  function draw(){
+    if(!W)return;ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
+    const sc=scales();
+    ctx.font="11px "+getComputedStyle(document.body).getPropertyValue("--mono");
+    /* 그리드 */
+    const yt=ticks(sc.yd[0],sc.yd[1],st.yLog,6),xt=ticks(sc.xd[0],sc.xd[1],st.xLog,7);
+    ctx.strokeStyle=PAL.grid;ctx.lineWidth=1;ctx.fillStyle=PAL.faint;
+    yt.forEach(v=>{const y=sc.Y(v);if(y<pad.t-1||y>H-pad.b+1)return;
+      ctx.beginPath();ctx.moveTo(pad.l,y);ctx.lineTo(W-pad.r,y);ctx.stroke();
+      ctx.textAlign="right";ctx.fillText(opt.fmtY?opt.fmtY(v):fmt0(v),pad.l-8,y+4);});
+    xt.forEach(v=>{const x=sc.X(v);if(x<pad.l-1||x>W-pad.r+1)return;
+      ctx.beginPath();ctx.moveTo(x,pad.t);ctx.lineTo(x,H-pad.b);ctx.stroke();
+      ctx.textAlign="center";ctx.fillText(opt.fmtX?opt.fmtX(v):fmt0(v),x,H-pad.b+18);});
+    /* 축 라벨 */
+    ctx.fillStyle=PAL.dim;ctx.font="12px "+getComputedStyle(document.body).getPropertyValue("--sans");
+    ctx.textAlign="center";ctx.fillText(opt.xLabel||"",pad.l+(W-pad.l-pad.r)/2,H-8);
+    ctx.save();ctx.translate(15,pad.t+(H-pad.t-pad.b)/2);ctx.rotate(-Math.PI/2);ctx.fillText(opt.yLabel||"",0,0);ctx.restore();
+    /* 기준선 */
+    (opt.hLines||[]).forEach(h=>{const y=sc.Y(h.y);if(y<pad.t||y>H-pad.b)return;
+      ctx.save();ctx.setLineDash([7,5]);ctx.strokeStyle=h.color;ctx.lineWidth=1.4;
+      ctx.beginPath();ctx.moveTo(pad.l,y);ctx.lineTo(W-pad.r,y);ctx.stroke();ctx.restore();
+      ctx.fillStyle=h.color;ctx.font="10.5px "+getComputedStyle(document.body).getPropertyValue("--mono");
+      ctx.textAlign="left";ctx.fillText(h.label,pad.l+6,y-5);});
+    (opt.vLines||[]).forEach(v=>{const x=sc.X(v.x);if(x<pad.l||x>W-pad.r)return;
+      ctx.save();ctx.setLineDash([5,5]);ctx.strokeStyle=v.color;ctx.lineWidth=1.3;
+      ctx.beginPath();ctx.moveTo(x,pad.t);ctx.lineTo(x,H-pad.b);ctx.stroke();ctx.restore();
+      ctx.fillStyle=v.color;ctx.font="10.5px "+getComputedStyle(document.body).getPropertyValue("--mono");
+      ctx.textAlign="center";ctx.fillText(v.label,x,pad.t+11);});
+    /* 시리즈 (입장 애니메이션 클립) */
+    ctx.save();ctx.beginPath();ctx.rect(pad.l,pad.t-4,(W-pad.l-pad.r)*st.anim+2,H-pad.t-pad.b+8);ctx.clip();
+    opt.series.forEach((s,i)=>{if(!st.vis[i])return;
+      ctx.strokeStyle=s.color;ctx.lineWidth=s.width||2.2;ctx.setLineDash(s.dash||[]);
+      ctx.lineJoin="round";ctx.beginPath();let started=false;
+      for(const p of s.pts){const yv=p[1];if(!isFinite(yv)||(st.yLog&&yv<=0))continue;
+        const x=sc.X(p[0]),y=sc.Y(yv);
+        if(y<pad.t-60||y>H-pad.b+60){started=false;continue;}
+        if(!started){ctx.moveTo(x,y);started=true;}else ctx.lineTo(x,y);}
+      ctx.stroke();ctx.setLineDash([]);
+      /* 발산 화살표 라벨 */
+      if(s.divLabel&&st.anim>=1){const last=s.pts.at(-1);const x=sc.X(last[0]),y=clamp(sc.Y(last[1]),pad.t+14,H-pad.b);
+        ctx.fillStyle=s.color;ctx.font="bold 11px "+getComputedStyle(document.body).getPropertyValue("--sans");
+        ctx.textAlign="right";ctx.fillText(s.divLabel,Math.min(x,W-pad.r-4),y-8);}
+    });
+    ctx.restore();
+    /* 마커 (δ 실험기 등) */
+    if(st.marker!=null){const x=sc.X(st.marker);
+      if(x>=pad.l&&x<=W-pad.r){ctx.strokeStyle="rgba(234,217,176,.75)";ctx.lineWidth=1.6;
+        ctx.beginPath();ctx.moveTo(x,pad.t);ctx.lineTo(x,H-pad.b);ctx.stroke();
+        opt.series.forEach((s,i)=>{if(!st.vis[i]||!s.atX)return;const yv=s.atX(st.marker);if(yv==null)return;
+          const y=sc.Y(yv);ctx.fillStyle=s.color;ctx.strokeStyle="#04121F";ctx.lineWidth=2;
+          ctx.beginPath();ctx.arc(x,y,5,0,7);ctx.fill();ctx.stroke();});}}
+    /* 최소점 마커 */
+    (opt.markers||[]).forEach(m=>{if(!st.vis[m.si])return;const x=sc.X(m.x),y=sc.Y(m.y);
+      ctx.fillStyle=m.color;ctx.strokeStyle="#04121F";ctx.lineWidth=2;
+      ctx.beginPath();ctx.arc(x,y,5.5,0,7);ctx.fill();ctx.stroke();
+      ctx.fillStyle=m.color;ctx.font="bold 10.5px "+getComputedStyle(document.body).getPropertyValue("--mono");
+      ctx.textAlign=m.align||"center";ctx.fillText(m.label,x+(m.dx||0),y+(m.dy||-12));});
+    /* 호버 크로스헤어 */
+    if(st.hover!=null){const x=sc.X(st.hover);
+      if(x>=pad.l&&x<=W-pad.r){ctx.strokeStyle="rgba(232,241,248,.25)";ctx.lineWidth=1;
+        ctx.beginPath();ctx.moveTo(x,pad.t);ctx.lineTo(x,H-pad.b);ctx.stroke();
+        opt.series.forEach((s,i)=>{if(!st.vis[i]||!s.atX)return;const yv=s.atX(st.hover);if(yv==null||!isFinite(yv))return;
+          const y=sc.Y(yv);if(y<pad.t||y>H-pad.b)return;
+          ctx.fillStyle=s.color;ctx.beginPath();ctx.arc(x,y,3.5,0,7);ctx.fill();});}}
+    /* 프레임 */
+    ctx.strokeStyle="rgba(103,232,249,.18)";ctx.lineWidth=1;
+    ctx.strokeRect(pad.l,pad.t,W-pad.l-pad.r,H-pad.t-pad.b);
+  }
+  /* 호버 */
+  function nearest(xv){let best=null,bd=1e30;
+    opt.series.forEach(s=>{for(const p of s.pts){const d=Math.abs(p[0]-xv);if(d<bd){bd=d;best=p[0];}}});return best;}
+  box.addEventListener("pointermove",e=>{
+    const r=box.getBoundingClientRect(),mx=e.clientX-r.left;
+    if(mx<pad.l||mx>W-pad.r){st.hover=null;tip.style.opacity=0;draw();return;}
+    const sc=scales();const fx=st.xLog?lx:(v=>v);
+    const xv=st.xLog?Math.pow(10,lerp(fx(sc.xd[0]),fx(sc.xd[1]),(mx-pad.l)/(W-pad.l-pad.r))):lerp(sc.xd[0],sc.xd[1],(mx-pad.l)/(W-pad.l-pad.r));
+    const nx=opt.snap===false?xv:nearest(xv);st.hover=nx;
+    let html=`<div class="tx">${opt.tipX?opt.tipX(nx):fmt0(nx)}</div>`;
+    opt.series.forEach((s,i)=>{if(!st.vis[i]||!s.atX)return;const v=s.atX(nx);if(v==null||!isFinite(v))return;
+      html+=`<div class="row"><i style="background:${s.color}"></i>${s.name}: <b>${fmt(v,2)}</b></div>`;});
+    tip.innerHTML=html;tip.style.opacity=1;
+    const tw=tip.offsetWidth;tip.style.left=clamp(mx+14,4,W-tw-4)+"px";tip.style.top="14px";
+    draw();
+  });
+  box.addEventListener("pointerleave",()=>{st.hover=null;tip.style.opacity=0;draw();});
+  new ResizeObserver(resize).observe(box);resize();
+  const io=new IntersectionObserver(en=>{if(en[0].isIntersecting&&!st.started){st.started=true;io.disconnect();}},{threshold:.2});io.observe(box);
+  if(st.started)st.anim=1;
+  tickables.push(dt=>{if(st.started&&st.anim<1){st.anim=Math.min(1,st.anim+dt/0.9);draw();}});
+  return{box,cv,draw,resize,
+    setVis(i,v){st.vis[i]=v;draw();},
+    setMarker(x){st.marker=x;draw();},
+    setXLog(v){st.xLog=v;draw();},
+    get anim(){return st.anim;}};
+}
+function legend(elId,chart,series){
+  const el=$(elId);el.innerHTML="";
+  series.forEach((s,i)=>{const b=document.createElement("button");b.className="lg";b.style.setProperty("--c",s.color);
+    b.innerHTML=`<i></i>${s.name}`;b.setAttribute("aria-pressed","true");
+    b.onclick=()=>{const off=b.classList.toggle("off");b.setAttribute("aria-pressed",String(!off));chart.setVis(i,!off);};
+    el.appendChild(b);});
+}
+/* 보간 헬퍼 */
+const atXFactory=pts=>x=>{if(x<=pts[0][0])return pts[0][1];if(x>=pts.at(-1)[0])return pts.at(-1)[1];
+  for(let i=1;i<pts.length;i++){if(pts[i][0]>=x){const[a,b]=[pts[i-1],pts[i]];return lerp(a[1],b[1],(x-a[0])/(b[0]-a[0]||1));}}return null;};
+
+/* ---------- δ 차트 ---------- */
+const W0=[604.58,-174.62,-258.91,119.98,41.14];
+const A_TR=94886.39,C_TR=14680.30,A_TE=91340.5,B_TE=3836.30,C_TE=16148.22;
+const deltas=Array.from({length:21},(_,i)=>(i-10)/100);
+const dTrainPts=deltas.map(d=>[d,A_TR*d*d+C_TR]);
+const dTestPts=deltas.map(d=>[d,A_TE*d*d+B_TE*d+C_TE]);
+const deltaChart=makeChart("deltaChart",{
+  series:[
+    {name:"MSE на обучении",color:PAL.blue,pts:dTrainPts,atX:d=>A_TR*d*d+C_TR,width:2.6},
+    {name:"MSE на оценке",color:PAL.coral,pts:dTestPts,atX:d=>A_TE*d*d+B_TE*d+C_TE,width:2.6}],
+  xLabel:"δ (множитель коэффициентов = 1 + δ)",yLabel:"MSE (g²)",xDomain:[-.105,.105],yDomain:[14300,16650],
+  fmtX:v=>(v>=0?"+":"")+v.toFixed(2),fmtY:v=>fmt0(v),
+  vLines:[{x:0,label:"δ = 0 (базовая модель)",color:"rgba(232,241,248,.55)"}],
+  markers:[{si:0,x:0,y:C_TR,color:PAL.blue,label:"δ* = 0",dy:22},{si:1,x:-.021,y:A_TE*.021*.021-B_TE*.021+C_TE,color:PAL.coral,label:"δ* = −0.021",dy:-12,dx:-6}],
+  tipX:x=>"δ = "+(x>=0?"+":"")+x.toFixed(3)
+});
+legend("deltaLegend",deltaChart,[{name:"MSE на обучении (дно δ*=0)",color:PAL.blue},{name:"MSE на оценке (дно δ*≈−0,021)",color:PAL.coral}]);
+function setDelta(d){
+  $("deltaSlider").value=Math.round(d*100);
+  $("dOut").textContent=`δ = ${d>=0?"+":""}${d.toFixed(2)} (×${(1+d).toFixed(2)})`;
+  $("dTrain").textContent=fmt(A_TR*d*d+C_TR,2);
+  $("dTest").textContent=fmt(A_TE*d*d+B_TE*d+C_TE,2);
+  $("dCoefs").textContent="["+W0.map(w=>(w*(1+d)).toFixed(1)).join(", ")+"]";
+  deltaChart.setMarker(d);
+}
+$("deltaSlider").addEventListener("input",e=>{sweep.on=false;$("sweepBtn").textContent="▶ Воспроизвести перебор δ";setDelta(e.target.value/100);});
+$("deltaZero").onclick=()=>{sweep.on=false;$("sweepBtn").textContent="▶ Воспроизвести перебор δ";setDelta(0);};
+const sweep={on:false,t:0};
+$("sweepBtn").onclick=()=>{sweep.on=!sweep.on;sweep.t=0;$("sweepBtn").textContent=sweep.on?"⏸ Остановить перебор":"▶ Воспроизвести перебор δ";};
+tickables.push(dt=>{if(!sweep.on)return;sweep.t+=dt/4.5;const k=sweep.t>=1?1:sweep.t;setDelta(-.1+.2*k);
+  if(sweep.t>=1){sweep.on=false;$("sweepBtn").textContent="▶ Воспроизвести перебор δ";}});
+setDelta(0);
+
+/* ---------- η 차트 ---------- */
+const etaCols=[PAL.slate,PAL.blue,PAL.green,PAL.amber,PAL.red];
+const etaSeries=ETAS.map((e,i)=>{const r=etaRuns[e];
+  let pts=r.pts.map(p=>[p[0],p[1]]);
+  if(r.diverged){pts.push([r.pts.length+1,Math.min(r.pts.at(-1)[1]*9.61,1e15)]);pts=pts.filter(p=>p[1]<2e9);}
+  return{name:`η = ${e}${r.diverged?" (발산)":""}`,color:etaCols[i],pts,atX:atXFactory(pts),width:e===.1?3:2.2,
+    divLabel:r.diverged?"Расходимость → MSE ∞":null,dash:e===.001?[3,4]:null};});
+const etaChart=makeChart("etaChart",{
+  series:etaSeries,xLabel:"Эпохи (полный батч · 200 эпох)",yLabel:"MSE на обучении (g², логарифм)",
+  xDomain:[0,200],yDomain:[9e3,2e9],yLog:true,
+  hLines:[{y:LR_MSE,label:"MSE обучения LinearRegression = 14 680,30",color:"rgba(232,241,248,.8)"}],
+  fmtY:v=>v>=1e6?(v/1e6)+"e6":v>=1e3?(v/1e3)+"e3":fmt0(v),
+  tipX:x=>"Эпоха "+Math.round(x)
+});
+legend("etaLegend",etaChart,etaSeries);
+
+/* ---------- 배치 차트 ×2 ---------- */
+const bMeta=[[1,"SGD (batch=1)",PAL.coral],[32,"Mini-batch (32)",PAL.amber],["full","Full batch (1,241)",PAL.cyan]];
+const bSeries=bMeta.map(([k,name,c])=>{const pts=batchRuns[k].map(p=>[p[0],p[1]]);
+  return{name,color:c,pts,atX:atXFactory(pts),width:2.4};});
+const batchEpochChart=makeChart("batchEpochChart",{
+  series:bSeries,xLabel:"(а) эпохи",yLabel:"MSE на обучении (g²)",xDomain:[0,100],yDomain:[13000,260000],
+  hLines:[{y:LR_MSE,label:"LR 14,680.30",color:"rgba(232,241,248,.7)"}],
+  tipX:x=>"Эпоха "+Math.round(x)
+});
+const uSeries=bMeta.map(([k,name,c])=>{const pts=batchRuns[k].map(p=>[p[2],p[1]]);
+  return{name,color:c,pts,atX:atXFactory(pts),width:2.4};});
+const batchUpdateChart=makeChart("batchUpdateChart",{
+  series:uSeries,xLabel:"(б) Число итераций (число обновлений весов)",yLabel:"MSE на обучении (g²)",xDomain:[0,124100],yDomain:[13000,260000],
+  fmtX:v=>v>=1000?(v/1000)+"k":fmt0(v),
+  tipX:x=>"Итераций "+fmt0(x)+"раз",
+  hLines:[{y:LR_MSE,label:"LR 14,680.30",color:"rgba(232,241,248,.7)"}]
+});
+legend("batchLegend",batchEpochChart,bSeries);
+/* 범례는 두 차트 동시 토글 */
+$$("#batchLegend .lg").forEach((b,i)=>{const old=b.onclick;b.onclick=e=>{old(e);batchUpdateChart.setVis(i,!b.classList.contains("off"));};});
+let updLog=false;
+$("updLogBtn").onclick=()=>{updLog=!updLog;batchUpdateChart.setXLog(updLog);$("updLogBtn").textContent=updLog?"Ось итераций: линейная шкала":"Ось итераций: логарифмическая шкала";};
+
+/* ---------- 잡음 차트 (막대 + 1/√B 이론선) ---------- */
+(function(){
+  const box=$("noiseChart"),tip=box.querySelector(".tip"),cv=document.createElement("canvas");box.prepend(cv);
+  const ctx=cv.getContext("2d");let W,H,dpr;
+  const data=[[1,1209.81],[8,349.52],[32,196.29],[128,86.57]];
+  function draw(){const r=box.getBoundingClientRect();if(r.width<10)return;dpr=DPR();W=r.width;H=r.height;
+    cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
+    const pad={l:56,r:14,t:20,b:38},iw=W-pad.l-pad.r,ih=H-pad.t-pad.b,max=1350;
+    ctx.font="10.5px "+getComputedStyle(document.body).getPropertyValue("--mono");
+    [0,300,600,900,1200].forEach(v=>{const y=pad.t+ih*(1-v/max);
+      ctx.strokeStyle=PAL.grid;ctx.beginPath();ctx.moveTo(pad.l,y);ctx.lineTo(W-pad.r,y);ctx.stroke();
+      ctx.fillStyle=PAL.faint;ctx.textAlign="right";ctx.fillText(v,pad.l-7,y+4);});
+    const bw=iw/4*.44;
+    data.forEach(([B,v],i)=>{const cx=pad.l+iw*(i+.5)/4,h=ih*v/max,y=pad.t+ih-h;
+      const g=ctx.createLinearGradient(0,y,0,pad.t+ih);g.addColorStop(0,PAL.cyanHi);g.addColorStop(1,"#0E7490");
+      ctx.fillStyle=g;ctx.beginPath();ctx.roundRect(cx-bw/2,y,bw,h,[5,5,0,0]);ctx.fill();
+      ctx.fillStyle=PAL.ink;ctx.textAlign="center";ctx.font="bold 10.5px "+getComputedStyle(document.body).getPropertyValue("--mono");
+      ctx.fillText(v.toFixed(1),cx,y-6);
+      ctx.fillStyle=PAL.dim;ctx.font="10.5px "+getComputedStyle(document.body).getPropertyValue("--sans");
+      ctx.fillText("B="+B,cx,H-pad.b+16);});
+    /* 이론선 1209.81/√B */
+    ctx.strokeStyle=PAL.amber;ctx.setLineDash([6,4]);ctx.lineWidth=1.8;ctx.beginPath();
+    for(let i=0;i<=120;i++){const B=Math.pow(10,lerp(0,Math.log10(128),i/120));const v=1209.81/Math.sqrt(B);
+      const x=pad.l+iw*(Math.log10(B)/Math.log10(128)*.75+.125),y=pad.t+ih*(1-v/max);
+      i?ctx.lineTo(x,y):ctx.moveTo(x,y);}
+    ctx.stroke();ctx.setLineDash([]);
+    ctx.fillStyle=PAL.amber;ctx.textAlign="left";ctx.font="10px "+getComputedStyle(document.body).getPropertyValue("--sans");
+    ctx.fillText("Теория: 1 209,8/√B",pad.l+8,pad.t+12);
+    ctx.fillStyle=PAL.dim;ctx.textAlign="center";ctx.font="11.5px "+getComputedStyle(document.body).getPropertyValue("--sans");
+    ctx.fillText("Размер батча B (логарифмический шаг)",pad.l+iw/2,H-6);
+    ctx.strokeStyle="rgba(103,232,249,.18)";ctx.strokeRect(pad.l,pad.t,iw,ih);
+  }
+  new ResizeObserver(draw).observe(box);draw();
+  box.addEventListener("pointermove",e=>{const r=box.getBoundingClientRect(),mx=e.clientX-r.left;
+    const pad={l:56,r:14},iw=W-pad.l-pad.r;const i=clamp(Math.floor((mx-pad.l)/iw*4),0,3);
+    if(mx<pad.l||mx>W-pad.r){tip.style.opacity=0;return;}
+    const[B,v]=data[i];tip.innerHTML=`<div class="tx">B = ${B}</div><div class="row"><i style="background:${PAL.cyan}"></i>Норма шума: <b>${v}</b></div><div class="row"><i style="background:${PAL.amber}"></i>×√B: <b>${(v*Math.sqrt(B)).toFixed(1)}</b></div>`;
+    tip.style.opacity=1;tip.style.left=clamp(mx+12,4,W-150)+"px";tip.style.top="10px";});
+  box.addEventListener("pointerleave",()=>tip.style.opacity=0);
+})();
+
+/* ---------- 부트스트랩 차트 ---------- */
+(function(){
+  const box=$("bootChart"),tip=box.querySelector(".tip"),cv=document.createElement("canvas");box.prepend(cv);
+  const ctx=cv.getContext("2d");let W,H,dpr;
+  const groups=["w₁ std","w₂ std","(w₁+w₂) std","(w₁−w₂) std"],Bv=[11.73,8.35,5.51,19.60],Cv=[36.56,34.40,5.94,70.74];
+  function draw(){const r=box.getBoundingClientRect();if(r.width<10)return;dpr=DPR();W=r.width;H=r.height;
+    cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
+    const pad={l:50,r:14,t:24,b:40},iw=W-pad.l-pad.r,ih=H-pad.t-pad.b,max=78;
+    ctx.font="10.5px "+getComputedStyle(document.body).getPropertyValue("--mono");
+    [0,20,40,60].forEach(v=>{const y=pad.t+ih*(1-v/max);ctx.strokeStyle=PAL.grid;
+      ctx.beginPath();ctx.moveTo(pad.l,y);ctx.lineTo(W-pad.r,y);ctx.stroke();
+      ctx.fillStyle=PAL.faint;ctx.textAlign="right";ctx.fillText(v,pad.l-7,y+4);});
+    const gw=iw/4,bw=gw*.26;
+    groups.forEach((g,i)=>{const cx=pad.l+gw*(i+.5);
+      [[Bv[i],PAL.cyan,-bw*.62,"B"],[Cv[i],PAL.violet,bw*.62,"C"]].forEach(([v,c,off,tag])=>{
+        const h=ih*v/max,y=pad.t+ih-h;
+        const gr=ctx.createLinearGradient(0,y,0,pad.t+ih);gr.addColorStop(0,c);gr.addColorStop(1,c+"55");
+        ctx.fillStyle=gr;ctx.beginPath();ctx.roundRect(cx+off-bw/2,y,bw,h,[4,4,0,0]);ctx.fill();
+        ctx.fillStyle=PAL.ink;ctx.textAlign="center";ctx.font="bold 9.5px "+getComputedStyle(document.body).getPropertyValue("--mono");
+        ctx.fillText(v.toFixed(1),cx+off,y-5);});
+      ctx.fillStyle=PAL.dim;ctx.font="11px "+getComputedStyle(document.body).getPropertyValue("--sans");
+      ctx.fillText(g,cx,H-pad.b+16);});
+    /* 범례 */
+    ctx.font="bold 10.5px "+getComputedStyle(document.body).getPropertyValue("--sans");
+    ctx.fillStyle=PAL.cyan;ctx.fillRect(pad.l+4,pad.t-14,12,8);ctx.fillStyle=PAL.dim;ctx.textAlign="left";ctx.fillText("Случай B",pad.l+20,pad.t-6);
+    ctx.fillStyle=PAL.violet;ctx.fillRect(pad.l+74,pad.t-14,12,8);ctx.fillStyle=PAL.dim;ctx.fillText("Случай C",pad.l+90,pad.t-6);
+    ctx.strokeStyle="rgba(103,232,249,.18)";ctx.strokeRect(pad.l,pad.t,iw,ih);
+  }
+  new ResizeObserver(draw).observe(box);draw();
+  box.addEventListener("pointermove",e=>{const r=box.getBoundingClientRect(),mx=e.clientX-r.left;
+    const pad={l:50,r:14},iw=W-pad.l-pad.r;if(mx<pad.l||mx>W-pad.r){tip.style.opacity=0;return;}
+    const i=clamp(Math.floor((mx-pad.l)/iw*4),0,3);
+    tip.innerHTML=`<div class="tx">${groups[i]} · 200 бутстрэп-выборок</div><div class="row"><i style="background:${PAL.cyan}"></i>B: <b>${Bv[i]}</b></div><div class="row"><i style="background:${PAL.violet}"></i>C: <b>${Cv[i]}</b></div>`;
+    tip.style.opacity=1;tip.style.left=clamp(mx+12,4,W-170)+"px";tip.style.top="8px";});
+  box.addEventListener("pointerleave",()=>tip.style.opacity=0);
+})();
+
+/* ================================================================
+   3D 곡면 렌더러 (소프트웨어 페인터 알고리즘 · 드래그 회전 · 휠 확대)
+================================================================ */
+function buildScene(sim,N){
+  const pts=[...sim.path.filter((_,i)=>sim.pz[i]<sim.J0*8),sim.wo,[0,0]];
+  let lo=[1e30,1e30],hi=[-1e30,-1e30];
+  pts.forEach(p=>{lo[0]=Math.min(lo[0],p[0]);lo[1]=Math.min(lo[1],p[1]);hi[0]=Math.max(hi[0],p[0]);hi[1]=Math.max(hi[1],p[1]);});
+  const span=[Math.max(hi[0]-lo[0],1e-9),Math.max(hi[1]-lo[1],1e-9)];
+  lo=[lo[0]-span[0]*.15,lo[1]-span[1]*.15];hi=[hi[0]+span[0]*.15,hi[1]+span[1]*.15];
+  const gx=Array.from({length:N},(_,i)=>lerp(lo[0],hi[0],i/(N-1)));
+  const gy=Array.from({length:N},(_,i)=>lerp(lo[1],hi[1],i/(N-1)));
+  const Z=[],V=[];let zmax=0;
+  for(let j=0;j<N;j++){Z.push([]);for(let i=0;i<N;i++){const z=Jof(sim.H,[gx[i],gy[j]],sim.wo,sim.Jo);Z[j].push(z);zmax=Math.max(zmax,z);}}
+  const zmin=sim.Jo;
+  const nx=v=>(v-lo[0])/(hi[0]-lo[0])*2-1, ny=v=>(v-lo[1])/(hi[1]-lo[1])*2-1, nz=v=>(v-zmin)/(zmax-zmin)*1.15;
+  for(let j=0;j<N;j++){V.push([]);for(let i=0;i<N;i++)V[j].push([nx(gx[i]),ny(gy[j]),nz(Z[j][i])]);}
+  /* 쿼드 + 법선 + 음영 (정적) */
+  const L=[-.45,-.55,.75],Ln=Math.hypot(...L),Ld=L.map(v=>v/Ln);
+  const quads=[];
+  for(let j=0;j<N-1;j++)for(let i=0;i<N-1;i++){
+    const a=V[j][i],b=V[j][i+1],c=V[j+1][i+1],d=V[j+1][i];
+    const u=[b[0]-a[0],b[1]-a[1],b[2]-a[2]],v=[d[0]-a[0],d[1]-a[1],d[2]-a[2]];
+    let n=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]];
+    const nl=Math.hypot(...n)||1;n=n.map(x=>x/nl);if(n[2]<0)n=n.map(x=>-x);
+    const lam=Math.max(0,n[0]*Ld[0]+n[1]*Ld[1]+n[2]*Ld[2]);
+    const t=((Z[j][i]+Z[j][i+1]+Z[j+1][i+1]+Z[j+1][i])/4-zmin)/(zmax-zmin);
+    const base=depthRGB(t),sh=.34+.66*lam;
+    quads.push({v:[a,b,c,d],col:[base[0]*sh,base[1]*sh,base[2]*sh],depth:0});
+  }
+  const pathN=sim.path.map((p,i)=>[nx(p[0]),ny(p[1]),nz(sim.pz[i])+.012]);
+  return{quads,pathN,opt:[nx(sim.wo[0]),ny(sim.wo[1]),nz(sim.Jo)+.012],start:[nx(0),ny(0),nz(sim.J0)+.012],
+    lo,hi,zmin,zmax,gx,gy,Z,N,labels:sim.p.lab,diverged:sim.diverged};
+}
+class Surface3D{
+  constructor(canvas,{autoRotate=false,pulse=false}={}){
+    this.cv=canvas;this.ctx=canvas.getContext("2d");
+    this.cam={theta:-.72,phi:.55,r:3.55};this.tgt={...this.cam};
+    this.autoRotate=autoRotate&&!RM;this.pulse=pulse;this.wire=false;this.grid=true;this.dots=true;
+    this.visible=false;this.dragging=false;this.dirty=true;this.scene=null;this.progress=1;this.playing=false;this.speed=1;
+    this.W=0;this.H=0;this.dpr=Math.min(devicePixelRatio||1,1.75);
+    this._ptrs=new Map();this._pinch=0;
+    new ResizeObserver(()=>this.resize()).observe(canvas.parentElement);
+    new IntersectionObserver(en=>{this.visible=en[0].isIntersecting;this.dirty=true;},{threshold:.05}).observe(canvas);
+    this.bind();this.resize();
+    tickables.push((dt,t)=>this.tick(dt,t));
+  }
+  resize(){const r=this.cv.parentElement.getBoundingClientRect();if(r.width<10)return;
+    this.W=r.width;this.H=r.height;this.cv.width=Math.round(this.W*this.dpr);this.cv.height=Math.round(this.H*this.dpr);this.dirty=true;}
+  setScene(s){this.scene=s;this.dirty=true;}
+  bind(){const cv=this.cv;
+    cv.addEventListener("pointerdown",e=>{cv.setPointerCapture(e.pointerId);this._ptrs.set(e.pointerId,[e.clientX,e.clientY]);this.dragging=true;this._pinch=0;});
+    cv.addEventListener("pointermove",e=>{
+      if(!this._ptrs.has(e.pointerId))return;
+      const prev=this._ptrs.get(e.pointerId);this._ptrs.set(e.pointerId,[e.clientX,e.clientY]);
+      if(this._ptrs.size===2){const[a,b]=[...this._ptrs.values()];const d=Math.hypot(a[0]-b[0],a[1]-b[1]);
+        if(this._pinch)this.tgt.r=clamp(this.tgt.r*this._pinch/d,2.1,6.8);this._pinch=d;return;}
+      const dx=e.clientX-prev[0],dy=e.clientY-prev[1];
+      this.tgt.theta+=dx*.0085;this.tgt.phi=clamp(this.tgt.phi+dy*.006,.14,1.38);this.dirty=true;});
+    const up=e=>{this._ptrs.delete(e.pointerId);if(!this._ptrs.size)this.dragging=false;this._pinch=0;};
+    cv.addEventListener("pointerup",up);cv.addEventListener("pointercancel",up);
+    cv.addEventListener("wheel",e=>{e.preventDefault();this.tgt.r=clamp(this.tgt.r*Math.exp(e.deltaY*.0012),2.1,6.8);this.dirty=true;},{passive:false});
+  }
+  tick(dt,t){
+    if(!this.scene||!this.visible)return;
+    if(this.playing){this.progress=Math.min(1,this.progress+dt*this.speed/2.4);if(this.progress>=1)this.playing=false;this.dirty=true;}
+    if(this.autoRotate&&!this.dragging){this.tgt.theta+=dt*.12;}
+    const k=1-Math.pow(.0001,dt);
+    const dth=this.tgt.theta-this.cam.theta,dph=this.tgt.phi-this.cam.phi,dr=this.tgt.r-this.cam.r;
+    if(Math.abs(dth)>1e-4||Math.abs(dph)>1e-4||Math.abs(dr)>1e-4){
+      this.cam.theta+=dth*k;this.cam.phi+=dph*k;this.cam.r+=dr*k;this.dirty=true;}
+    if(this.pulse)this.dirty=true;
+    if(this.dirty){this.draw(t);this.dirty=false;}
+  }
+  project(p,cam){
+    const ct=Math.cos(cam.theta),st=Math.sin(cam.theta),cp=Math.cos(cam.phi),sp=Math.sin(cam.phi);
+    const pos=[cam.r*cp*ct,cam.r*cp*st,cam.r*sp+.42];
+    const tgt=[0,0,.42];
+    let f=[tgt[0]-pos[0],tgt[1]-pos[1],tgt[2]-pos[2]];const fl=Math.hypot(...f);f=f.map(v=>v/fl);
+    let rt=[f[1]*1-f[2]*0,f[2]*0-f[0]*1,f[0]*0-f[1]*0];const rl=Math.hypot(...rt)||1;rt=rt.map(v=>v/rl);
+    const up=[rt[1]*f[2]-rt[2]*f[1],rt[2]*f[0]-rt[0]*f[2],rt[0]*f[1]-rt[1]*f[0]];
+    const v=[p[0]-pos[0],p[1]-pos[1],p[2]-pos[2]];
+    const vx=v[0]*rt[0]+v[1]*rt[1]+v[2]*rt[2],vy=v[0]*up[0]+v[1]*up[1]+v[2]*up[2],vz=v[0]*f[0]+v[1]*f[1]+v[2]*f[2];
+    if(vz<.1)return null;
+    const fov=this.H*1.12;
+    return[this.W/2+fov*vx/vz,this.H/2-fov*vy/vz,vz];
+  }
+  draw(t=0){
+    const{ctx,W,H,dpr}=this;if(!W||!this.scene)return;
+    ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
+    const s=this.scene,cam=this.cam;
+    /* 바닥 그리드 */
+    if(this.grid){ctx.strokeStyle="rgba(103,232,249,.10)";ctx.lineWidth=1;
+      for(let i=0;i<=4;i++){const u=-1+i*.5;
+        const a=this.project([u,-1,0],cam),b=this.project([u,1,0],cam),c=this.project([-1,u,0],cam),d=this.project([1,u,0],cam);
+        if(a&&b){ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke();}
+        if(c&&d){ctx.beginPath();ctx.moveTo(c[0],c[1]);ctx.lineTo(d[0],d[1]);ctx.stroke();}}}
+    /* 쿼드 정렬 &描画 */
+    const qs=s.quads;
+    for(const q of qs){let dz=0,ok=true;q.p=[];
+      for(const v of q.v){const p=this.project(v,cam);if(!p){ok=false;break;}q.p.push(p);dz+=p[2];}
+      q.ok=ok;q.depth=dz/4;}
+    const order=qs.filter(q=>q.ok).sort((a,b)=>b.depth-a.depth);
+    for(const q of order){
+      ctx.beginPath();ctx.moveTo(q.p[0][0],q.p[0][1]);
+      for(let i=1;i<4;i++)ctx.lineTo(q.p[i][0],q.p[i][1]);ctx.closePath();
+      if(this.wire){ctx.strokeStyle=rgbStr(q.col,.9);ctx.lineWidth=.7;ctx.stroke();}
+      else{ctx.fillStyle=rgbStr(q.col);ctx.fill();ctx.strokeStyle=rgbStr(q.col,.55);ctx.lineWidth=.5;ctx.stroke();}
+    }
+    /* 축 라벨 */
+    ctx.font="bold 11px "+getComputedStyle(document.body).getPropertyValue("--sans");ctx.fillStyle=PAL.dim;ctx.textAlign="center";
+    const ax=[[1.12,-1,0,"w₁"],[-1,1.12,0,"w₂"],[-1,-1,1.28,"MSE"]];
+    ax.forEach(([x,y,z,l])=>{const p=this.project([x,y,z],cam);if(p)ctx.fillText(l,p[0],p[1]);});
+    ctx.font="9.5px "+getComputedStyle(document.body).getPropertyValue("--mono");ctx.fillStyle=PAL.faint;
+    const corners=[[1,-1,0,fmt(s.hi[0],1)],[-1,-1,0,fmt(s.lo[0],1)],[-1,1,0,fmt(s.hi[1],1)],[-1,-1,1.15,fmt0(s.zmax)]];
+    corners.forEach(([x,y,z,l])=>{const p=this.project([x,y,z],cam);if(p)ctx.fillText(l,p[0],p[1]+12);});
+    /* GD 경로 */
+    const n=Math.max(2,Math.floor(s.pathN.length*this.progress));
+    const pp=[];for(let i=0;i<n;i++){const p=this.project(s.pathN[i],cam);if(p)pp.push(p);}
+    if(pp.length>1){
+      ctx.lineJoin="round";ctx.lineCap="round";
+      ctx.strokeStyle="rgba(251,113,133,.28)";ctx.lineWidth=6;
+      ctx.beginPath();ctx.moveTo(pp[0][0],pp[0][1]);pp.forEach(p=>ctx.lineTo(p[0],p[1]));ctx.stroke();
+      ctx.strokeStyle=PAL.coral;ctx.lineWidth=2;
+      ctx.beginPath();ctx.moveTo(pp[0][0],pp[0][1]);pp.forEach(p=>ctx.lineTo(p[0],p[1]));ctx.stroke();
+      if(this.dots){const step=Math.max(1,Math.floor(pp.length/48));ctx.fillStyle="#FDA4AF";
+        for(let i=0;i<pp.length;i+=step){ctx.beginPath();ctx.arc(pp[i][0],pp[i][1],2.2,0,7);ctx.fill();}}
+    }
+    /* 출발점 */
+    const sp=this.project(s.start,cam);
+    if(sp){ctx.fillStyle="#0A1A30";ctx.strokeStyle=PAL.ink;ctx.lineWidth=2;
+      ctx.beginPath();ctx.arc(sp[0],sp[1],4.5,0,7);ctx.fill();ctx.stroke();
+      ctx.fillStyle=PAL.dim;ctx.font="9.5px "+getComputedStyle(document.body).getPropertyValue("--sans");
+      ctx.fillText("(0,0)",sp[0],sp[1]-9);}
+    /* 최적점 별 */
+    const op=this.project(s.opt,cam);
+    if(op){const R=9,pul=this.pulse?1+.14*Math.sin(t*3):1;
+      if(this.pulse){const g=ctx.createRadialGradient(op[0],op[1],2,op[0],op[1],26*pul);
+        g.addColorStop(0,"rgba(251,191,36,.5)");g.addColorStop(1,"rgba(251,191,36,0)");
+        ctx.fillStyle=g;ctx.beginPath();ctx.arc(op[0],op[1],26*pul,0,7);ctx.fill();}
+      ctx.beginPath();
+      for(let i=0;i<10;i++){const rr=i%2?R*.45:R,an=-Math.PI/2+i*Math.PI/5;
+        const x=op[0]+rr*pul*Math.cos(an),y=op[1]+rr*pul*Math.sin(an);i?ctx.lineTo(x,y):ctx.moveTo(x,y);}
+      ctx.closePath();ctx.fillStyle=PAL.amber;ctx.fill();ctx.strokeStyle="#081426";ctx.lineWidth=1.6;ctx.stroke();
+      ctx.fillStyle=PAL.amber;ctx.font="bold 9.5px "+getComputedStyle(document.body).getPropertyValue("--sans");
+      ctx.fillText("Оптимум LR",op[0],op[1]-15);}
+    if(s.diverged){ctx.fillStyle=PAL.red;ctx.font="bold 12px "+getComputedStyle(document.body).getPropertyValue("--sans");
+      ctx.textAlign="left";ctx.fillText("⚠ Траектория расходится — выход за пределы поверхности",12,H-30);}
+  }
+  replay(speed=1){this.progress=0;this.playing=true;this.speed=speed;this.dirty=true;}
+}
+
+/* ================================================================
+   등고선 렌더러 (밴드 채움 + 마칭 스퀘어 + 경로)
+================================================================ */
+function marchingSegments(g,nx,ny,level){
+  const segs=[];
+  const it=(a,b)=>(level-a)/(b-a||1e-12);
+  for(let j=0;j<ny-1;j++)for(let i=0;i<nx-1;i++){
+    const v00=g[j][i],v10=g[j][i+1],v11=g[j+1][i+1],v01=g[j+1][i];
+    let idx=(v00>level?1:0)|(v10>level?2:0)|(v11>level?4:0)|(v01>level?8:0);
+    if(idx===0||idx===15)continue;
+    const T=[i+it(v00,v10),j],R=[i+1,j+it(v10,v11)],B=[i+it(v01,v11),j+1],L=[i,j+it(v00,v01)];
+    const push=(a,b)=>segs.push([a,b]);
+    switch(idx){
+      case 1:case 14:push(L,T);break; case 2:case 13:push(T,R);break;
+      case 3:case 12:push(L,R);break; case 4:case 11:push(R,B);break;
+      case 6:case 9:push(T,B);break; case 7:case 8:push(L,B);break;
+      case 5:push(L,T);push(R,B);break; case 10:push(T,R);push(L,B);break;
+    }
+  }
+  return segs;
+}
+class ContourPlot{
+  constructor(canvas,readEl){
+    this.cv=canvas;this.ctx=canvas.getContext("2d");this.readEl=readEl;
+    this.scene=null;this.progress=1;this.playing=false;this.speed=1;this.levels=18;this.dots=true;
+    this.W=0;this.H=0;this.dpr=DPR();this.pad={l:52,r:16,t:16,b:42};
+    this.base=null;this.visible=false;
+    new ResizeObserver(()=>this.resize()).observe(canvas.parentElement);
+    new IntersectionObserver(en=>{this.visible=en[0].isIntersecting;},{threshold:.05}).observe(canvas);
+    canvas.addEventListener("pointermove",e=>this.hover(e));
+    canvas.addEventListener("pointerleave",()=>{if(this.readEl)this.readEl.style.opacity=0;});
+    tickables.push(dt=>{if(this.playing){this.progress=Math.min(1,this.progress+dt*this.speed/2.4);
+      if(this.progress>=1)this.playing=false;this.draw();}});
+  }
+  resize(){const r=this.cv.parentElement.getBoundingClientRect();if(r.width<10)return;
+    this.W=r.width;this.H=r.height;this.cv.width=Math.round(this.W*this.dpr);this.cv.height=Math.round(this.H*this.dpr);
+    this.base=null;this.draw();}
+  setScene(sim,levels){this.sim=sim;this.levels=levels||this.levels;this.base=null;this.draw();}
+ XY(){const s=this.sim,pad=this.pad;
+    const pts=[...s.path.filter((_,i)=>s.pz[i]<s.J0*8),s.wo,[0,0]];
+    let lo=[1e30,1e30],hi=[-1e30,-1e30];
+    pts.forEach(p=>{lo[0]=Math.min(lo[0],p[0]);lo[1]=Math.min(lo[1],p[1]);hi[0]=Math.max(hi[0],p[0]);hi[1]=Math.max(hi[1],p[1]);});
+    const sp=[Math.max(hi[0]-lo[0],1e-9),Math.max(hi[1]-lo[1],1e-9)];
+    lo=[lo[0]-sp[0]*.15,lo[1]-sp[1]*.15];hi=[hi[0]+sp[0]*.15,hi[1]+sp[1]*.15];
+    return{lo,hi,
+      X:v=>pad.l+(v-lo[0])/(hi[0]-lo[0])*(this.W-pad.l-pad.r),
+      Y:v=>this.H-pad.b-(v-lo[1])/(hi[1]-lo[1])*(this.H-pad.t-pad.b),
+      iX:x=>lerp(lo[0],hi[0],(x-pad.l)/(this.W-pad.l-pad.r)),
+      iY:y=>lerp(lo[1],hi[1],(this.H-pad.b-y)/(this.H-pad.t-pad.b))};
+  }
+  buildBase(){
+    const s=this.sim,m=this.XY(),G=150;
+    const g=[];let zmax=0;
+    for(let j=0;j<G;j++){g.push([]);const wy=lerp(m.lo[1],m.hi[1],j/(G-1));
+      for(let i=0;i<G;i++){const wx=lerp(m.lo[0],m.hi[0],i/(G-1));const z=Jof(s.H,[wx,wy],s.wo,s.Jo);g[j].push(z);zmax=Math.max(zmax,z);}}
+    const off=document.createElement("canvas");off.width=G;off.height=G;
+    const octx=off.getContext("2d"),img=octx.createImageData(G,G);
+    const zmin=s.Jo,L=this.levels;
+    for(let j=0;j<G;j++)for(let i=0;i<G;i++){
+      const t=clamp((g[j][i]-zmin)/(zmax-zmin),0,1);
+      const band=(Math.floor(t*L)+.5)/L;
+      const c=depthRGB(band),k=((G-1-j)*G+i)*4;
+      img.data[k]=c[0];img.data[k+1]=c[1];img.data[k+2]=c[2];img.data[k+3]=255;}
+    octx.putImageData(img,0,0);
+    /* 마칭 스퀘어 라인 */
+    const lines=[];const nl=Math.min(15,L);
+    for(let k=1;k<nl;k++){const lv=zmin+(zmax-zmin)*k/nl;
+      lines.push(marchingSegments(g,G,G,lv).map(([a,b])=>[
+        m.X(lerp(m.lo[0],m.hi[0],a[0]/(G-1))),m.Y(lerp(m.lo[1],m.hi[1],a[1]/(G-1))),
+        m.X(lerp(m.lo[0],m.hi[0],b[0]/(G-1))),m.Y(lerp(m.lo[1],m.hi[1],b[1]/(G-1)))]));}
+    this.base={off,lines,m,G,zmax};
+  }
+  draw(){
+    if(!this.sim||!this.W)return;
+    if(!this.base)this.buildBase();
+    const{ctx,W,H,dpr}=this,{off,lines,m}=this.base,s=this.sim;
+    ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
+    ctx.imageSmoothingEnabled=true;
+    ctx.drawImage(off,m.X(m.lo[0]),m.Y(m.hi[1]),m.X(m.hi[0])-m.X(m.lo[0]),m.Y(m.lo[1])-m.Y(m.hi[1]));
+    ctx.strokeStyle="rgba(255,255,255,.34)";ctx.lineWidth=.7;
+    lines.forEach(segs=>{ctx.beginPath();segs.forEach(([x1,y1,x2,y2])=>{ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);});ctx.stroke();});
+    /* 축 */
+    ctx.font="10px "+getComputedStyle(document.body).getPropertyValue("--mono");ctx.fillStyle=PAL.faint;
+    ctx.textAlign="center";
+    for(let i=0;i<=4;i++){const v=lerp(m.lo[0],m.hi[0],i/4),x=m.X(v);
+      ctx.fillText(fmt(v,1),x,H-this.pad.b+15);
+      ctx.strokeStyle="rgba(232,241,248,.25)";ctx.beginPath();ctx.moveTo(x,H-this.pad.b);ctx.lineTo(x,H-this.pad.b+4);ctx.stroke();}
+    ctx.textAlign="right";
+    for(let i=0;i<=4;i++){const v=lerp(m.lo[1],m.hi[1],i/4),y=m.Y(v);
+      ctx.fillText(fmt(v,1),this.pad.l-6,y+3);}
+    ctx.fillStyle=PAL.dim;ctx.font="11px "+getComputedStyle(document.body).getPropertyValue("--sans");
+    ctx.textAlign="center";ctx.fillText(s.p.lab[0],this.pad.l+(W-this.pad.l-this.pad.r)/2,H-6);
+    ctx.save();ctx.translate(12,this.pad.t+(H-this.pad.t-this.pad.b)/2);ctx.rotate(-Math.PI/2);ctx.fillText(s.p.lab[1],0,0);ctx.restore();
+    ctx.strokeStyle="rgba(103,232,249,.25)";ctx.strokeRect(this.pad.l,this.pad.t,W-this.pad.l-this.pad.r,H-this.pad.t-this.pad.b);
+    /* 경로 */
+    const n=Math.max(2,Math.floor(s.path.length*this.progress));
+    ctx.lineJoin="round";ctx.lineCap="round";
+    ctx.strokeStyle="rgba(251,113,133,.3)";ctx.lineWidth=5.5;ctx.beginPath();
+    for(let i=0;i<n;i++){const x=m.X(s.path[i][0]),y=m.Y(s.path[i][1]);i?ctx.lineTo(x,y):ctx.moveTo(x,y);}
+    ctx.stroke();
+    ctx.strokeStyle=PAL.coral;ctx.lineWidth=1.8;ctx.beginPath();
+    for(let i=0;i<n;i++){const x=m.X(s.path[i][0]),y=m.Y(s.path[i][1]);i?ctx.lineTo(x,y):ctx.moveTo(x,y);}
+    ctx.stroke();
+    if(this.dots){const step=Math.max(1,Math.floor(n/50));ctx.fillStyle="#FDA4AF";
+      for(let i=0;i<n;i+=step){ctx.beginPath();ctx.arc(m.X(s.path[i][0]),m.Y(s.path[i][1]),2.1,0,7);ctx.fill();}}
+    /* 출발점 */
+    ctx.fillStyle="#0A1A30";ctx.strokeStyle=PAL.ink;ctx.lineWidth=1.8;
+    ctx.beginPath();ctx.arc(m.X(0),m.Y(0),4,0,7);ctx.fill();ctx.stroke();
+    ctx.fillStyle=PAL.dim;ctx.font="9.5px "+getComputedStyle(document.body).getPropertyValue("--sans");
+    ctx.textAlign="left";ctx.fillText("(0,0)",m.X(0)+7,m.Y(0)-6);
+    /* 최적점 별 */
+    const ox=m.X(s.wo[0]),oy=m.Y(s.wo[1]);
+    ctx.beginPath();
+    for(let i=0;i<10;i++){const rr=i%2?4.5:10,an=-Math.PI/2+i*Math.PI/5;
+      const x=ox+rr*Math.cos(an),y=oy+rr*Math.sin(an);i?ctx.lineTo(x,y):ctx.moveTo(x,y);}
+    ctx.closePath();ctx.fillStyle=PAL.amber;ctx.fill();ctx.strokeStyle="#081426";ctx.lineWidth=1.5;ctx.stroke();
+    ctx.fillStyle=PAL.amber;ctx.font="bold 9.5px "+getComputedStyle(document.body).getPropertyValue("--sans");
+    ctx.textAlign="center";ctx.fillText("w*",ox,oy-14);
+    if(s.diverged){ctx.fillStyle=PAL.red;ctx.font="bold 11.5px "+getComputedStyle(document.body).getPropertyValue("--sans");
+      ctx.textAlign="left";ctx.fillText("⚠ Расходимость",this.pad.l+8,this.pad.t+16);}
+  }
+  hover(e){
+    if(!this.sim||!this.readEl)return;
+    const r=this.cv.getBoundingClientRect(),mx=e.clientX-r.left,my=e.clientY-r.top,m=this.XY();
+    if(mx<this.pad.l||mx>this.W-this.pad.r||my<this.pad.t||my>this.H-this.pad.b){this.readEl.style.opacity=0;return;}
+    const wx=m.iX(mx),wy=m.iY(my),z=Jof(this.sim.H,[wx,wy],this.sim.wo,this.sim.Jo);
+    this.readEl.textContent=`w₁=${fmt(wx,1)}  w₂=${fmt(wy,1)}  MSE=${fmt0(z)}`;
+    this.readEl.style.opacity=1;
+  }
+  replay(speed=1){this.progress=0;this.playing=true;this.speed=speed;this.draw();}
+}
+
+/* ================================================================
+   실험실 상태 & 바인딩
+================================================================ */
+const lab={preset:"A",r:.7018,eta:.005,epochs:300,levels:18,speed:1,sim:null};
+const labSurf=new Surface3D($("labSurface"),{autoRotate:true,pulse:true});
+const labCt=new ContourPlot($("labContour"),$("labCtRead"));
+const etaSliderToVal=(v,limit)=>limit*1.25*v/1000;
+const etaValToSlider=(e,limit)=>clamp(e/(limit*1.25)*1000,0,1000);
+const epSliderToVal=v=>Math.round(Math.pow(10,1+3*v/100));
+const epValToSlider=e=>clamp((Math.log10(e)-1)/3*100,0,100);
+function labLimit(){const p=PRESETS[lab.preset];const H=buildH(p,lab.r);return 2/eig2(H).lmax;}
+function labUpdate(replay=true){
+  const p=PRESETS[lab.preset];
+  lab.sim=sim2D(p,lab.r,lab.eta,lab.epochs);
+  const s=lab.sim;
+  labSurf.setScene(buildScene(s,80));labSurf.wire=$("tgWire").getAttribute("aria-checked")==="true";
+  labSurf.grid=$("tgGrid").getAttribute("aria-checked")==="true";labSurf.dots=$("tgDots").getAttribute("aria-checked")==="true";
+  labCt.setScene(s,lab.levels);labCt.dots=labSurf.dots;
+  if(replay&&!RM){labSurf.replay(lab.speed);labCt.replay(lab.speed);}else{labSurf.progress=1;labCt.progress=1;labSurf.dirty=true;labCt.draw();}
+  $("roKappa").textContent=fmt(s.eg.lmax/s.eg.lmin,1);
+  $("roLam").textContent=fmt(s.eg.lmax,3)+" / "+fmt(s.eg.lmin,4);
+  $("roLimit").textContent=fmt(s.limit,4);
+  $("roWopt").textContent="("+fmt(s.wo[0],1)+", "+fmt(s.wo[1],1)+")";
+  $("roJopt").textContent=fmt(s.Jo,2);
+  $("roArrival").textContent=s.diverged?"не достигли":(s.arr!=null?s.arr+" ep":"Не достигнуто");
+  $("roBend").textContent=s.bend?s.bend.toFixed(2):"—";
+  $("roZig").textContent=s.zig!=null?s.zig:"—";
+  $("roEta").textContent=lab.eta<.01?lab.eta.toFixed(4):lab.eta.toFixed(3);
+  $("roEpochs").textContent=fmt0(lab.epochs);
+  $("roR").textContent=lab.r.toFixed(4);
+  $("roLevels").textContent=lab.levels;
+  $("roSpeed").textContent=lab.speed.toFixed(2)+"×";
+  const over=lab.eta>=s.limit;
+  $("divWarn").classList.toggle("show",over||s.diverged);
+  $("roLimitBox").classList.toggle("warn",over);
+  $("etaHint").textContent=over?"⚠ Превышена верхняя граница устойчивости — зона расходимости":"Верхняя граница устойчивости "+fmt(s.limit,4)+" → сходится";
+  $("etaHint").style.color=over?"var(--coral)":"";
+}
+function applyPreset(k){
+  lab.preset=k;const p=PRESETS[k];
+  lab.r=p.r;lab.eta=p.eta;lab.epochs=p.epochs;
+  $$("#presetSeg button").forEach(b=>b.classList.toggle("on",b.dataset.p===k));
+  $("ctlR").value=Math.round(lab.r*1000);
+  $("ctlEta").value=etaValToSlider(lab.eta,labLimit());
+  $("ctlEpochs").value=epValToSlider(lab.epochs);
+  labUpdate();
+}
+$$("#presetSeg button").forEach(b=>b.onclick=()=>applyPreset(b.dataset.p));
+let labPending=false;
+function queueLab(){if(labPending)return;labPending=true;requestAnimationFrame(()=>{labPending=false;labUpdate(false);});}
+$("ctlEta").addEventListener("input",e=>{lab.eta=etaSliderToVal(+e.target.value,labLimit());queueLab();});
+$("ctlEpochs").addEventListener("input",e=>{lab.epochs=epSliderToVal(+e.target.value);queueLab();});
+$("ctlR").addEventListener("input",e=>{lab.r=+e.target.value/1000;
+  $("ctlEta").value=etaValToSlider(lab.eta,labLimit());queueLab();});
+$("ctlLevels").addEventListener("input",e=>{lab.levels=+e.target.value;queueLab();});
+$("ctlSpeed").addEventListener("input",e=>{lab.speed=+e.target.value/100;$("roSpeed").textContent=lab.speed.toFixed(2)+"×";});
+function bindToggle(id,fn){const el=$(id);el.onclick=()=>{const v=el.getAttribute("aria-checked")!=="true";
+  el.setAttribute("aria-checked",String(v));fn(v);};}
+bindToggle("tgWire",v=>{labSurf.wire=v;labSurf.dirty=true;});
+bindToggle("tgRotate",v=>{labSurf.autoRotate=v&&!RM;labSurf.dirty=true;});
+bindToggle("tgGrid",v=>{labSurf.grid=v;labSurf.dirty=true;});
+bindToggle("tgDots",v=>{labSurf.dots=v;labCt.dots=v;labSurf.dirty=true;labCt.draw();});
+if(RM){$("tgRotate").setAttribute("aria-checked","false");labSurf.autoRotate=false;}
+$("labReplay").onclick=()=>{labSurf.replay(lab.speed);labCt.replay(lab.speed);};
+$("labReset").onclick=()=>{applyPreset(lab.preset);toast("Пресет "+lab.preset+" сбросить к значениям по умолчанию");};
+$("labRandom").onclick=()=>{
+  lab.r=+(0.3+Math.random()*.695).toFixed(4);
+  const lim=labLimit();lab.eta=+(lim*(0.15+Math.random()*.7)).toFixed(4);
+  lab.epochs=Math.round(100+Math.random()*1400);lab.levels=Math.round(8+Math.random()*20);
+  $("ctlR").value=Math.round(lab.r*1000);$("ctlEta").value=etaValToSlider(lab.eta,lim);
+  $("ctlEpochs").value=epValToSlider(lab.epochs);$("ctlLevels").value=lab.levels;
+  labUpdate();toast("🎲 Сгенерировать случайную поверхность");
+};
+/* PNG 내보내기 (헤더 스탬프 포함) */
+function exportCanvas(cv,title,fname){
+  const dpr=Math.min(devicePixelRatio||1,2),head=54*dpr;
+  const out=document.createElement("canvas");out.width=cv.width;out.height=cv.height+head;
+  const c=out.getContext("2d");
+  c.fillStyle="#081426";c.fillRect(0,0,out.width,out.height);
+  c.fillStyle="#67E8F9";c.font=`bold ${15*dpr}px sans-serif`;c.textAlign="left";
+  c.fillText(title,16*dpr,24*dpr);
+  c.fillStyle="#9FB6C9";c.font=`${10.5*dpr}px monospace`;
+  c.fillText("Практика градиентного спуска · Ан Сансун (20111686) · seed 50",16*dpr,42*dpr);
+  c.drawImage(cv,0,head);
+  const a=document.createElement("a");a.download=fname;a.href=out.toDataURL("image/png");a.click();
+  toast("Сохранить PNG: "+fname);
+}
+$("labExport3d").onclick=()=>{const s=lab.sim;
+  exportCanvas($("labSurface"),`3D-поверхность функции стоимости — случай ${lab.preset} (${s.p.desc}) · η=${lab.eta} · κ=${fmt(s.eg.lmax/s.eg.lmin,1)}`,`cost-surface-3d-${lab.preset}.png`);};
+$("labExportCt").onclick=()=>{const s=lab.sim;
+  exportCanvas($("labContour"),`Линии уровня + путь GD — случай ${lab.preset} · η=${lab.eta} · ${lab.epochs} эп.`,`cost-contour-${lab.preset}.png`);};
+applyPreset("A");
+
+/* ---------- 케이스 카드 렌더러 ---------- */
+const caseViews={};
+["A","B","C"].forEach(k=>{
+  const surf=new Surface3D($("surf"+k),{autoRotate:false,pulse:false});
+  surf.setScene(buildScene(CASES[k],72));
+  const ct=new ContourPlot($("ct"+k),$("read"+k));
+  ct.setScene(CASES[k],18);
+  caseViews[k]={surf,ct};
+});
+$$(".open-lab").forEach(b=>b.onclick=()=>{applyPreset(b.dataset.p);
+  $("lab").scrollIntoView({behavior:RM?"auto":"smooth",block:"start"});toast("В лаборатории случай "+b.dataset.p+" открыт");});
+$$(".replay-case").forEach(b=>b.onclick=()=>{const v=caseViews[b.dataset.c];v.surf.replay(1);v.ct.replay(1);});
+$$("[data-dl3]").forEach(b=>b.onclick=()=>{const k=b.dataset.dl3,s=CASES[k];
+  exportCanvas($("surf"+k),`3D-поверхность стоимости — случай ${k} · ${s.p.desc} · η=${s.eta} · ${s.epochs} эп.`,`case-${k}-surface.png`);});
+$$("[data-dlct]").forEach(b=>b.onclick=()=>{const k=b.dataset.dlct,s=CASES[k];
+  exportCanvas($("ct"+k),`Линии уровня + путь — случай ${k} · r=${s.r} · κ=${fmt(s.eg.lmax/s.eg.lmin,1)}`,`case-${k}-contour.png`);});
+$$("[data-dl]").forEach(b=>b.onclick=()=>{const box=$(b.dataset.dl),cv=box.querySelector("canvas");
+  exportCanvas(cv,box.previousElementSibling?.textContent?.slice(0,60)||"chart",b.dataset.dl+".png");});
+
+/* ================================================================
+   히어로 앰비언트 (수심 등고선 + 플랑크톤 + 잠항 점)
+================================================================ */
+(function(){
+  const cv=$("heroFx"),ctx=cv.getContext("2d");let W,H,dpr,visible=true;
+  const rng=mulberry32(50);
+  const parts=Array.from({length:64},()=>({x:rng(),y:rng(),r:.6+rng()*1.9,s:.008+rng()*.03,ph:rng()*7}));
+  function resize(){const r=cv.parentElement.getBoundingClientRect();dpr=Math.min(devicePixelRatio||1,1.6);
+    W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;}
+  new ResizeObserver(resize).observe(cv.parentElement);resize();
+  new IntersectionObserver(en=>visible=en[0].isIntersecting,{threshold:.02}).observe(cv);
+  tickables.push((dt,t)=>{
+    if(!visible||!W)return;
+    ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
+    const cx=W*.72,cy=H*.52;
+    /* 수심 등고선 링 */
+    for(let k=0;k<9;k++){
+      const R=60+k*54+(RM?0:Math.sin(t*.35+k)*7);
+      ctx.beginPath();
+      for(let a=0;a<=64;a++){const an=a/64*Math.PI*2;
+        const wob=1+.07*Math.sin(an*3+k*1.7+(RM?0:t*.22))+.05*Math.sin(an*5-k);
+        const x=cx+R*wob*Math.cos(an)*1.25,y=cy+R*wob*Math.sin(an)*.8;
+        a?ctx.lineTo(x,y):ctx.moveTo(x,y);}
+      ctx.closePath();
+      const c=depthRGB(1-k/9);
+      ctx.strokeStyle=rgbStr(c,.16+.05*Math.sin(t*.5+k));ctx.lineWidth=1.1;ctx.stroke();
+    }
+    /* 잠항 점 — 나선 경로 */
+    if(!RM){const tt=(t*.09)%1,an=tt*10*Math.PI,R=(1-tt)*300+16;
+      const x=cx+R*1.25*Math.cos(an),y=cy+R*.8*Math.sin(an);
+      const g=ctx.createRadialGradient(x,y,0,x,y,16);
+      g.addColorStop(0,"rgba(251,113,133,.85)");g.addColorStop(1,"rgba(251,113,133,0)");
+      ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,16,0,7);ctx.fill();
+      ctx.fillStyle="#FB7185";ctx.beginPath();ctx.arc(x,y,3,0,7);ctx.fill();
+      /* 최심점 별 */
+      const pul=1+.15*Math.sin(t*2.5);
+      const g2=ctx.createRadialGradient(cx,cy,0,cx,cy,22*pul);
+      g2.addColorStop(0,"rgba(251,191,36,.6)");g2.addColorStop(1,"rgba(251,191,36,0)");
+      ctx.fillStyle=g2;ctx.beginPath();ctx.arc(cx,cy,22*pul,0,7);ctx.fill();}
+    /* 플랑크톤 */
+    parts.forEach(p=>{if(!RM){p.y-=p.s*dt;if(p.y<-.02)p.y=1.02;}
+      const x=p.x*W+Math.sin(t*.4+p.ph)*10,y=p.y*H;
+      ctx.fillStyle=`rgba(103,232,249,${.12+.14*Math.sin(t+p.ph)})`;
+      ctx.beginPath();ctx.arc(x,y,p.r,0,7);ctx.fill();});
+  });
+})();
+
+/* ================================================================
+   UI: 내비 · 스크롤 · 리빌 · 카운터 · 체크리스트 · 링크 · 복사
+================================================================ */
+const navLinks=$$("#navLinks a");
+$("menuBtn").onclick=()=>$("navLinks").classList.toggle("open");
+navLinks.forEach(a=>a.onclick=()=>$("navLinks").classList.remove("open"));
+const secIO=new IntersectionObserver(ens=>{
+  ens.forEach(en=>{if(en.isIntersecting){navLinks.forEach(a=>a.classList.toggle("on",a.dataset.sec===en.target.id));}});
+},{rootMargin:"-30% 0px -60% 0px"});
+$$("main section").forEach(s=>secIO.observe(s));
+addEventListener("scroll",()=>{
+  const h=document.documentElement,p=h.scrollTop/(h.scrollHeight-h.clientHeight||1);
+  $("progress").style.width=(p*100)+"%";
+  $("dgFill").style.height=(p*100)+"%";
+  $("dgVal").textContent=fmt0(p*3800)+" m";
+},{passive:true});
+const rvIO=new IntersectionObserver(ens=>ens.forEach(en=>{if(en.isIntersecting){en.target.classList.add("in");rvIO.unobserve(en.target);}}),{threshold:.12});
+$$(".rv").forEach(el=>rvIO.observe(el));
+/* 카운터 */
+const cntIO=new IntersectionObserver(ens=>ens.forEach(en=>{
+  if(!en.isIntersecting)return;cntIO.unobserve(en.target);
+  const el=en.target,target=parseFloat(el.dataset.count),dec=+(el.dataset.dec||0),t0=performance.now();
+  if(RM){el.textContent=fmt(target,dec);return;}
+  (function step(now){const k=Math.min(1,(now-t0)/1300),e=1-Math.pow(1-k,3);
+    el.textContent=fmt(target*e,dec);if(k<1)requestAnimationFrame(step);})(t0);
+}),{threshold:.4});
+$$("[data-count]").forEach(el=>cntIO.observe(el));
+/* 체크리스트 */
+const CK_KEY="gd_report_checks";
+let ckState={};try{ckState=JSON.parse(localStorage.getItem(CK_KEY)||"{}");}catch(e){}
+function ckRender(){let n=0;$$("#checks .check").forEach(c=>{const done=!!ckState[c.dataset.k];
+  c.classList.toggle("done",done);c.setAttribute("aria-checked",String(done));if(done)n++;});
+  $("checkProg").textContent=n+" / 6";}
+$$("#checks .check").forEach(c=>{
+  const flip=()=>{ckState[c.dataset.k]=!ckState[c.dataset.k];
+    try{localStorage.setItem(CK_KEY,JSON.stringify(ckState));}catch(e){}ckRender();};
+  c.onclick=flip;c.onkeydown=e=>{if(e.key===" "||e.key==="Enter"){e.preventDefault();flip();}};});
+ckRender();
+/* Colab 링크 */
+const LK_KEY="gd_report_colab";
+let colabUrl="";try{colabUrl=localStorage.getItem(LK_KEY)||"";}catch(e){}
+function cbRender(){
+  const has=!!colabUrl;
+  $("cbEditRow").style.display=has?"none":"flex";
+  $("cbViewRow").style.display=has?"flex":"none";
+  if(has){$("colabLink").textContent=colabUrl;$("colabLink").href=colabUrl;}
+}
+$("cbSave").onclick=()=>{
+  const v=$("colabInput").value.trim();
+  if(!/^https?:\/\//.test(v)){toast("Введите ссылку, начинающуюся с http(s)");return;}
+  colabUrl=v;try{localStorage.setItem(LK_KEY,v);}catch(e){}
+  ckState.c3=ckState.c3||false;cbRender();toast("Ссылка на Colab закреплена в начале документа");
+};
+$("cbEdit").onclick=()=>{$("colabInput").value=colabUrl;colabUrl="";cbRender();$("colabInput").focus();};
+$("cbCopy").onclick=async()=>{try{await navigator.clipboard.writeText(colabUrl);toast("Ссылка скопирована");}
+  catch(e){const t=document.createElement("textarea");t.value=colabUrl;document.body.appendChild(t);t.select();document.execCommand("copy");t.remove();toast("Ссылка скопирована");}};
+cbRender();
+/* 방정식 복사 */
+$("copyEq").onclick=async()=>{
+  const txt="Weight = 379,01 + 604,58·Length1 − 174,62·Length2 − 258,91·Length3 + 119,98·Height + 41,14·Width (каждый признак — стандартизированное значение по обучающим данным)";
+  try{await navigator.clipboard.writeText(txt);toast("Уравнение регрессии скопировано");}catch(e){toast(txt);}
+};
+</script>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html><html lang="uz"><head><meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "fig15_batch_axes.html", "en": "fig15_batch_axes.en.html", "zh": "fig15_batch_axes.zh.html", "ja": "fig15_batch_axes.ja.html", "uz": "fig15_batch_axes.uz.html", "ru": "fig15_batch_axes.ru.html", "vi": "fig15_batch_axes.vi.html"}, "cur": "uz", "auto": true, "key": "gradient_descent_zero_lab_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher --><meta name="viewport" content="width=device-width,initial-scale=1"><title>15-rasm. Paket hajmi va ikki xil abssissa</title><link rel="stylesheet" href="common.css"><style>td:first-child,th:first-child{text-align:left}</style><link rel="alternate" hreflang="ko" href="fig15_batch_axes.html"><link rel="alternate" hreflang="en" href="fig15_batch_axes.en.html"><link rel="alternate" hreflang="zh-CN" href="fig15_batch_axes.zh.html"><link rel="alternate" hreflang="ja" href="fig15_batch_axes.ja.html"><link rel="alternate" hreflang="uz" href="fig15_batch_axes.uz.html"><link rel="alternate" hreflang="ru" href="fig15_batch_axes.ru.html"><link rel="alternate" hreflang="vi" href="fig15_batch_axes.vi.html"><link rel="alternate" hreflang="x-default" href="fig15_batch_axes.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head><body>
+<h1>15-rasm. 3 xil partiya hajmi — bir xil natijani ikki xil gorizontal oʻqda koʻrish</h1>
+<p class="sub">Asl hisobotning 03-boʻlim 3-2 grafiklari ikkitasi qayta chizildi. Oʻrganish tezligi 0.01, 100 davr bir xil, faqat partiya hajmi 1 / 32 / 1,241 (hammasi). Tugmalar bilan gorizontal oʻqni almashtirib koʻring.</p>
+<div class="row"><button id="b1" class="on">Gorizontal oʻq = davr (hammasi necha marta aylanib chiqildi)</button><button id="b2">Gorizontal oʻq = n ning tuzatishlar soni</button></div>
+<div class="legend"><span><i class="sw" style="background:#878787"></i>1 tadan (partiya 1)</span><span><i class="sw" style="background:#257de0"></i>32 tadan (partiya 32)</span><span><i class="sw" style="background:#f47230"></i>1,241 tasining hammasi</span><span><i class="sw" style="border-top:2px dashed #57606a;height:0"></i>Formula bilan topilgan javob cost 14,680</span></div>
+<div class="chart" style="height:300px"><canvas id="cv" role="img" aria-label="Partiya hajmi boʻyicha cost egri chiziqlari"></canvas></div>
+<p class="msg" id="msg"></p>
+<table><thead><tr><th>Partiya hajmi</th><th>1 davrda n ni tuzatish soni</th><th>100 davrda jami tuzatishlar soni</th><th>Ikki gorizontal oʻq bir xilmi</th></tr></thead><tbody>
+<tr><td>1 tadan</td><td>1,241</td><td>124,100</td><td>Yoʻq</td></tr>
+<tr><td>32 tadan</td><td>39 (1,241 ÷ 32 = 38.8 → yuqoriga yaxlitlangan)</td><td>3,900</td><td>Yoʻq</td></tr>
+<tr><td>1,241 tasining hammasi</td><td>1</td><td>100</td><td>Ha</td></tr></tbody></table>
+<p class="note">Egri chiziqlar asl hisobot brauzerda ishlatgan takrorlash usuli (bir xil hisoblash qoidasi, aralashtirish tartibi 50) bilan qayta hisoblangan oʻquv rasmi, shuning uchun asl daftar chiqishidan biroz farq qiladi. Masalan: 32 tadan 1 davrdan keyingi cost daftarda 45,150, bu rasmda 46,935. Daftardagi haqiqiy qiymatlar asl hisobotning 03-boʻlim 3-2 jadvalida. Vertikal oʻq 10 barobar bosqichli.</p>
+<script src="../vendor/chart.umd.js"></script><script src="common.js"></script><script>
+const LR=14680.30,LAM=[8.2,1.45,.85,.002,.0012,2.0],E0=[92401,1300,700,300,185,143649],N=1241;
+function mb(seed){let a=seed>>>0;return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function gf(r){let s=null;return()=>{if(s!==null){const v=s;s=null;return v}let u=0,v=0;while(u===0)u=r();while(v===0)v=r();const m=Math.sqrt(-2*Math.log(u)),a=2*Math.PI*v;s=m*Math.sin(a);return m*Math.cos(a)}}
+function run(B){const g=gf(mb(50)),full=B>=N,per=Math.ceil(N/B),sig=full?0:320/Math.sqrt(B),e=LAM.map((l,i)=>Math.sqrt(2*E0[i]/l)),out=[];let u=0;
+ for(let ep=1;ep<=100;ep++){for(let k=0;k<per;k++){for(let i=0;i<6;i++)e[i]=e[i]*(1-.01*LAM[i])+.01*sig*g();u++}let m=LR;for(let i=0;i<6;i++)m+=.5*LAM[i]*e[i]*e[i];out.push([ep,m,u])}return out}
+const R=[[1,COL.gray],[32,COL.blue],[N,COL.orange]].map(([b,c])=>({b,c,p:run(b)}));
+let mode=1;const ch=new Chart(document.getElementById('cv'),{type:'scatter',data:{datasets:[]},options:{responsive:true,maintainAspectRatio:false,animation:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.dataset.label+' · '+(mode===1?'Davr ':'Tuzatishlar soni ')+Math.round(c.parsed.x).toLocaleString('ko-KR')+' · cost '+Math.round(c.parsed.y).toLocaleString('ko-KR')}}},
+ scales:{x:{...AX,type:'linear'},y:{...AX,type:'logarithmic',min:1.2e4,max:3e5,ticks:{...AX.ticks,callback:v=>[1e4,2e4,5e4,1e5,2e5].includes(v)?v.toLocaleString('ko-KR'):''},title:{display:true,text:'Cost (oʻqitish maʼlumoti)',color:COL.ink}}}}});
+function draw(){const x=mode===1?0:2;ch.data.datasets=R.map(r=>({label:r.b===N?'Hammasi':r.b+'tadan',data:r.p.map(q=>({x:q[x],y:q[1]})),showLine:true,borderColor:r.c,backgroundColor:r.c,pointRadius:0,borderWidth:r.b===1?1.2:2}))
+ .concat([{label:'javob',data:mode===1?[{x:1,y:LR},{x:100,y:LR}]:[{x:1,y:LR},{x:124100,y:LR}],showLine:true,borderColor:COL.ink,borderDash:[6,4],borderWidth:1.2,pointRadius:0}]);
+ ch.options.scales.x=mode===1?{...AX,type:'linear',min:0,max:100,title:{display:true,text:'Epoxa',color:COL.ink}}:{...AX,type:'logarithmic',min:1,max:124100,ticks:{...AX.ticks,callback:v=>[1,10,100,1000,10000,100000].includes(v)?v.toLocaleString('ko-KR'):''},title:{display:true,text:'n ning tuzatishlar soni (10 barobar bosqich)',color:COL.ink}};
+ ch.update();document.getElementById('b1').classList.toggle('on',mode===1);document.getElementById('b2').classList.toggle('on',mode===2);
+ document.getElementById('msg').textContent=mode===1?'Davr boʻyicha qaraganda 1 tadan eng tez tushadi, lekin oxirigacha tebranadi; hammasini ishlatsa silliq, lekin 100 davr davomida sekin tushadi.':'Tuzatishlar soni boʻyicha qaraganda, hammasini ishlatish 100 marta tuzatdi xolos. Bir xil 100 davrda 1 tadan esa 124,100 marta tuzatdi. Shuning uchun davr grafigida hammasini ishlatish kechroq koʻrinadi.';postHeight()}
+document.getElementById('b1').onclick=()=>{mode=1;draw()};document.getElementById('b2').onclick=()=>{mode=2;draw()};draw();addEventListener('resize',postHeight);
+</script></body></html>

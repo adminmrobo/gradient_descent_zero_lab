@@ -1,0 +1,79 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "fig18_lr_finder.html", "en": "fig18_lr_finder.en.html", "zh": "fig18_lr_finder.zh.html", "ja": "fig18_lr_finder.ja.html", "uz": "fig18_lr_finder.uz.html", "ru": "fig18_lr_finder.ru.html", "vi": "fig18_lr_finder.vi.html"}, "cur": "ja", "auto": true, "key": "gradient_descent_zero_lab_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher --><meta name="viewport" content="width=device-width,initial-scale=1"><title>図18. 学習率を機械が選ぶ過程</title><link rel="stylesheet" href="common.css">
+<style>.wrap{display:grid;grid-template-columns:300px 1fr;gap:12px}@media(max-width:700px){.wrap{grid-template-columns:1fr}}
+.fl rect{fill:#fff;stroke:#c2c2c2;rx:6}.fl .on rect{fill:#e8f1fc;stroke:#257de0;stroke-width:2}.fl text{font-size:12px;fill:#1f2328}.fl .ph{font-size:12px;font-weight:600;fill:#57606a}</style><link rel="alternate" hreflang="ko" href="fig18_lr_finder.html"><link rel="alternate" hreflang="en" href="fig18_lr_finder.en.html"><link rel="alternate" hreflang="zh-CN" href="fig18_lr_finder.zh.html"><link rel="alternate" hreflang="ja" href="fig18_lr_finder.ja.html"><link rel="alternate" hreflang="uz" href="fig18_lr_finder.uz.html"><link rel="alternate" hreflang="ru" href="fig18_lr_finder.ru.html"><link rel="alternate" hreflang="vi" href="fig18_lr_finder.vi.html"><link rel="alternate" hreflang="x-default" href="fig18_lr_finder.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans JP",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}h1,h2,h3{word-break:auto-phrase!important}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head><body>
+<h1>図18. 学習率を機械が自分で選ぶ過程 — 特許 10-2610185 の方式を魚12匹に</h1>
+<p class="sub">特許 10-2610185 の図3・図4の流れを描き直し、本編の魚12匹（重さ = 長さ<sup>n</sup>、4匹ずつのバッチ3つ）にそのまま当てはめました。「次へ」で一段ずつ進みます。</p>
+<div class="row"><button id="first">最初に戻る</button><button id="next">次へ ▶</button><button id="auto">自動再生</button><span id="pos" class="sub" style="margin:0"></span></div>
+<div class="wrap"><svg class="fl" viewBox="0 0 300 330" width="100%" role="img" aria-label="特許の2段階の流れ図">
+<text class="ph" x="8" y="16">① 基本学習率を探す（バッチごと）</text>
+<g id="b1"><rect x="8" y="24" width="284" height="34"/><text x="18" y="46">バッチ1つでnを1回直す</text></g>
+<g id="b2"><rect x="8" y="64" width="284" height="34"/><text x="18" y="86">比率 = 直した後のcost ÷ 直す前のcost</text></g>
+<g id="b3"><rect x="8" y="104" width="138" height="40"/><text x="16" y="122">比率がより小さくなった</text><text x="16" y="138">→ 学習率 × 2</text></g>
+<g id="b4"><rect x="154" y="104" width="138" height="40"/><text x="162" y="122">比率が大きくなった → 直前</text><text x="162" y="138">学習率が基本学習率</text></g>
+<text class="ph" x="8" y="176">② 学習率の調整（2エポックごと）</text>
+<g id="b5"><rect x="8" y="184" width="284" height="34"/><text x="18" y="206">同じ学習率で2エポック直す</text></g>
+<g id="b6"><rect x="8" y="224" width="284" height="34"/><text x="18" y="246">比率の平均を直前の2エポックと比べる</text></g>
+<g id="b7"><rect x="8" y="264" width="138" height="40"/><text x="16" y="282">平均が大きくなった</text><text x="16" y="298">→ 学習率 × 0.5</text></g>
+<g id="b8"><rect x="154" y="264" width="138" height="40"/><text x="162" y="282">平均が小さくなった</text><text x="162" y="298">→ そのまま</text></g>
+</svg>
+<div><div class="cards"><div class="card"><div class="k">今の学習率</div><div class="v" id="lr"></div></div><div class="card"><div class="k">n</div><div class="v" id="n"></div></div><div class="card"><div class="k">比率（小さいほどよく下がった）</div><div class="v" id="r"></div></div><div class="card"><div class="k">全12匹のcost</div><div class="v" id="c"></div></div></div>
+<p class="msg" id="msg"></p>
+<div class="chart" style="height:230px"><canvas id="cv" role="img" aria-label="段階ごとのnと学習率"></canvas></div></div></div>
+<p class="note">学習率の初期値 0.0001、増やすときは2倍、減らすときは0.5倍は、特許の実施例が挙げた方式（初期値は10⁻⁶、倍率は「例えば2倍・0.5倍」）をこのデータの大きさに合わせた例です。答は n ≈ 3.013（cost 0.119）です。</p>
+<script src="../vendor/chart.umd.js"></script><script src="common.js"></script><script>
+const L=[1.2,2.6,1.7,2.9,1.4,2.2,2.8,1.9,2.4,1.1,2.7,2.0],W=[1.8,17.0,5.1,25.0,2.6,10.9,22.5,6.6,13.4,1.3,20.3,8.2],B=[[0,1,2,3],[4,5,6,7],[8,9,10,11]],ALL=[...Array(12).keys()];
+const cost=(n,ix)=>ix.reduce((s,i)=>s+(L[i]**n-W[i])**2,0)/ix.length,grad=(n,ix)=>ix.reduce((s,i)=>s+2*(L[i]**n-W[i])*L[i]**n*Math.log(L[i]),0)/ix.length;
+const S=[];let n=2,lr=1e-4,prev=null,k=0;
+while(true){const b=B[k%3],c0=cost(n,b),n1=n-lr*grad(n,b),r=cost(n1,b)/c0;n=n1;
+ if(prev!==null&&r>prev){S.push({ph:1,box:'b4',lr,n,r,msg:`バッチ ${k+1}: 比率 ${r.toFixed(3)} が直前の ${prev.toFixed(3)} より大きくなりました。学習率 ${lr} が大きすぎて、n が答を超えて ${n.toFixed(3)} まで跳びました。直前の学習率 ${lr/2} を基本学習率とします。`});lr/=2;break}
+ S.push({ph:1,box:'b3',lr,n,r,msg:`バッチ ${k+1}: 学習率 ${lr} で直したら比率 ${r.toFixed(3)}${prev===null?'':' (직전 '+prev.toFixed(3)+'보다 작음)'}。もっと大きく直してもよいと判断し、学習率を2倍にします。`});prev=r;lr*=2;k++}
+let pavg=null;for(let p=0;p<10;p++){const rs=[];for(let e=0;e<2;e++)for(const b of B){const c0=cost(n,b);n=n-lr*grad(n,b);rs.push(cost(n,b)/c0)}
+ const avg=rs.reduce((a,b)=>a+b)/rs.length,up=pavg!==null&&avg>pavg;S.push({ph:2,box:up?'b7':'b8',lr,n,r:avg,ep:(p+1)*2,msg:`エポック ${p*2+1}〜${p*2+2}: 学習率 ${lr} で直した後の比率の平均 ${avg.toFixed(3)}${pavg===null?' (처음이라 비교 없음)':up?' — 직전 '+pavg.toFixed(3)+'보다 커져서 학습률을 절반으로 줄입니다.':' — 직전 '+pavg.toFixed(3)+'보다 작아서 그대로 둡니다.'}`});if(up)lr/=2;pavg=avg}
+let i=0,tm=null;const ch=new Chart(document.getElementById('cv'),{type:'line',data:{labels:S.map((s,j)=>s.ph===1?'バッチ'+(j+1):'エポック'+s.ep),datasets:[{label:'n',data:[],borderColor:COL.orange,backgroundColor:COL.orange,yAxisID:'y',pointRadius:3},{label:'学習率',data:[],borderColor:COL.blue,backgroundColor:COL.blue,yAxisID:'y2',pointRadius:3,stepped:true}]},
+options:{responsive:true,maintainAspectRatio:false,animation:false,plugins:{legend:{labels:{color:COL.ink,boxWidth:12}}},scales:{x:{...AX,ticks:{...AX.ticks,maxRotation:60,font:{size:10}}},y:{...AX,min:1.9,max:3.4,title:{display:true,text:'n',color:COL.ink}},y2:{...AX,position:'right',type:'logarithmic',min:5e-5,max:0.02,grid:{display:false},title:{display:true,text:'学習率',color:COL.ink},ticks:{...AX.ticks,callback:v=>[1e-4,1e-3,1e-2].includes(v)?v:''}}}}});
+function show(){const s=S[i];['b1','b2','b3','b4','b5','b6','b7','b8'].forEach(id=>document.getElementById(id).classList.toggle('on',s.ph===1?['b1','b2',s.box].includes(id):['b5','b6',s.box].includes(id)));
+ document.getElementById('lr').textContent=s.lr;document.getElementById('n').textContent=s.n.toFixed(3);document.getElementById('r').textContent=s.r.toFixed(3);document.getElementById('c').textContent=cost(s.n,ALL).toFixed(3);
+ document.getElementById('msg').textContent=s.msg;document.getElementById('pos').textContent=(i+1)+' / '+S.length;
+ ch.data.datasets[0].data=S.map((x,j)=>j<=i?x.n:null);ch.data.datasets[1].data=S.map((x,j)=>j<=i?x.lr:null);ch.update();postHeight()}
+document.getElementById('next').onclick=()=>{if(i<S.length-1){i++;show()}};document.getElementById('first').onclick=()=>{i=0;show()};
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.getElementById('auto').onclick=()=>{clearInterval(tm);if(RM){i=S.length-1;show();return}i=0;show();tm=setInterval(()=>{if(i>=S.length-1){clearInterval(tm);return}i++;show()},900)};show();
+</script></body></html>
