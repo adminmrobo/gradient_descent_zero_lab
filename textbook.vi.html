@@ -47,6 +47,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <meta name="citation_author" content="Ahn Sangsun">
 <meta name="dcterms.isPartOf" content="Gradient descent từ con số không">
 <!-- /lab-kg:head -->
+
 <link rel="alternate" hreflang="ko" href="textbook.html"><link rel="alternate" hreflang="en" href="textbook.en.html"><link rel="alternate" hreflang="zh-CN" href="textbook.zh.html"><link rel="alternate" hreflang="ja" href="textbook.ja.html"><link rel="alternate" hreflang="uz" href="textbook.uz.html"><link rel="alternate" hreflang="ru" href="textbook.ru.html"><link rel="alternate" hreflang="vi" href="textbook.vi.html"><link rel="alternate" hreflang="x-default" href="textbook.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
 <style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head><body>
 <header class="top"><div class="in"><b>Hạ gradient từ con số 0</b><nav>
@@ -174,7 +175,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <blockquote>
 <p>Cân nặng = 379.01 + 604.58 × Length1 − 174.62 × Length2 − 258.91 × Length3 + 119.98 × Height + 41.14 × Width</p>
 </blockquote>
-<p>Nói đơn giản: bắt đầu từ khối lượng gốc 379.01g, rồi nhân mỗi kích thước với một con số cố định, cộng trừ lại thì ra khối lượng dự đoán. Các con số nhân với từng kích thước (604.58 chẳng hạn) được gọi là <strong>hệ số</strong>. Mỗi kích thước là giá trị đã trừ trung bình và chia cho độ lệch (chuẩn hóa), nên đơn vị không phải cm.</p>
+<p>Nói bằng lời: bắt đầu từ trọng lượng cơ bản 379.01g, nhân mỗi kích thước với một con số đã định rồi cộng hoặc trừ, ta được trọng lượng dự đoán. Ở đây, con số nhân với mỗi kích thước (604.58, v.v.) được gọi là <strong>hệ số</strong>. Mỗi kích thước là giá trị đã trừ đi trung bình rồi chia cho độ phân tán (giá trị đã chuẩn hóa), nên đơn vị không phải cm.</p>
 <h3>3. Gom chênh lệch thành một số: MSE</h3>
 <p>Dùng một số duy nhất để biểu thị dự đoán sai bao nhiêu.</p>
 <ol>
@@ -353,7 +354,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </ul>
 <p>Tính tay một lần: hệ số của Length1 là 604.58, δ = 0.01 → 604.58 × 1.01 = 610.63</p>
 <h3>Giới hạn của cách này</h3>
-<p>Vì 5 hệ số luôn thay đổi cùng nhau, ta chỉ biết được "tăng hoặc giảm toàn bộ hệ số bao nhiêu % thì tốt hơn". Không biết được tổ hợp như "chỉ tăng Length1 và giảm Width thì tốt hơn". Con số −2% trên dữ liệu kiểm tra cũng chỉ có nghĩa là "giảm cả 5 hệ số đi 2% thì cost nhỏ nhất".</p>
+<p>Vì cả 5 giá trị luôn di chuyển cùng nhau nên bạn chỉ biết được là "nên tăng hay giảm toàn bộ hệ số lên bao nhiêu %". Những tổ hợp kiểu "chỉ tăng Length1 và giảm Width thì tốt" thì không thể biết. Mức −2% ở dữ liệu kiểm tra cũng có nghĩa là "giảm cả 5 giá trị đi 2% thì cost nhỏ nhất".</p>
 <div class="ai"><h3>Góc phán đoán của AI</h3>
 <p>Giả sử ta đưa kết quả này cho AI và nó trả lời như sau.</p>
 <blockquote>
@@ -1218,7 +1219,7 @@ for w in [2, 2.5, 2.9, 3, 3.1]:               # mô hình 2, thử số
 <p>Sẽ vượt xa đáp án (2.97). Độ dốc cho đúng hướng và tỉ lệ khoảng cách, nhưng con số quá lớn. — Sẽ giải quyết ở chương 14.</p>
 <h3>Câu hỏi kiểm tra</h3>
 <p>Ở phương pháp 1, nếu thay đổi 0.1 thay vì 0.01 thì số lần tính giảm. Nhưng sẽ phát sinh vấn đề gì?</p>
-<details class="ans"><summary>Xem đáp án</summary><p>Với bước 0,1, ta chỉ đo tại 2,9, 3,0 và 3,1, nên không tìm được chính xác đáy thực 2,97 mà chỉ biết gần 3,0. Số lần thử càng ít thì đáp số càng thô.</p></details>
+<details class="ans"><summary>Xem đáp án</summary><p>Với bước 0.1, bạn chỉ đo 2.9, 3.0, 3.1, nên không tìm chính xác được đáy thực tế 2.97 mà chỉ biết là nó nằm quanh 3.0. Giảm số lần đo thì đáp án sẽ thô đi tương ứng.</p></details>
 <hr />
 <span id="ch14" class="anc"></span><h2 id="s20">Chương 14. Số nhỏ nhân với độ dốc = tốc độ học <a class="alt" href="dialogue.html#ch14">Xem bản hội thoại →</a></h2><figure class="scene"><img src="images/scene_ch14.webp" alt="Ba đường cong hình chữ U. X1 đang nhìn đường cong có các điểm dừng dày đặc ở trên, Hạ chỉ vào đường cong có điểm chạm cờ đáy, còn ở trước đường cong có điểm dao động hai bên đáy, Chú Abacus gãi đầu." width="1200" height="800" loading="lazy"></figure>
 <h3>Câu hỏi của chương này</h3>

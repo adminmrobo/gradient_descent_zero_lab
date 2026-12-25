@@ -47,6 +47,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <meta name="citation_author" content="Ahn Sangsun">
 <meta name="dcterms.isPartOf" content="从零开始的梯度下降">
 <!-- /lab-kg:head -->
+
 <link rel="alternate" hreflang="ko" href="textbook.html"><link rel="alternate" hreflang="en" href="textbook.en.html"><link rel="alternate" hreflang="zh-CN" href="textbook.zh.html"><link rel="alternate" hreflang="ja" href="textbook.ja.html"><link rel="alternate" hreflang="uz" href="textbook.uz.html"><link rel="alternate" hreflang="ru" href="textbook.ru.html"><link rel="alternate" hreflang="vi" href="textbook.vi.html"><link rel="alternate" hreflang="x-default" href="textbook.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans SC",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}</style>
 <style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head><body>
 <header class="top"><div class="in"><b>从零开始的梯度下降</b><nav>
@@ -174,7 +175,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <blockquote>
 <p>重量 = 379.01 + 604.58 × Length1 − 174.62 × Length2 − 258.91 × Length3 + 119.98 × Height + 41.14 × Width</p>
 </blockquote>
-<p>用通俗的话说：从基础重量379.01g出发，把每个尺寸乘以预先设定的数字再相加减，就得到预测重量。这里乘在各尺寸上的数字（如604.58等）称为<strong>系数</strong>。每个尺寸都是减去平均值后再除以离散程度的值（标准化值），所以单位不是cm。</p>
+<p>用话来说：从基础重量379.01g出发，把每个尺寸乘以各自确定的数字后再加减，就得到预测重量。这里乘在每个尺寸上的数字（604.58等）称为<strong>系数</strong>。每个尺寸都是减去平均值、再除以离散程度后的值（标准化后的值），所以单位不是cm。</p>
 <h3>3. 用一个数字表示差距：MSE</h3>
 <p>用一个数字表示预测偏差有多大。</p>
 <ol>
@@ -353,7 +354,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </ul>
 <p>手算一次：长度1 系数 604.58，δ = 0.01 → 604.58 × 1.01 = 610.63</p>
 <h3>这种方式的局限</h3>
-<p>5个系数总是一起变动，因此只能知道“把所有系数整体放大或缩小百分之几更好”，无法知道“只增大Length1、减小Width”这样的组合。测试数据中的−2%也只意味着“把5个系数都减小2%时cost最小”。</p>
+<p>因为这5个始终一起变化，所以只能知道“系数整体放大或缩小百分之几比较好”。像“只增大Length1、减小Width更好”这样的组合是无法得知的。测试数据中的−2%也只表示“把5个全部各缩小2%时cost最小”。</p>
 <div class="ai"><h3>AI 判断角</h3>
 <p>假设把这个结果给 AI 看，它这样回答：</p>
 <blockquote>
@@ -1218,7 +1219,7 @@ for w in [2, 2.5, 2.9, 3, 3.1]:               # 模型 2，代入尝试
 <p>会远远偏离答案(2.97)。斜率正确地给出了方向和距离的比例，但数值太大了。——第14章解决这个问题。</p>
 <h3>确认问题</h3>
 <p>在方法1中若每次改变 0.1 而不是 0.01，计算次数会减少。但会出现什么问题呢？</p>
-<details class="ans"><summary>查看答案</summary><p>若间隔为0.1，只会测试2.9、3.0、3.1，无法精确找到真实的最低点2.97，只能知道接近3.0附近。减少测试次数，答案也会相应变得粗略。</p></details>
+<details class="ans"><summary>查看答案</summary><p>如果以0.1为间隔，就只会测量2.9、3.0、3.1，无法准确找到真实的谷底2.97，只能知道它在3.0附近。次数减少多少，答案就粗糙多少。</p></details>
 <hr />
 <span id="ch14" class="anc"></span><h2 id="s20">第14章。与斜率相乘的小数 = 学习率 <a class="alt" href="dialogue.html#ch14">查看对话 →</a></h2><figure class="scene"><img src="images/scene_ch14.webp" alt="三条 U 形曲线。一条上点密密麻麻地停在上方，名为 X1；一条上点落在最低旗帜上，小夏指着它；一条上点在最低点两侧来回跳，主判宝站在前面挠头。" width="1200" height="800" loading="lazy"></figure>
 <h3>本章的问题</h3>

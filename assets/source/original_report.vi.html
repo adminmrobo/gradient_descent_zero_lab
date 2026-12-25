@@ -349,6 +349,7 @@ footer .meta{font-family:var(--mono);font-size:.7rem;color:var(--ink-faint);text
   .rv{opacity:1;transform:none}
 }
 </style>
+
 <link rel="alternate" hreflang="ko" href="original_report.html"><link rel="alternate" hreflang="en" href="original_report.en.html"><link rel="alternate" hreflang="zh-CN" href="original_report.zh.html"><link rel="alternate" hreflang="ja" href="original_report.ja.html"><link rel="alternate" hreflang="uz" href="original_report.uz.html"><link rel="alternate" hreflang="ru" href="original_report.ru.html"><link rel="alternate" hreflang="vi" href="original_report.vi.html"><link rel="alternate" hreflang="x-default" href="original_report.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
 <style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
 <body>
@@ -447,7 +448,7 @@ footer .meta{font-family:var(--mono);font-size:.7rem;color:var(--ink-faint);text
         <tr><td><b>Đọc</b></td><td>Đọc dữ liệu tăng cường phòng thí nghiệm ahnboat.xyz qua địa chỉ raw của kho bài giảng</td><td class="num">1,590 dòng</td></tr>
         <tr><td><b>Làm sạch</b></td><td>Loại bỏ hàng có cân nặng 0 và hàng trùng hoàn toàn</td><td class="num">1,554 con</td></tr>
         <tr><td><b>Định nghĩa biến</b></td><td>y = weight_g, X = chiều dài 3 loại·chiều cao·chiều rộng (không dùng species, source)</td><td class="num">X 1,554 × 5</td></tr>
-        <tr><td><b>Chia</b></td><td>GroupShuffleSplit theo seed_id, test_size=0.2, random_state=50</td><td class="num">Huấn luyện 1,241 / Đánh giá 313</td></tr>
+        <tr><td><b>Chia</b></td><td>seed_id 단위 GroupShuffleSplit, test_size=0.2, random_state=50</td><td class="num">Huấn luyện 1,241 / Đánh giá 313</td></tr>
       </tbody>
     </table></div>
     <div style="margin-top:12px">
