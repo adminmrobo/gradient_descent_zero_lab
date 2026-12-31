@@ -251,6 +251,8 @@ n = 3.1의 기울기는 +89.6입니다. n을 늘려야 할까요, 줄여야 할�
 
 그래서 "기울기가 0인 w"를 찾으면 그것이 cost가 가장 낮은 w입니다.
 
+<!-- mvt:box --><div class="mvt-box" style="border:1px solid #c9d8e3;border-left:4px solid #2f6f8f;background:#fff;border-radius:8px;padding:10px 14px;margin:14px 0;font-size:15px"><b>궁금한 분만</b> — 바닥 왼쪽과 오른쪽에서 cost가 같은 두 w를 고르면, 그 사이에 기울기가 0인 w가 적어도 하나 있습니다. 매끄러운 곡선이면 늘 그렇습니다. <a href="https://adminmrobo.github.io/adminmrobo-lhopital_lab/mean_value_theorem.html">평균값 정리 자세히 보기 →</a></div><!-- /mvt:box -->
+
 ### 기울기를 식으로 쓰면
 
 기울기를 표처럼 하나씩 재지 않고, w에 대한 식으로 한 번에 구하는 계산을 **미분**이라고 합니다. 이 데이터에서는 기울기가 이렇게 나옵니다.
