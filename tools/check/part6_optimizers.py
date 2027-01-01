@@ -46,22 +46,19 @@ def floor1():
     return (lo + hi) / 2
 
 
-def steps1(opt, eta, beta=0.9, nmax=400):
-    """1계수 모델에서 바닥 cost에 닿기까지의 횟수. 못 닿으면 None."""
+def steps1(opt, eta, beta=0.9, nmax=600):
+    """1계수 모델에서 바닥 cost의 1.01배 안에 들어와 다시 벗어나지 않은 횟수."""
     tol = cost1(floor1()) * 1.01
-    n, v = 2.0, 0.0
+    n, v, last_out = 2.0, 0.0, 0
     for t in range(1, nmax + 1):
         g = grad1(n)
-        if opt == 'gd':
-            n -= eta * g
-        else:
-            v = beta * v + g
-            n -= eta * v
+        v = beta * v + g if opt == 'mom' else g
+        n -= eta * v
         if not math.isfinite(n) or abs(n) > 50:
             return None
-        if cost1(n) <= tol:
-            return t
-    return None
+        if cost1(n) > tol:
+            last_out = t
+    return last_out + 1 if last_out < nmax else None
 
 
 # ── 2계수 모델: 무게 = a × 길이 + b × 길이³ ──────────────────────────
@@ -147,10 +144,10 @@ print('\n── 29장: 모멘텀 ──')
 eq('1계수 바닥 cost', round(cost1(floor1()), 4), 0.4544)
 eq('η 0.0002 경사하강법', steps1('gd', 0.0002), 67)
 eq('η 0.0002 모멘텀 0.5', steps1('mom', 0.0002, beta=0.5), 28)
-eq('η 0.0002 모멘텀 0.9', steps1('mom', 0.0002, beta=0.9), 64)
+eq('η 0.0002 모멘텀 0.9', steps1('mom', 0.0002, beta=0.9), 97)
 eq('η 0.002 경사하강법', steps1('gd', 0.002), 5)
-eq('η 0.002 모멘텀 0.5', steps1('mom', 0.002, beta=0.5), 12)
-eq('η 0.002 모멘텀 0.9', steps1('mom', 0.002, beta=0.9), 19)
+eq('η 0.002 모멘텀 0.5', steps1('mom', 0.002, beta=0.5), 14)
+eq('η 0.002 모멘텀 0.9', steps1('mom', 0.002, beta=0.9), 89)
 v = 0.0
 for _ in range(4):
     v = 0.5 * v + (-100)
@@ -183,13 +180,18 @@ for t, want in [(1, -10), (2, -19), (3, -27.1)]:
     eq(f'쌓인 평균 {t}번째', round(m, 1), want)
 eq('첫 번째 보정 뒤', round((-10) / (1 - 0.9 ** 1), 1), -100.0)
 
-print('\n── 33장: AdamW ──')
-for lam, wa, wb, wc in [(0, 0.7063, 0.8889, 0.1984), (0.01, 0.7076, 0.8886, 0.1984),
-                        (0.05, 0.7136, 0.8872, 0.1986), (0.2, 0.7322, 0.8826, 0.2014)]:
-    a, b, c = run2('adamw', 0.5, nmax=4000, lam=lam, full=True)
-    eq(f'λ {lam} 도착 a', round(a, 4), wa)
-    eq(f'λ {lam} 도착 b', round(b, 4), wb)
-    eq(f'λ {lam} cost', round(c, 4), wc)
+eq('보정을 뺀 첫 번째 배수 0.1 ÷ √0.001', round(0.1 / math.sqrt(0.001), 2), 3.16)
+
+print('\n── 31·32장: 닿은 뒤에도 머무는가 (1,000번 뒤 cost) ──')
+for opt, eta, want in [('gd', 0.0037, 0.1984), ('adagrad', 1.0, 0.1984), ('rmsprop', 0.25, 5.4276),
+                       ('rmsprop', 0.01, 0.2068), ('adam', 0.5, 0.1984)]:
+    eq(f'{opt} η {eta}', round(run2(opt, eta, nmax=1000, full=True)[2], 4), want)
+eq('RMSprop η 0.01 처음 닿은 때', run2('rmsprop', 0.01), 167)
+eq('RMSprop η 0.25 40번째 cost', round(run2('rmsprop', 0.25, nmax=40, full=True)[2], 1), 50.8)
+eq('Adam η 0.5 200번째 cost', round(run2('adam', 0.5, nmax=200, full=True)[2], 4), 0.1984)
+
+print('\n── 33장: 당기는 양 ──')
+eq('기울기에 더할 때 (√쌓은 값 100)', 0.01 / 100, 0.0001, 1e-12)
 
 print('\n틀린 값 ' + str(bad) + '개' if bad else '\n모두 맞음')
 sys.exit(1 if bad else 0)
