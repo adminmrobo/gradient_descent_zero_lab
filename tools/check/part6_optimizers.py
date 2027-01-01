@@ -190,6 +190,65 @@ eq('RMSprop η 0.01 처음 닿은 때', run2('rmsprop', 0.01), 167)
 eq('RMSprop η 0.25 40번째 cost', round(run2('rmsprop', 0.25, nmax=40, full=True)[2], 1), 50.8)
 eq('Adam η 0.5 200번째 cost', round(run2('adam', 0.5, nmax=200, full=True)[2], 4), 0.1984)
 
+print('\n── 28장: 값의 크기 맞추기 ──')
+
+
+def scaled(s1, s2, eta=None, nmax=5000):
+    """길이를 s1, 길이³을 s2로 나눈 뒤의 출발 기울기, eta가 있으면 경사하강법이 닿은 횟수."""
+    Z = [(x1 / s1, x2 / s2) for x1, x2 in X]
+    a = b = 0.0
+    for t in range(nmax):
+        r = [a * p + b * q - y for (p, q), y in zip(Z, Y)]
+        ga = 2 * sum(e * p for e, (p, q) in zip(r, Z)) / 3
+        gb = 2 * sum(e * q for e, (p, q) in zip(r, Z)) / 3
+        if eta is None:
+            return round(ga, 1), round(gb, 1)
+        a -= eta * ga
+        b -= eta * gb
+        if cost2(a / s1, b / s2) <= TOL2:
+            return t + 1
+
+
+eq('길이³만 나눈 기울기 a·b', str(scaled(1, 27)), '(-64.7, -19.1)')
+eq('둘 다 나눈 기울기 a·b', str(scaled(3, 27)), '(-21.6, -19.1)')
+eq('둘 다 나눈 경사하강법 η 1.1', scaled(3, 27, 1.1), 62)
+
+
+def trace(opt, eta, n):
+    """cost 기록 전체."""
+    w, s, m, out = [0.0, 0.0], [0.0, 0.0], [0.0, 0.0], []
+    for t in range(1, n + 1):
+        g = grad2(*w)
+        for i in (0, 1):
+            if opt == 'mom':
+                m[i] = 0.9 * m[i] + g[i]
+                w[i] -= eta * m[i]
+            elif opt == 'adagrad':
+                s[i] += g[i] ** 2
+                w[i] -= eta * g[i] / (math.sqrt(s[i]) + EPS)
+            else:
+                m[i] = 0.9 * m[i] + 0.1 * g[i]
+                s[i] = 0.999 * s[i] + 0.001 * g[i] ** 2
+                w[i] -= eta * (m[i] / (1 - 0.9 ** t)) / (math.sqrt(s[i] / (1 - 0.999 ** t)) + EPS)
+        out.append(cost2(*w))
+    return out
+
+
+def stay(c):
+    return max([i + 1 for i, v in enumerate(c) if v > TOL2], default=0) + 1
+
+
+print('\n── 29·30·32장: 머문 횟수와 학습률 바꾸기 ──')
+eq('2계수 모멘텀 0.9 η 0.0037', stay(trace('mom', 0.0037, 5000)), 119)
+for e, want in [(1, 63), (3, 58), (10, 67)]:
+    eq(f'AdaGrad η {e}', stay(trace('adagrad', e, 5000)), want)
+eq('AdaGrad η 0.05, 5000번 뒤', round(trace('adagrad', 0.05, 5000)[-1], 4), 0.2014)
+eq('Adam η 0.1', stay(trace('adam', 0.1, 5000)), 148)
+c = trace('adam', 0.5, 5000)
+eq('Adam η 0.5 가장 크게 튄 번', c.index(max(c[200:])) + 1, 2902)
+eq('Adam η 0.5 그때 cost', round(max(c[200:]), 2), 7.67)
+eq('Adam η 0.001, 1000번 뒤', round(trace('adam', 0.001, 1000)[-1], 1), 9.8)
+
 print('\n── 33장: 당기는 양 ──')
 eq('기울기에 더할 때 (√쌓은 값 100)', 0.01 / 100, 0.0001, 1e-12)
 

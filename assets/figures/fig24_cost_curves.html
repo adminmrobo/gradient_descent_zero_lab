@@ -1,0 +1,22 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>그림 24. 닿은 뒤에도 바닥에 머무나</title><link rel="stylesheet" href="common.css">
+<style>.chart{height:330px}canvas{display:block;width:100%}#k button{border-left-width:5px}</style></head><body>
+<h1>그림 24. 닿은 뒤에도 바닥에 머무나</h1>
+<p class="sub">가로는 계산 횟수, 세로는 cost입니다. 세로 눈금은 한 줄 올라갈 때마다 10배입니다. 점선이 바닥(0.1984)입니다.</p>
+<div class="row" id="k"></div>
+<div class="row"><button data-s="0" class="on">표의 학습률</button><button data-s="1">RMSprop 0.01 · Adam 0.1로 낮추기</button></div>
+<div class="row"><button data-n="200">200번까지</button><button data-n="1000" class="on">1,000번까지</button><button data-n="3500">3,500번까지</button></div>
+<p class="msg" id="msg" aria-live="polite"></p>
+<div class="chart"><canvas id="c" role="img" aria-label="다섯 방법의 계산 횟수에 따른 cost"></canvas></div>
+<p class="note">방법 이름을 누르면 선을 끄고 켤 수 있습니다.</p>
+<script src="../vendor/chart.umd.js"></script><script src="common.js"></script><script src="opt6.js"></script><script>
+const $=i=>document.getElementById(i),LOW={rms:.01,adam:.1},R=[{},{}];M6.forEach(m=>{R[0][m[0]]=run6(m[0],m[2],3500);R[1][m[0]]=LOW[m[0]]?run6(m[0],LOW[m[0]],3500):R[0][m[0]]});
+const on=new Set(['ada','rms','adam']);let S=0,N=1000;
+M6.forEach(m=>{const b=document.createElement('button');b.style.borderLeftColor=m[3];b.dataset.k=m[0];b.onclick=()=>{on.has(m[0])?on.delete(m[0]):on.add(m[0]);up()};$('k').append(b)});
+const ch=new Chart($('c'),{type:'scatter',data:{datasets:[]},options:{responsive:true,maintainAspectRatio:false,animation:false,plugins:{legend:{display:false},tooltip:{enabled:false}},scales:{x:{...AX,min:0,max:1000,title:{display:true,text:'계산 횟수',color:COL.ink}},y:{...AX,type:'logarithmic',min:.1,max:1000,title:{display:true,text:'cost',color:COL.ink},ticks:{color:COL.ink,callback:v=>[.1,1,10,100,1000].includes(v)?v:''}}}}});
+function up(){ch.data.datasets=M6.filter(m=>on.has(m[0])).map(m=>({data:R[S][m[0]].slice(0,N+1).map((p,i)=>({x:i,y:p.c})),showLine:true,borderColor:m[3],borderWidth:2,pointRadius:0}));
+  ch.data.datasets.push({data:[{x:0,y:BOT.c},{x:N,y:BOT.c}],showLine:true,borderColor:'#1f2328',borderDash:[5,4],borderWidth:1.5,pointRadius:0});ch.options.scales.x.max=N;ch.update();
+  document.querySelectorAll('#k button').forEach(b=>{const m=M6.find(z=>z[0]===b.dataset.k);b.textContent=m[1].replace(' 0.9','')+' ('+(S&&LOW[m[0]]||m[2])+')';b.classList.toggle('on',on.has(m[0]));b.setAttribute('aria-pressed',on.has(m[0]))});
+  document.querySelectorAll('[data-s]').forEach(b=>b.classList.toggle('on',+b.dataset.s===S));document.querySelectorAll('[data-n]').forEach(b=>b.classList.toggle('on',+b.dataset.n===N));
+  $('msg').textContent=S?'학습률을 낮추면 Adam은 148번째에 닿아 그대로 머뭅니다. RMSprop은 바닥 바로 위 0.2068에서 맴돕니다.':N>2000?'Adam(0.5)은 바닥에 자리 잡은 듯하다가 2,902번째에 cost가 7.67까지 오릅니다.':'RMSprop(0.25)은 32번째에 바닥을 스친 뒤 5.43에서 맴돕니다. AdaGrad는 63번째에 닿아 그대로 머뭅니다.'}
+document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{S=+b.dataset.s;up()});document.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{N=+b.dataset.n;up()});up();
+</script></body></html>

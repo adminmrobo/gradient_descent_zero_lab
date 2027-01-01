@@ -1,0 +1,32 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>그림 23. 다섯 방법이 바닥까지 가는 길</title><link rel="stylesheet" href="common.css">
+<style>.chart{height:330px}canvas{display:block;width:100%}#k button{border-left-width:5px}</style></head><body>
+<h1>그림 23. 다섯 방법이 바닥까지 가는 길</h1>
+<p class="sub">무게 = a × 길이 + b × 길이³. 위에서 내려다본 그림입니다. 진한 곳일수록 cost가 작고, 별이 바닥입니다. 모두 (0, 0)에서 출발합니다.</p>
+<div class="row" id="k"></div>
+<div class="row"><label for="n">계산 횟수</label><input type="range" id="n" min="0" max="600" value="32"><b id="no"></b><button id="play">▶ 처음부터</button></div>
+<div class="cards"><div class="card"><div class="k">a</div><div class="v" id="ca"></div></div><div class="card"><div class="k">b</div><div class="v" id="cb"></div></div><div class="card"><div class="k">cost (바닥 0.1984)</div><div class="v" id="cc"></div></div></div>
+<p class="msg" id="msg" aria-live="polite"></p>
+<div class="chart"><canvas id="c" role="img" aria-label="a와 b가 바닥으로 가는 길"></canvas></div>
+<p class="note">학습률: 경사하강법·모멘텀 0.0037, AdaGrad 1.0, RMSprop 0.25, Adam 0.5. 학습률은 방법마다 사람이 골랐으므로 빠르기 순위로 읽지 않습니다.</p>
+<script src="common.js"></script><script src="opt6.js"></script><script>
+const $=i=>document.getElementById(i),R={};M6.forEach(m=>R[m[0]]=run6(m[0],m[2],600));
+let cur='rms',tm=null;const c=$('c'),x=c.getContext('2d'),A=[-.3,2.9],B=[-.15,1.75];let bg=null;
+M6.forEach(m=>{const b=document.createElement('button');b.textContent=m[1];b.dataset.k=m[0];b.style.borderLeftColor=m[3];b.onclick=()=>{clearInterval(tm);cur=m[0];up()};$('k').append(b)});
+function size(){const w=c.parentElement.clientWidth,h=330,d=devicePixelRatio||1;c.width=w*d;c.height=h*d;c.style.height=h+'px';x.setTransform(d,0,0,d,0,0);
+  bg=document.createElement('canvas');bg.width=160;bg.height=100;const q=bg.getContext('2d'),I=q.createImageData(160,100);
+  for(let j=0;j<100;j++)for(let i=0;i<160;i++){const v=Math.log10(cost6(A[0]+(A[1]-A[0])*i/159,B[1]-(B[1]-B[0])*j/99)/BOT.c),t=Math.min(1,Math.floor(v*3)/9),p=(j*160+i)*4;
+    I.data[p]=190+58*t;I.data[p+1]=214+36*t;I.data[p+2]=238+14*t;I.data[p+3]=255}q.putImageData(I,0,0)}
+function up(){const n=+$('n').value,P=R[cur],p=P[n],m=M6.find(z=>z[0]===cur),w=c.parentElement.clientWidth,h=330,L=36,b0=h-30;
+  const X=a=>L+(a-A[0])/(A[1]-A[0])*(w-L-8),Y=b=>8+(B[1]-b)/(B[1]-B[0])*(b0-8);
+  x.clearRect(0,0,w,h);x.imageSmoothingEnabled=true;x.drawImage(bg,L,8,w-L-8,b0-8);x.font='12px sans-serif';x.fillStyle='#57606a';x.textAlign='center';
+  [0,1,2].forEach(v=>x.fillText(v,X(v),b0+14));x.fillText('a',w-16,b0+14);x.textAlign='right';[0,.5,1,1.5].forEach(v=>x.fillText(v,L-5,Y(v)+4));x.fillText('b',L-5,18);
+  x.save();x.beginPath();x.rect(L,8,w-L-8,b0-8);x.clip();x.beginPath();P.slice(0,n+1).forEach((q,i)=>i?x.lineTo(X(q.a),Y(q.b)):x.moveTo(X(q.a),Y(q.b)));x.strokeStyle=m[3];x.lineWidth=2;x.stroke();
+  x.fillStyle='#e0a100';x.font='24px sans-serif';x.textAlign='center';x.fillText('★',X(BOT.a),Y(BOT.b)+8);x.beginPath();x.arc(X(p.a),Y(p.b),6,0,7);x.fillStyle=m[3];x.fill();x.strokeStyle='#fff';x.lineWidth=2;x.stroke();x.restore();
+  $('no').textContent=n;$('ca').textContent=fmt(p.a,3);$('cb').textContent=fmt(p.b,3);$('cc').textContent=fmt(p.c,p.c<10?4:1);
+  document.querySelectorAll('#k button').forEach(b=>{b.classList.toggle('on',b.dataset.k===cur);b.setAttribute('aria-pressed',b.dataset.k===cur)});
+  const T=BOT.c*1.01,f=P.findIndex(q=>q.c<=T),inn=p.c<=T;
+  $('msg').textContent=n===0?'출발점입니다.':inn?(n===f?n+'번째에 처음으로 바닥에 닿았습니다. 더 돌려도 머무는지 보세요.':'지금은 바닥에 있습니다. 처음 닿은 때는 '+f+'번째입니다.'):f>0&&n>f?f+'번째에 닿았지만, 지금은 바닥에서 벗어나 있습니다.':'아직 바닥에 닿지 않았습니다.'}
+$('n').oninput=()=>{clearInterval(tm);up()};
+$('play').onclick=()=>{clearInterval(tm);if(matchMedia('(prefers-reduced-motion: reduce)').matches){$('n').value=600;up();return}$('n').value=0;up();tm=setInterval(()=>{const n=+$('n').value;if(n>=600){clearInterval(tm);return}$('n').value=n+(n<120?1:5);up()},45)};
+addEventListener('resize',()=>{size();up()});size();up();
+</script></body></html>

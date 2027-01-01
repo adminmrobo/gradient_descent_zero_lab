@@ -2274,7 +2274,7 @@
    "id": "lab:limitation/adagrad-stalls",
    "type": "Limitation",
    "label": {
-    "ko": "AdaGrad는 쌓기만 해서 멈춘다",
+    "ko": "AdaGrad는 처음 학습률이 작으면 도중에 거의 멈춘다",
     "en": "AdaGrad's step keeps shrinking"
    },
    "anchor": "#ch30",
