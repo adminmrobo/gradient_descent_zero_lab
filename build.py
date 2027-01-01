@@ -187,7 +187,7 @@ def hero(kind):
            else '시아·모아·하루가 묻고, 주판봇·초파리·박사가 답합니다. 기본서와 같은 장 번호, 같은 숫자, 같은 그림입니다.')
     return f'<figure class="cover"><img src="images/cover.webp" alt="{COVER_ALT}" width="1600" height="900"></figure><section class="hero"><div class="eyebrow">제로부터 시작하는 경사하강법 · {name}</div><h1>{name}</h1><p>{sub}</p></section>' + THREE + (CAST if kind == 'dialogue' else '')
 
-PARTS = ['00_start.md', '01_part1_calibration.md', '02_part2_no_formula.md', '03_part3_learning_rate.md', '04_part4_batch_epoch.md', '05_part5_applied.md']
+PARTS = ['00_start.md', '01_part1_calibration.md', '02_part2_no_formula.md', '03_part3_learning_rate.md', '04_part4_batch_epoch.md', '05_part5_applied.md', '06_part6_next_steps.md']
 for kind, title in [('textbook', '친절한 기본서 — 제로부터 시작하는 경사하강법'), ('dialogue', '연구소 식구들의 대화 — 제로부터 시작하는 경사하강법')]:
     out = page(kind, PARTS, title, '물고기 무게 예측 과제로 calibration부터 경사하강법·학습률·배치·에포크까지 처음부터 배웁니다.', hero(kind))
     (ROOT / f'{kind}.html').write_text(out, encoding='utf-8')
