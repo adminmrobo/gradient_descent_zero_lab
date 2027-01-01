@@ -13,4 +13,3 @@ function run6(kind,lr,n){let w=[0,0],S=[0,0],M=[0,0];const P=[{a:0,b:0,c:cost6(0
       return v-lr*(M[i]/(1-.9**t))/(Math.sqrt(S[i]/(1-.999**t))+EPS)});
     P.push({a:w[0],b:w[1],c:cost6(w[0],w[1])})}
   return P}
-const M6=[['gd','경사하강법',0.0037,'#878787'],['mom','모멘텀 0.9',0.0037,'#257de0'],['ada','AdaGrad',1,'#00a888'],['rms','RMSprop',0.25,'#dc3c3d'],['adam','Adam',0.5,'#8250c4']];

@@ -9,6 +9,7 @@
 <div class="chart"><canvas id="c" role="img" aria-label="다섯 방법의 계산 횟수에 따른 cost"></canvas></div>
 <p class="note">방법 이름을 누르면 선을 끄고 켤 수 있습니다.</p>
 <script src="../vendor/chart.umd.js"></script><script src="common.js"></script><script src="opt6.js"></script><script>
+const M6=[['gd','경사하강법',0.0037,'#878787'],['mom','모멘텀 0.9',0.0037,'#257de0'],['ada','AdaGrad',1,'#00a888'],['rms','RMSprop',0.25,'#dc3c3d'],['adam','Adam',0.5,'#8250c4']];
 const $=i=>document.getElementById(i),LOW={rms:.01,adam:.1},R=[{},{}];M6.forEach(m=>{R[0][m[0]]=run6(m[0],m[2],3500);R[1][m[0]]=LOW[m[0]]?run6(m[0],LOW[m[0]],3500):R[0][m[0]]});
 const on=new Set(['ada','rms','adam']);let S=0,N=1000;
 M6.forEach(m=>{const b=document.createElement('button');b.style.borderLeftColor=m[3];b.dataset.k=m[0];b.onclick=()=>{on.has(m[0])?on.delete(m[0]):on.add(m[0]);up()};$('k').append(b)});

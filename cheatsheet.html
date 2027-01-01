@@ -102,8 +102,18 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <div class="eq"><span class="t">b 방향 기울기</span>∂J/∂b = (1/m) Σ (예측 − 실제) &nbsp;→&nbsp; 점마다 "틀린 양"을 평균</div>
 <p>m은 점의 개수, Σ(시그마)는 모두 더하기입니다. 예측이 실제보다 크면 틀린 양이 양수라 w와 b를 줄이는 쪽으로 옮깁니다.</p></div>
 
-<div class="bx wide ai"><h2>⑦ 결과를 받으면 확인할 것</h2>
-<ol class="ck"><li><b>바닥에 도착했나?</b> 더 돌려도 cost가 줄지 않는지 봅니다.</li><li><b>기울기가 0 근처인가?</b> 바닥에서는 모든 방향 기울기가 0입니다(<a href="textbook.html#ch11">11장</a>).</li><li><b>무엇과 비교하나?</b> 데이터를 만든 값이 아니라, 그 데이터로 잰 cost의 바닥과 비교합니다.</li><li><b>테스트 데이터에서도 괜찮은가?</b> 훈련 데이터의 바닥이 테스트 데이터의 바닥과 같지는 않습니다(<a href="textbook.html#ch1">1장</a>).</li></ol>
+<div class="bx wide"><h2>⑦ 경사하강법을 손본 방법들</h2>
+<p>모두 "기울기의 반대쪽으로 옮긴다"는 점은 같습니다. 방향이나 바꾸는 양을 손봤습니다. 어느 방법이든 전체 학습률 하나는 사람이 정합니다.</p>
+<div style="overflow-x:auto"><table><tr><th>방법</th><th>무엇을 손봤나</th><th>다른 자료의 기호</th><th>조심할 점</th><th>장</th></tr>
+<tr><td>모멘텀</td><td>앞 번의 방향을 일부 남겨 보탠다</td><td>β, momentum</td><td>금방 닿을 문제에서는 지나친다</td><td><a href="textbook.html#ch29">29장</a></td></tr>
+<tr><td>AdaGrad</td><td>기울기 제곱을 쌓아 그 제곱근으로 나눈다</td><td>G, ε</td><td>학습률이 작으면 도착 전에 거의 멈춘다</td><td><a href="textbook.html#ch30">30장</a></td></tr>
+<tr><td>RMSprop</td><td>쌓을 때 옛날 것을 덜어 낸다</td><td>ρ, alpha</td><td>학습률을 줄여 주지 않으면 바닥 근처에서 맴돈다</td><td><a href="textbook.html#ch31">31장</a></td></tr>
+<tr><td>Adam</td><td>모멘텀과 RMSprop을 함께 쓴다</td><td>β₁, β₂, m̂, v̂</td><td>학습률이 크면 닿은 뒤에도 튈 수 있다</td><td><a href="textbook.html#ch32">32장</a></td></tr>
+<tr><td>AdamW</td><td>계수를 0 쪽으로 당기는 일을 따로 뗀다</td><td>λ, weight_decay</td><td>이득은 처음 보는 자료에서 확인한다</td><td><a href="textbook.html#ch33">33장</a></td></tr></table></div>
+<p>직접 비교해 보기: <a href="practice/index.html#methods">실전 연습장 ⑦ 방법 비교실</a></p></div>
+
+<div class="bx wide ai"><h2>⑧ 결과를 받으면 확인할 것</h2>
+<ol class="ck"><li><b>바닥에 도착했나?</b> 더 돌려도 cost가 줄지 않는지 봅니다.</li><li><b>바닥에 머무나?</b> 처음 닿은 순간이 아니라 더 돌린 뒤의 cost를 봅니다(<a href="textbook.html#ch31">31장</a>).</li><li><b>기울기가 0 근처인가?</b> 바닥에서는 모든 방향 기울기가 0입니다(<a href="textbook.html#ch11">11장</a>).</li><li><b>무엇과 비교하나?</b> 데이터를 만든 값이 아니라, 그 데이터로 잰 cost의 바닥과 비교합니다.</li><li><b>테스트 데이터에서도 괜찮은가?</b> 훈련 데이터의 바닥이 테스트 데이터의 바닥과 같지는 않습니다(<a href="textbook.html#ch1">1장</a>).</li></ol>
 <p>예: MLTut 정리 그림의 코드는 100에포크에서 w 3.716, b 1.414를 냅니다. 바닥은 (3.984, 1.111)이고, cost는 아직 바닥보다 약 10.6% 큽니다. 직접 움직여 보기: <a href="textbook.html#ch21">그림 22</a></p></div>
 
 <p class="foot">이 정리는 MLTut의 영어 정리 그림 「Gradient Descent」에 나오는 기호와 코드를 이 책의 말로 다시 쓴 것입니다(원 그림은 싣지 않음). 숫자는 모두 이 책의 계산으로 다시 확인했습니다.</p>
