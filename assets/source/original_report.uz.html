@@ -350,8 +350,9 @@ footer .meta{font-family:var(--mono);font-size:.7rem;color:var(--ink-faint);text
 }
 </style>
 
+
 <link rel="alternate" hreflang="ko" href="original_report.html"><link rel="alternate" hreflang="en" href="original_report.en.html"><link rel="alternate" hreflang="zh-CN" href="original_report.zh.html"><link rel="alternate" hreflang="ja" href="original_report.ja.html"><link rel="alternate" hreflang="uz" href="original_report.uz.html"><link rel="alternate" hreflang="ru" href="original_report.ru.html"><link rel="alternate" hreflang="vi" href="original_report.vi.html"><link rel="alternate" hreflang="x-default" href="original_report.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
-<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}nav .links,nav.top .in,nav.top .wrap{overflow-x:auto}nav .links>*,nav.top .in>*,nav.top .wrap>*{flex-shrink:0}}</style></head>
 <body>
 
 <!-- ===================== 내비게이션 ===================== -->
@@ -930,8 +931,8 @@ const batchRuns={1:batchCurve(1,.01,100,50),32:batchCurve(32,.01,100,50),full:ba
     const fin=r.diverged?"Uzilish — to‘xtatildi":fmt(r.pts.at(-1)[1],2)+(e===.1?" ◉":"");
     const tr=document.createElement("tr");
     tr.innerHTML=`<td><b style="color:${cols[i]}">η = ${e}</b></td><td class="num">${(e*LAM[0]).toFixed(3)}</td><td class="num ${f>1?"warn":""}">${f.toFixed(3)}</td>
-      <td class="${f>1?"warn":"ok"}">${f>1?"발산":"수렴"}</td>
-      <td class="${r.diverged?"warn":"ok"}">${r.diverged?`발산 (${r.pts.length+1}ep 중단)†`:"수렴 ("+r.pts.length+"ep)"}</td>
+      <td class="${f>1?"warn":"ok"}">${f>1?"Uzoqlashish":"yaqinlashdi"}</td>
+      <td class="${r.diverged?"warn":"ok"}">${r.diverged?`uzoqlashdi (${r.pts.length+1} ep da toʻxtatildi)†`:"yaqinlashdi ("+r.pts.length+"ep)"}</td>
       <td class="num">${e===.1?"15,160.23 ◉":fin}</td>`;
     tb.appendChild(tr);});
 })();
@@ -1145,7 +1146,7 @@ const etaCols=[PAL.slate,PAL.blue,PAL.green,PAL.amber,PAL.red];
 const etaSeries=ETAS.map((e,i)=>{const r=etaRuns[e];
   let pts=r.pts.map(p=>[p[0],p[1]]);
   if(r.diverged){pts.push([r.pts.length+1,Math.min(r.pts.at(-1)[1]*9.61,1e15)]);pts=pts.filter(p=>p[1]<2e9);}
-  return{name:`η = ${e}${r.diverged?" (발산)":""}`,color:etaCols[i],pts,atX:atXFactory(pts),width:e===.1?3:2.2,
+  return{name:`η = ${e}${r.diverged?" (uzoqlashdi)":""}`,color:etaCols[i],pts,atX:atXFactory(pts),width:e===.1?3:2.2,
     divLabel:r.diverged?"Uzilish → MSE ∞":null,dash:e===.001?[3,4]:null};});
 const etaChart=makeChart("etaChart",{
   series:etaSeries,xLabel:"Epoxa (to‘liq partiya · 200 epoxa)",yLabel:"O‘quv MSE (g², logarifmik)",

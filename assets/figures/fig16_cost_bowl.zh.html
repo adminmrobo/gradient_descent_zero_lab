@@ -38,8 +38,9 @@ function mount(){if(document.getElementById('i18nSel'))return;
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher --><meta name="viewport" content="width=device-width,initial-scale=1"><title>图16. 两个系数的cost碗</title><link rel="stylesheet" href="common.css">
 <style>.views{display:grid;grid-template-columns:1fr 1fr;gap:10px}.v3{position:relative;height:320px;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:#fbfcfd}.v3 canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}.v3 .tag{position:absolute;left:8px;top:6px;font-size:12px;color:var(--ink2);background:#fff;padding:1px 6px;border-radius:6px;pointer-events:none}.rd{position:absolute;right:8px;bottom:6px;font-size:12px;background:#fff;padding:1px 6px;border-radius:6px;opacity:0;pointer-events:none}
 @media(max-width:640px){.views{grid-template-columns:1fr}}</style>
+
 <link rel="alternate" hreflang="ko" href="fig16_cost_bowl.html"><link rel="alternate" hreflang="en" href="fig16_cost_bowl.en.html"><link rel="alternate" hreflang="zh-CN" href="fig16_cost_bowl.zh.html"><link rel="alternate" hreflang="ja" href="fig16_cost_bowl.ja.html"><link rel="alternate" hreflang="uz" href="fig16_cost_bowl.uz.html"><link rel="alternate" hreflang="ru" href="fig16_cost_bowl.ru.html"><link rel="alternate" hreflang="vi" href="fig16_cost_bowl.vi.html"><link rel="alternate" hreflang="x-default" href="fig16_cost_bowl.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans SC",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}</style>
-<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head><body>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}nav .links,nav.top .in,nav.top .wrap{overflow-x:auto}nav .links>*,nav.top .in>*,nav.top .wrap>*{flex-shrink:0}}</style></head><body>
 <h1>图16. 两个参数时 cost 为碗形 — 梯度下降走向谷底的路径</h1>
 <p class="sub">按原报告第04节的曲面实验室重新绘制。左侧为以高度表示 cost 的碗（可拖动旋转），右侧为俯视等高线。橙色线为从 (0, 0) 出发的梯度下降路径，黄色星为公式求得的谷底。</p>
 <div class="row" id="seg"><button data-p="A" class="on">A · 保持 cm</button><button data-p="B">B · 对齐两值的大小</button><button data-p="C">C · 两值几乎相同</button><button id="play">▶ 重新绘制路径</button></div>
@@ -362,7 +363,7 @@ class ContourPlot{
     ctx.fillStyle=PAL.amber;ctx.font="bold 9.5px "+"Pretendard,sans-serif";
     ctx.textAlign="center";ctx.fillText("w*",ox,oy-14);
     if(s.diverged){ctx.fillStyle=PAL.red;ctx.font="bold 11.5px "+"Pretendard,sans-serif";
-      ctx.textAlign="left";ctx.fillText("未到达（",this.pad.l+8,this.pad.t+16);}
+      ctx.textAlign="left";ctx.fillText("发散",this.pad.l+8,this.pad.t+16);}
   }
   hover(e){
     if(!this.sim||!this.readEl)return;
@@ -382,7 +383,7 @@ const ct=new ContourPlot(document.getElementById("ct"),document.getElementById("
 function limitOf(p){return 2/eig2(buildH(p,p.r)).lmax}
 function show(replay){const p=PRESETS[cur];if(eta==null)eta=p.eta;const s=sim2D(p,p.r,eta,p.epochs);
  surf.setScene(buildScene(s,64));ct.setScene(s,16);if(replay&&!RM){surf.replay(1);ct.replay(1)}else{surf.progress=1;ct.progress=1;surf.dirty=true;ct.draw()}
- const L=s.limit;document.getElementById("lim").textContent=L<.01?L.toFixed(5):L.toFixed(4);document.getElementById("arr").textContent=s.diverged?"未到达（":(s.arr!=null?s.arr:"发散 |  内）"+p.epochs+"发散 | 未到达（");
+ const L=s.limit;document.getElementById("lim").textContent=L<.01?L.toFixed(5):L.toFixed(4);document.getElementById("arr").textContent=s.diverged?"发散":(s.arr!=null?s.arr:"发散 |  内）"+p.epochs+"发散 | 未到达（");
  document.getElementById("zig").textContent=s.diverged?"—":s.bend.toFixed(2)+"倍";document.getElementById("jo").textContent=fmt0(s.Jo);
  document.getElementById("etaV").textContent=(eta<.01?eta.toFixed(5):eta.toFixed(4))+"（上限的 "+Math.round(eta/L*100)+"%)";
  document.getElementById("msg").textContent=s.diverged?"学习率超过上限，路径在谷底两侧越跳越大，最终冲出碗外。":cur==="A"?"保持 cm 时碗向一侧拉长，上限约 0.0079 很小，路径呈锯齿状下降。":cur==="B"?"对齐两值大小后碗变圆，上限提高到 0.59（约 75 倍），路径几乎笔直地到达谷底。":"两值几乎相同时谷底变成又长又平的山谷，只能沿山谷缓慢前进（原报告计算了 10,000 个周期）。"; postHeight()}

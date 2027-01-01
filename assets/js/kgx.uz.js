@@ -254,7 +254,7 @@ function mountIndex(root){
     '<div class="grid2"><div class="list" role="listbox" aria-label="Qidiruv natijalari"></div>'+
     '<div><div class="gbox"><canvas aria-label="Tanlangan element va qo‘shni aloqalar grafigi"></canvas></div><div class="legend"></div>'+
     '<p class="note gnote">Element tanlansa, faqat u bilan bevosita bog‘langan qo‘shnilar ko‘rsatiladi. Grafikdagi nuqtani bossangiz ham bo‘ladi.</p></div></div>'+
-    '<h3>사다리 경로 — 먼저 알아야 할 것과 한계의 사슬</h3><div class="path ladder"></div>'+
+    '<h3>Oʻrganish yoʻli — avval nimani bilish kerak va cheklovlar zanjiri</h3><div class="path ladder"></div>'+
     '<h3>Ochiq savollar · Tekshirish kerak</h3><ul class="todo qs"></ul>';
   // 칸 수 계산 오류 방지: 개념+방법 합
   root.querySelector('.stats div:nth-child(3) b').textContent=(count.Concept||0)+(count.Method||0);
@@ -363,7 +363,7 @@ function mountExport(root){
   var sup={}; KG.edges.forEach(function(e){ if(e.p==='lab:assertedIn'){var k=e.o.replace('lab:work/',''); (sup[k]=sup[k]||[]).push(e.s);} });
   KG.nodes.forEach(function(n){(n.source||[]).forEach(function(s){(sup[s.ref]=sup[s.ref]||[]); if(sup[s.ref].indexOf(n.id)<0)sup[s.ref].push(n.id);});});
   var N={}; KG.nodes.forEach(function(n){N[n.id]=n;});
-  root.innerHTML='<div class="say"><div class="who" style="background:var(--c-asst,#ff86b8)">조수</div><p>출처 없는 주장은 꾸러미에 넣지 않았어요. 사람이 확인할 항목 '+todo.length+'개는 아래에 있어요.</p></div>'+
+  root.innerHTML='<div class="say"><div class="who" style="background:var(--c-asst,#ff86b8)">Assistent</div><p>Manbasiz da’volarni to‘plamga qo‘shmadim. Inson tekshirishi kerak bo‘lgan elementlar '+todo.length+'tasi quyida.</p></div>'+
     '<div class="stats"><div><b>'+KG.nodes.length+'</b><span>Tugunlar</span></div><div><b>'+KG.edges.length+'</b><span>Aloqalar</span></div><div><b>'+REF.length+'</b><span>Adabiyotlar</span></div>'+
     '<div><b>'+Math.round(100*vb/Math.max(1,REF.length))+'%</b><span>Bibliografiyasi to‘liq tasdiqlangan adabiyotlar</span></div>'+
     '<div><b>'+Math.round(100*claims.filter(function(n){return (n.source||[]).length;}).length/Math.max(1,claims.length))+'%</b><span>Manbali da’volar</span></div></div>'+

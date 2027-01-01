@@ -254,7 +254,7 @@ function mountIndex(root){
     '<div class="grid2"><div class="list" role="listbox" aria-label="検索結果"></div>'+
     '<div><div class="gbox"><canvas aria-label="選択した項目と隣接関係のグラフ"></canvas></div><div class="legend"></div>'+
     '<p class="note gnote">項目を選ぶと、その項目に直接つながる隣接ノードだけを表示します。グラフの点をクリックしても構いません。</p></div></div>'+
-    '<h3>사다리 경로 — 먼저 알아야 할 것과 한계의 사슬</h3><div class="path ladder"></div>'+
+    '<h3>学習の道すじ — 先に知っておくことと限界のつながり</h3><div class="path ladder"></div>'+
     '<h3>未解決の問い · 要確認</h3><ul class="todo qs"></ul>';
   // 칸 수 계산 오류 방지: 개념+방법 합
   root.querySelector('.stats div:nth-child(3) b').textContent=(count.Concept||0)+(count.Method||0);
@@ -363,7 +363,7 @@ function mountExport(root){
   var sup={}; KG.edges.forEach(function(e){ if(e.p==='lab:assertedIn'){var k=e.o.replace('lab:work/',''); (sup[k]=sup[k]||[]).push(e.s);} });
   KG.nodes.forEach(function(n){(n.source||[]).forEach(function(s){(sup[s.ref]=sup[s.ref]||[]); if(sup[s.ref].indexOf(n.id)<0)sup[s.ref].push(n.id);});});
   var N={}; KG.nodes.forEach(function(n){N[n.id]=n;});
-  root.innerHTML='<div class="say"><div class="who" style="background:var(--c-asst,#ff86b8)">조수</div><p>출처 없는 주장은 꾸러미에 넣지 않았어요. 사람이 확인할 항목 '+todo.length+'개는 아래에 있어요.</p></div>'+
+  root.innerHTML='<div class="say"><div class="who" style="background:var(--c-asst,#ff86b8)">アシスタント</div><p>出典のない主張はパッケージに入れませんでした。人が確認する項目は '+todo.length+'件は下にあります。</p></div>'+
     '<div class="stats"><div><b>'+KG.nodes.length+'</b><span>ノード</span></div><div><b>'+KG.edges.length+'</b><span>関係</span></div><div><b>'+REF.length+'</b><span>文献</span></div>'+
     '<div><b>'+Math.round(100*vb/Math.max(1,REF.length))+'%</b><span>書誌がすべて確認された文献</span></div>'+
     '<div><b>'+Math.round(100*claims.filter(function(n){return (n.source||[]).length;}).length/Math.max(1,claims.length))+'%</b><span>出典のある主張</span></div></div>'+

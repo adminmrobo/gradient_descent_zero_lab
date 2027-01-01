@@ -162,7 +162,7 @@ This series can be viewed in the Korean original and six foreign-language editio
 | Friendly Primer | `textbook/` | Each chapter explains in order: why it's needed → numerical example → term names |
 | Dialogue with the Lab Members | `dialogue/` | An interactive format where Sia, Moa, and Haru ask questions, the AbaBot (machine learning), Fruit Fly (deep learning), and Doctor (overall) answer, and X1–X3 assist |
 
-Both versions use the same chapter numbers (0–27), the same numerical examples, and the same figures. If you get stuck reading one, you can jump to the same chapter in the other version to check.
+Both versions use the same chapter numbers (0–33), the same numerical examples, and the same figures. If you get stuck reading one, you can jump to the same chapter in the other version to check.
 
 ## Pages
 
@@ -171,7 +171,7 @@ Both versions use the same chapter numbers (0–27), the same numerical examples
 | `index.html` | Home page: choose a version, map, figure gallery |
 | `textbook.html` | Friendly Primer (16 figures included) |
 | `dialogue.html` | Dialogue with the Lab Members (16 figures included) |
-| `practice/index.html` | Final chapter · practice workbook (3 missions) |
+| `practice/index.html` | Final chapter · Practice Lab (7 scenes, 21 missions) |
 
 After editing the manuscripts (markdown in `textbook/` and `dialogue/`), run `python3 build.py` to regenerate both pages. With GitHub Pages enabled (Settings → Pages → main branch / root), you can view it at the public address right away.
 
@@ -207,6 +207,7 @@ images/    표지·장면 그림(WebP), 캐릭터 표정(chars/), 그림 요청�
 | Part 3 | 13~15 | What people decide in the search process (two search methods, learning rate, parameters and hyperparameters) |
 | Part 4 | 16~19 | Why split the computation (batches and epochs, computational cost, shuffling, time series, ensembles) |
 | Part 5: Applications | 20~27 | Gradient descent through patents (the cost bowl, standardization, automatic learning-rate adjustment patent, memory lifetime prediction patent, foldable phone proposal) |
+| Part 6 Next steps | 28~33 | Improved versions of gradient descent (momentum, AdaGrad, RMSprop, Adam, AdamW) |
 
 The detailed chapter structure, explanation principles, and notation rules are in `plan/01_plan_and_qa.md`.
 
@@ -220,6 +221,24 @@ Written by Ahn Sangsun (CEO, M-Robo Inc.)
 - "Take a Breather" in chapters 11, 14, and 18; "At Work" in chapters 14, 17, and 19
 - Accuracy: source citations for the starting batch size (Bengio 2012, Masters & Luschi 2018); ResNet-50 compute units (about 4 billion multiplications, about 8 billion including additions); notation of the difference between the Figure 15 reproduced curve and the notebook values
 - Practice Workshop: four scenes (1 Coefficient Check Room, 2 Learning Rate Lab, 3 Fish Scale Lab, 4 Batch Calculation Room) and 12 missions
+
+## Part 6 Next steps (2027-01-01)
+
+Chapters 28–33 cover methods that refine the direction and the amount of change. A person still chooses one overall learning rate. The fish data of the main part is used as is, with a two-coefficient model added (weight = a × length + b × length³) to show in numbers that "when steepness differs by direction, one learning rate is not enough".
+
+| Method | Learning rate | First arrival | Cost after 1,000 steps |
+| --- | --- | --- | --- |
+| Gradient descent | 0.0037 | 552 steps | 0.1984 |
+| AdaGrad | 1.0 | 63 steps | 0.1984 |
+| RMSprop | 0.25 | 32 steps | **5.4276** |
+| RMSprop | 0.01 | 167 steps | 0.2068 |
+| Adam | 0.5 | 63 steps | 0.1984 |
+
+- In this bowl, the direction that bends most sharply is about 430 times steeper than the gentlest one, and the learning rate limit for gradient descent is about 0.0037.
+- Chapter 29 shows side by side when momentum helps and when it costs you (67 → 28 steps at a learning rate of 0.0002, 5 → 14 steps at 0.002, and 552 → 119 steps on the two-coefficient model).
+- RMSprop (0.25) at step 32 is the moment it brushed past the bottom; after that it circles at 5.43. The first arrival and where it ends up staying are listed separately.
+- Interactive Figures 23 and 24, Practice Lab ⑦ Method Comparison Room (3 missions), and "Improved versions of gradient descent" in the one-page summary connect to Part 6.
+- Checking the numbers: `python3 tools/check/part6_optimizers.py`
 
 ## Part 5 Applied Edition (planning stage, 2026-12-18)
 
@@ -268,7 +287,7 @@ We planned an applied edition (chapters 20–27) covering Assignment 2, "Gradien
 | 亲切的入门教材 | `textbook/` | 按“需要 → 数字示例 → 术语名称”的顺序，循序渐进地讲解 |
 | 研究所成员的对话 | `dialogue/` | 由 Sia、Moa、Haru 提问，主判（机器学习）、果蝇（深度学习）、博士（综合）回答，X1~X3 协助的对话形式 |
 
-两个版本使用相同的章节编号（第 0~27 章）、相同的数字示例以及相同的插图。读某一版本遇到困难时，可以切换到另一版本的同一章节进行确认。
+两个版本使用相同的章号（第 0~33 章）、相同的数字例子和相同的图。读一个版本卡住时，可以跳到另一个版本的同一章确认。
 
 ## 页面
 
@@ -277,7 +296,7 @@ We planned an applied edition (chapters 20–27) covering Assignment 2, "Gradien
 | `index.html` | 首页：选择两个版本、地图、插图集 |
 | `textbook.html` | 亲切的入门教材（含 16 张插图） |
 | `dialogue.html` | 研究所成员的对话（含 16 张插图） |
-| `practice/index.html` | 最后一章 · 实战练习室（3 个任务） |
+| `practice/index.html` | 最后一章 · 实战练习场（7 个场景，21 个任务） |
 
 修改原稿（`textbook/`、`dialogue/` 中的 markdown）后，运行 `python3 build.py` 即可重新生成两个页面。启用 GitHub Pages（Settings → Pages → main 分支 / 根目录）后，即可通过公开地址访问。
 
@@ -313,6 +332,7 @@ images/    표지·장면 그림(WebP), 캐릭터 표정(chars/), 그림 요청�
 | 第 3 部分 | 13~15 | 寻找过程中人需要决定什么（两种寻找方法、学习率、参数与超参数） |
 | 第 4 部分 | 16~19 | 为什么要分开计算（批次与 epoch、计算量、打乱、时间序列、集成） |
 | 第 5 部分 应用篇 | 20~27 | 从专利看梯度下降（cost 碗、标准化、学习率自动调整专利、内存寿命预测专利、可折叠手机提案） |
+| 第 6 部分 下一步 | 28~33 | 改良梯度下降的方法（动量、AdaGrad、RMSprop、Adam、AdamW） |
 
 详细的章节结构、说明原则和符号规则见 `plan/01_plan_and_qa.md`。
 
@@ -326,6 +346,24 @@ images/    표지·장면 그림(WebP), 캐릭터 표정(chars/), 그림 요청�
 - 第11、14、18章「稍作休息也可以」，第14、17、19章「在工作中」
 - 准确性：批量大小起始值补充出处（Bengio 2012，Masters·Luschi 2018），ResNet-50计算量单位（乘法约40亿，含加法约80亿），图15复现曲线与笔记本数值差异的标注
 - 实战练习场：4个场景（① 系数检查室 ② 学习率实验台 ③ 鱼秤研究室 ④ 批量计算室），12个任务
+
+## 第 6 部分 下一步 (2027-01-01)
+
+第 28~33 章加入了打磨方向与改变量的方法。整体学习率这一个数仍由人来定。沿用正篇的鱼数据，另加一个有两个系数的模型（重量 = a × 长度 + b × 长度³），用数字展示“各方向陡度不同时，一个学习率不够用”。
+
+| 方法 | 学习率 | 第一次到达 | 1,000 次之后的 cost |
+| --- | --- | --- | --- |
+| 梯度下降 | 0.0037 | 552 次 | 0.1984 |
+| AdaGrad | 1.0 | 63 次 | 0.1984 |
+| RMSprop | 0.25 | 32 次 | **5.4276** |
+| RMSprop | 0.01 | 167 次 | 0.2068 |
+| Adam | 0.5 | 63 次 | 0.1984 |
+
+- 这个碗弯得最急的方向比最平缓的方向陡约 430 倍，梯度下降的学习率上限约为 0.0037。
+- 第 29 章把动量何时有帮助、何时吃亏并排列成两行（学习率 0.0002 时 67 次 → 28 次，0.002 时 5 次 → 14 次，两个系数的模型为 552 次 → 119 次）。
+- RMSprop(0.25) 的 32 次是擦过谷底的瞬间，之后在 5.43 打转。第一次到达的时刻和最后停留的位置分开列出。
+- 动态图 23·24、实战练习场 ⑦ 方法比较室（3 个任务）、一页总结中的“改良梯度下降的方法”都与第 6 部分相连。
+- 数字验算：`python3 tools/check/part6_optimizers.py`
 
 ## 第5部分 应用篇（规划阶段，2026-12-18）
 
@@ -374,7 +412,7 @@ images/    표지·장면 그림(WebP), 캐릭터 표정(chars/), 그림 요청�
 | やさしい基本書 | `textbook/` | 章ごとに必要性 → 数字の例 → 用語の名前の順で、丁寧に説明 |
 | 研究所のみんなの対話 | `dialogue/` | シア・モア・ハルが質問し、アバボット(機械学習)・ショウジョウバエ(深層学習)・博士(総合)が答え、X1~X3が手伝う対話形式 |
 
-二つのバージョンは同じ章番号(0~27章)、同じ数字の例、同じ図を使います。片方で詰まったら、もう一方の同じ章に移って確かめることができます。
+二つの版は、同じ章番号（0~33章）、同じ数字の例、同じ図を使います。一方を読んでいて詰まったら、もう一方の同じ章に移って確かめられます。
 
 ## ページ
 
@@ -383,7 +421,7 @@ images/    표지·장면 그림(WebP), 캐릭터 표정(chars/), 그림 요청�
 | `index.html` | 最初の画面: 二つのバージョンの選択、地図、図の集まり |
 | `textbook.html` | やさしい基本書(図 16 点を含む) |
 | `dialogue.html` | 研究所のみんなの対話(図 16 点を含む) |
-| `practice/index.html` | 最後の章・実戦練習場(ミッション 3 つ) |
+| `practice/index.html` | 最後の章 · 実践演習場（場面7つ、ミッション21個） |
 
 原稿(`textbook/`、`dialogue/`の markdown)を直したあと `python3 build.py` を実行すると、二つのページが再生成されます。GitHub Pages を有効にすると(Settings → Pages → main ブランチ / ルート)、すぐに公開アドレスで見られます。
 
@@ -419,6 +457,7 @@ images/    표지·장면 그림(WebP), 캐릭터 표정(chars/), 그림 요청�
 | 第 3 部 | 13~15 | 求める過程で人が決めることは何か (二つの求め方、学習率、パラメータとハイパーパラメータ) |
 | 第 4 部 | 16~19 | なぜ分けて計算するのか (バッチ・エポック、計算量、シャッフル・時系列・アンサンブル) |
 | 第 5 部 活用編 | 20~27 | 特許で見る勾配降下法 (コストの器、標準化、学習率自動調節の特許、メモリ寿命予測の特許、折りたたみスマホの提案書) |
+| 6部 次の一歩 | 28~33 | 勾配降下法を改良した方法（モーメンタム、AdaGrad、RMSprop、Adam、AdamW） |
 
 詳しい章構成、説明の原則、記号の規則は `plan/01_plan_and_qa.md` にあります。
 
@@ -432,6 +471,24 @@ images/    표지·장면 그림(WebP), 캐릭터 표정(chars/), 그림 요청�
 - 11・14・18章「ひと休みしてもいいですよ」、14・17・19章「仕事では」
 - 正確性：バッチサイズの出発値に出典（Bengio 2012、Masters・Luschi 2018）、ResNet-50の計算量の単位（掛け算約40億、足し算を含めると約80億）、図15の再現曲線とノートブックの値の差の表記
 - 実践練習場：場面4つ（①係数点検室 ②学習率の実験台 ③魚の天秤研究室 ④バッチ計算室）、ミッション12個
+
+## 6部 次の一歩 (2027-01-01)
+
+方向と変える量を整える方法を28~33章に入れました。全体の学習率一つは今も人が決めます。本編の魚のデータをそのまま使い、係数が二つのモデル（重さ = a × 長さ + b × 長さ³）を加えて、「方向ごとに急さが違うと学習率一つでは足りない」ことを数字で示します。
+
+| 方法 | 学習率 | 初めて届いたとき | 1,000回のあとのcost |
+| --- | --- | --- | --- |
+| 勾配降下法 | 0.0037 | 552回 | 0.1984 |
+| AdaGrad | 1.0 | 63回 | 0.1984 |
+| RMSprop | 0.25 | 32回 | **5.4276** |
+| RMSprop | 0.01 | 167回 | 0.2068 |
+| Adam | 0.5 | 63回 | 0.1984 |
+
+- このお椀は、最も急に曲がる方向が最もゆるやかな方向より約430倍急で、勾配降下法の学習率の限界は約0.0037です。
+- 29章は、モーメンタムがいつ役立ち、いつ損になるかを二行で並べて見せます（学習率0.0002で67回 → 28回、0.002で5回 → 14回、係数二つのモデルでは552回 → 119回）。
+- RMSprop(0.25)の32回は底をかすめて通り過ぎた瞬間で、そのあと5.43のあたりを回ります。初めて届いたときと最後にとどまる場所を分けて書きました。
+- 動く図23·24、実践演習場 ⑦ 方法比較室（ミッション3個）、1枚まとめの「勾配降下法を改良した方法」が6部とつながっています。
+- 数字の検算: `python3 tools/check/part6_optimizers.py`
 
 ## 第5部 応用編（企画段階、2026-12-18）
 
@@ -480,7 +537,7 @@ Bu seriya koreys asl nusxasi va 6 ta chet tilidagi versiyada koʻrish mumkin.
 | Sodda qoʻllanma | `textbook/` | Har bob «kerak boʻlish» → raqamli misol → atamalar tartibida sodda tushuntiriladi |
 | Tadqiqot xodimlari suhbati | `dialogue/` | Siya, Moa va Haru savol beradi, AbaBot (mashinaviy oʻrganish), Meva pashshasi (chuqur oʻrganish) va Doktor javob beradi, X1–X3 yordam beradi — suhbat shaklidagi versiya |
 
-Ikki versiyada bir xil bob raqamlari (0–27), bir xil raqamli misollar va bir xil rasmlar ishlatiladi. Bir versiyada qiynalsangiz, boshqa versiyaning oʻsha bobiga oʻtib tekshirishingiz mumkin.
+Ikkala nashrda ham bob raqamlari (0–33), sonli misollar va rasmlar bir xil. Birini oʻqiyotganda tushunmay qolsangiz, ikkinchisining oʻsha bobiga oʻtib tekshirishingiz mumkin.
 
 ## Sahifalar
 
@@ -489,7 +546,7 @@ Ikki versiyada bir xil bob raqamlari (0–27), bir xil raqamli misollar va bir x
 | `index.html` | Bosh sahifa: ikki versiyani tanlash, xarita, rasmlar toʻplami |
 | `textbook.html` | Sodda qoʻllanma (16 ta rasm bilan) |
 | `dialogue.html` | Tadqiqot xodimlari suhbati (16 ta rasm bilan) |
-| `practice/index.html` | Oxirgi bob · Amaliy mashq daftari (3 ta vazifa) |
+| `practice/index.html` | Oxirgi bob · Amaliyot maydoni (7 ta sahna, 21 ta vazifa) |
 
 Matnni (`textbook/`, `dialogue/` dagi markdown) tahrirlagach `python3 build.py` ni ishga tushiring — ikki sahifa qayta yaratiladi. GitHub Pages yoqilsa (Settings → Pages → main shoxobchasi / ildiz), ochiq manzildan darhol koʻrish mumkin.
 
@@ -525,6 +582,7 @@ images/    표지·장면 그림(WebP), 캐릭터 표정(chars/), 그림 요청�
 | 3-qism | 13~15 | Topish jarayonida odam nimani belgilaydi (ikki topish usuli, oʻrganish tezligi, parametr va giperparametr) |
 | 4-qism | 16~19 | Nega boʻlib hisoblaymiz (partiya va epoxa, hisoblash hajmi, aralashtirish, vaqt qatori, ansambl) |
 | 5-qism amaliy qism | 20~27 | Patent orqali gradiyent tushish (cost idishi, standartlashtirish, oʻrganish tezligini avtomatik sozlash patenti, xotira umrini bashorat qilish patenti, burmali telefon taklifi) |
+| 6-qism Keyingi qadam | 28~33 | Takomillashtirilgan gradiyent tushish usullari (momentum, AdaGrad, RMSprop, Adam, AdamW) |
 
 Batafsil bob tuzilishi, bayon qoidalari va belgilar qoidasi `plan/01_plan_and_qa.md` da.
 
@@ -538,6 +596,24 @@ Muallif — Ahn Sangsun (M-Robo kompaniyasi rahbari)
 - 11, 14, 18-boblarda «Dam olsangiz ham bo‘ladi», 14, 17, 19-boblarda «Ishda»
 - Aniqlik: boshlang‘ich partiya hajmi uchun manba (Bengio 2012, Masters·Luschi 2018), ResNet-50 hisoblash hajmi birligi (ko‘paytirish taxminan 4 mlrd, qo‘shishni ham hisobga olganda taxminan 8 mlrd), 15-rasmdagi qayta chizilgan egri chiziq va daftardagi qiymat farqi belgilandi
 - Amaliy mashq xonasi: 4 ta sahna (① koeffitsiyent tekshiruv xonasi ② o‘rganish tezligi tajriba stoli ③ baliq tarozisi laboratoriyasi ④ partiya hisoblash xonasi), 12 ta topshiriq
+
+## 6-qism Keyingi qadam (2027-01-01)
+
+28–33-boblarga yoʻnalish va oʻzgarish miqdorini sayqallaydigan usullar kiritildi. Bitta umumiy oʻrganish tezligini hamon inson belgilaydi. Asosiy qismdagi baliq maʼlumoti oʻz holicha ishlatiladi, ikki koeffitsiyentli model (vazn = a × uzunlik + b × uzunlik³) qoʻshilib, “tiklik yoʻnalishga qarab farq qilsa, bitta oʻrganish tezligi yetmaydi” degan gap sonlarda koʻrsatiladi.
+
+| Usul | O‘rganish tezligi | Birinchi yetgan payt | 1,000 martadan keyingi cost |
+| --- | --- | --- | --- |
+| Gradiyent tushish | 0.0037 | 552 marta | 0.1984 |
+| AdaGrad | 1.0 | 63 marta | 0.1984 |
+| RMSprop | 0.25 | 32 marta | **5.4276** |
+| RMSprop | 0.01 | 167 marta | 0.2068 |
+| Adam | 0.5 | 63 marta | 0.1984 |
+
+- Bu kosaning eng keskin egilgan yoʻnalishi eng yotigʻidan taxminan 430 baravar tik, gradiyent tushishning oʻrganish tezligi chegarasi esa taxminan 0.0037.
+- 29-bob momentum qachon yordam berishi va qachon zarar qilishini ikki qatorda yonma-yon koʻrsatadi (oʻrganish tezligi 0.0002 da 67 marta → 28 marta, 0.002 da 5 marta → 14 marta, ikki koeffitsiyentli modelda 552 marta → 119 marta).
+- RMSprop(0.25) ning 32-martasi — tubga tegib oʻtgan lahza, keyin 5.43 atrofida yuradi. Birinchi yetgan payt va oxirida qolgan joy alohida yozilgan.
+- Harakatli 23- va 24-rasmlar, Amaliyot maydoni ⑦ Usullarni solishtirish xonasi (3 ta vazifa) va bir sahifalik xulosadagi “Takomillashtirilgan gradiyent tushish usullari” 6-qism bilan bogʻlangan.
+- Sonlarni tekshirish: `python3 tools/check/part6_optimizers.py`
 
 ## 5-qism: Amaliy qism (rejalashtirish bosqichi, 2026-12-18)
 
@@ -586,7 +662,7 @@ Muallif — Ahn Sangsun (M-Robo kompaniyasi rahbari)
 | Дружелюбный базовый учебник | `textbook/` | Объяснение шаг за шагом: зачем нужно → числовой пример → названия терминов |
 | Диалог сотрудников лаборатории | `dialogue/` | Диалоговая форма: Сия, Моа и Хару задают вопросы, Исследователь-дрозофила (машинное обучение), АбаБот (глубокое обучение) и Доктор (сводный ответ) отвечают, X1–X3 помогают |
 
-В обеих версиях одинаковые номера глав (0–27), одинаковые числовые примеры и одинаковые картинки. Если застряли в одной версии, можно перейти к той же главе в другой и проверить.
+В обеих версиях одинаковые номера глав (0–33), одинаковые числовые примеры и рисунки. Если в одной версии что-то непонятно, можно перейти к той же главе другой.
 
 ## Страницы
 
@@ -595,7 +671,7 @@ Muallif — Ahn Sangsun (M-Robo kompaniyasi rahbari)
 | `index.html` | Первая страница: выбор двух версий, карта, галерея картинок |
 | `textbook.html` | Дружелюбный базовый учебник (с 16 картинками) |
 | `dialogue.html` | Диалог сотрудников лаборатории (с 16 картинками) |
-| `practice/index.html` | Последняя глава · Практикум (3 миссии) |
+| `practice/index.html` | Последняя глава · Практикум (7 сцен, 21 миссия) |
 
 После правки исходников (markdown в `textbook/`, `dialogue/`) запустите `python3 build.py` — обе страницы пересоберутся. Если включить GitHub Pages (Settings → Pages → ветка main / корень), страницы открываются по публичному адресу.
 
@@ -631,6 +707,7 @@ images/    표지·장면 그림(WebP), 캐릭터 표정(chars/), 그림 요청�
 | Часть 3 | 13~15 | Что человек решает в процессе поиска (два способа поиска, скорость обучения, параметры и гиперпараметры) |
 | Часть 4 | 16~19 | Зачем делить вычисления (пакеты и эпохи, объём вычислений, перемешивание, временные ряды, ансамбли) |
 | Часть 5 — прикладная | 20~27 | Градиентный спуск через патенты (чаша cost, стандартизация, патент на автоматическую регулировку скорости обучения, патент на прогноз срока службы памяти, предложение по складным телефонам) |
+| Часть 6. Следующий шаг | 28~33 | Улучшенные варианты градиентного спуска (момент, AdaGrad, RMSprop, Adam, AdamW) |
 
 Подробный состав глав, принципы объяснения и правила обозначений — в `plan/01_plan_and_qa.md`.
 
@@ -644,6 +721,24 @@ images/    표지·장면 그림(WebP), 캐릭터 표정(chars/), 그림 요청�
 - «Можно и передохнуть» в гл. 11, 14 и 18, «На практике» в гл. 14, 17 и 19
 - Точность: для стартового значения размера батча даны источники (Bengio 2012, Masters·Luschi 2018), единицы вычислений ResNet-50 (около 4 млрд умножений, около 8 млрд с учётом сложений), отметка о расхождении кривой рис. 15 с значениями в блокноте
 - Тренировочная площадка: 4 сцены (① Проверка коэффициентов ② Экспериментальный стенд скорости обучения ③ Лаборатория весов для рыбы ④ Расчётная комната батча), 12 заданий
+
+## Часть 6. Следующий шаг (2027-01-01)
+
+В главы 28–33 вошли методы, уточняющие направление и величину изменения. Одну общую скорость обучения по-прежнему выбирает человек. Данные о рыбах из основной части остались теми же, добавлена модель с двумя коэффициентами (вес = a × длина + b × длина³), чтобы на числах показать: «если крутизна по направлениям разная, одной скорости обучения мало».
+
+| метод | Скорость обучения | Первый приход | cost через 1,000 раз |
+| --- | --- | --- | --- |
+| Градиентный спуск | 0.0037 | 552 раза | 0.1984 |
+| AdaGrad | 1.0 | 63 раза | 0.1984 |
+| RMSprop | 0.25 | 32 раза | **5.4276** |
+| RMSprop | 0.01 | 167 раз | 0.2068 |
+| Adam | 0.5 | 63 раза | 0.1984 |
+
+- У этой чаши направление самого крутого изгиба примерно в 430 раз круче самого пологого, а предел скорости обучения для градиентного спуска — около 0.0037.
+- В главе 29 рядом показано, когда момент помогает, а когда вредит (67 → 28 раз при скорости 0.0002, 5 → 14 раз при 0.002 и 552 → 119 раз на модели с двумя коэффициентами).
+- 32-й раз у RMSprop(0.25) — миг, когда он задел дно; дальше он кружит около 5.43. Первый приход и место, где метод остаётся в конце, указаны отдельно.
+- С частью 6 связаны интерактивные рисунки 23 и 24, Практикум ⑦ Комната сравнения методов (3 миссии) и раздел «Улучшенные варианты градиентного спуска» в сводке на одной странице.
+- Проверка чисел: `python3 tools/check/part6_optimizers.py`
 
 ## Часть 5. Прикладная часть (этап планирования, 2026-12-18)
 
@@ -692,7 +787,7 @@ Loạt bài này có thể xem bằng bản gốc tiếng Hàn và 6 bản dịc
 | Sách hướng dẫn thân thiện | `textbook/` | Giải thích từng bước theo thứ tự: cần để làm gì → ví dụ số → tên gọi thuật ngữ |
 | Hội thoại giữa các thành viên viện nghiên cứu | `dialogue/` | Dạng hội thoại: Shia·Moa·Haru hỏi, AbaBot (học máy)·Ruồi giấm (học sâu)·Tiến sĩ (tổng hợp) trả lời, X1~X3 hỗ trợ |
 
-Hai phiên bản dùng cùng số chương (0~27), cùng ví dụ số và cùng hình. Nếu bị vướng khi đọc một bản, bạn có thể sang đúng chương đó ở bản kia để kiểm tra.
+Hai phiên bản dùng cùng số chương (0–33), cùng ví dụ số và cùng hình. Đọc một bản mà bị vướng thì có thể sang cùng chương ở bản kia để kiểm tra.
 
 ## Trang
 
@@ -701,7 +796,7 @@ Hai phiên bản dùng cùng số chương (0~27), cùng ví dụ số và cùng
 | `index.html` | Trang đầu: chọn hai phiên bản, bản đồ, bộ sưu tập hình |
 | `textbook.html` | Sách hướng dẫn thân thiện (có 16 hình) |
 | `dialogue.html` | Hội thoại giữa các thành viên viện nghiên cứu (có 16 hình) |
-| `practice/index.html` | Chương cuối · Sổ luyện tập (3 nhiệm vụ) |
+| `practice/index.html` | Chương cuối · Sân tập thực hành (7 cảnh, 21 nhiệm vụ) |
 
 Sau khi sửa bản thảo (`textbook/`, markdown trong `dialogue/`), chạy `python3 build.py` để tạo lại hai trang. Bật GitHub Pages (Settings → Pages → nhánh main / root) là có thể xem qua địa chỉ công khai.
 
@@ -737,6 +832,7 @@ images/    표지·장면 그림(WebP), 캐릭터 표정(chars/), 그림 요청�
 | Phần 3 | 13~15 | Trong quá trình tìm, con người phải quyết định những gì (hai cách tìm, tốc độ học, tham số và siêu tham số) |
 | Phần 4 | 16~19 | Vì sao phải chia nhỏ tính toán (lô và epoch, khối lượng tính toán, xáo trộn, chuỗi thời gian, tổ hợp) |
 | Phần 5 — ứng dụng | 20~27 | Hạ gradient qua sáng chế (cost như cái bát, chuẩn hóa, sáng chế điều chỉnh tốc độ học tự động, sáng chế dự đoán tuổi thọ bộ nhớ, đề xuất điện thoại gập) |
+| Phần 6 Bước tiếp theo | 28~33 | Các phương pháp cải tiến hạ gradient (momentum, AdaGrad, RMSprop, Adam, AdamW) |
 
 Cấu trúc chương chi tiết, nguyên tắc giải thích và quy tắc ký hiệu nằm trong `plan/01_plan_and_qa.md`.
 
@@ -750,6 +846,24 @@ Viết bởi Ahn Sangsun (Giám đốc điều hành M-Robo)
 - "Nghỉ một chút cũng được" ở chương 11·14·18, "Trong công việc" ở chương 14·17·19
 - Tính chính xác: ghi nguồn cho giá trị khởi đầu của kích thước batch (Bengio 2012, Masters·Luschi 2018), đơn vị tính toán của ResNet-50 (khoảng 4 tỷ phép nhân, khoảng 8 tỷ kể cả phép cộng), ghi chú chênh lệch giữa đường tái hiện hình 15 và giá trị trong sổ tay
 - Phòng luyện tập thực hành: 4 cảnh (① Phòng kiểm tra hệ số ② Bàn thí nghiệm tốc độ học ③ Phòng nghiên cứu cân cá ④ Phòng tính batch), 12 nhiệm vụ
+
+## Phần 6 Bước tiếp theo (2027-01-01)
+
+Chương 28–33 giới thiệu các phương pháp tinh chỉnh hướng và lượng thay đổi. Một tốc độ học chung vẫn do con người quyết định. Vẫn dùng dữ liệu cá của phần chính, thêm mô hình hai hệ số (cân nặng = a × chiều dài + b × chiều dài³) để cho thấy bằng con số rằng "khi độ dốc khác nhau theo hướng thì một tốc độ học là không đủ".
+
+| Phương pháp | Tốc độ học | Lần đầu chạm đáy | Cost sau 1,000 lần |
+| --- | --- | --- | --- |
+| Hạ gradient | 0.0037 | 552 lần | 0.1984 |
+| AdaGrad | 1.0 | 63 lần | 0.1984 |
+| RMSprop | 0.25 | 32 lần | **5.4276** |
+| RMSprop | 0.01 | 167 lần | 0.2068 |
+| Adam | 0.5 | 63 lần | 0.1984 |
+
+- Cái bát này có hướng cong gấp nhất dốc hơn hướng thoải nhất khoảng 430 lần, và giới hạn tốc độ học của hạ gradient là khoảng 0.0037.
+- Chương 29 đặt cạnh nhau hai dòng cho thấy khi nào momentum có ích và khi nào thiệt (67 lần → 28 lần ở tốc độ học 0.0002, 5 lần → 14 lần ở 0.002, và 552 lần → 119 lần ở mô hình hai hệ số).
+- Lần 32 của RMSprop(0.25) là khoảnh khắc lướt qua đáy, sau đó loanh quanh ở 5.43. Lúc chạm đáy lần đầu và chỗ ở lại cuối cùng được ghi riêng.
+- Hình động 23·24, Sân tập thực hành ⑦ Phòng so sánh phương pháp (3 nhiệm vụ) và "Các phương pháp cải tiến hạ gradient" trong bản tóm tắt một trang được nối với phần 6.
+- Kiểm tra lại con số: `python3 tools/check/part6_optimizers.py`
 
 ## Phần 5 Bản ứng dụng (giai đoạn lên kế hoạch, 2026-12-18)
 

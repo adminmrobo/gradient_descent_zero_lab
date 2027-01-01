@@ -254,7 +254,7 @@ function mountIndex(root){
     '<div class="grid2"><div class="list" role="listbox" aria-label="Search results"></div>'+
     '<div><div class="gbox"><canvas aria-label="Graph of the selected item and its neighboring relations"></canvas></div><div class="legend"></div>'+
     '<p class="note gnote">When you select an item, only the neighbors directly connected to it are shown. You can also click a dot in the graph.</p></div></div>'+
-    '<h3>사다리 경로 — 먼저 알아야 할 것과 한계의 사슬</h3><div class="path ladder"></div>'+
+    '<h3>Путь изучения — что нужно знать сначала и цепочка ограничений</h3><div class="path ladder"></div>'+
     '<h3>Open questions · Needs verification</h3><ul class="todo qs"></ul>';
   // 칸 수 계산 오류 방지: 개념+방법 합
   root.querySelector('.stats div:nth-child(3) b').textContent=(count.Concept||0)+(count.Method||0);
@@ -343,10 +343,10 @@ function mountIndex(root){
     var lim=OUT[cur].filter(function(e){return e.p==='lab:hasLimitation';})[0];
     if(lim)html.push('<span class="a">→ Limitation</span><span class="s lim" data-go="'+lim.o+'">'+esc(lab(N[lim.o]))+'</span>');
     if(nexts[cur])html.push('<span class="a">→ Resolution</span>');}
-  lad.innerHTML=html.length?html.join(''):'<span class="note">이 페이지에는 prerequisite chain이 없다.</span>';
+  lad.innerHTML=html.length?html.join(''):'<span class="note">На этой странице нет цепочки пути изучения.</span>';
   lad.addEventListener('click',function(ev){var s=ev.target.closest('[data-go]'); if(s)pick(s.dataset.go,true);});
   var qs=root.querySelector('.qs'); KG.nodes.filter(function(n){return n.type==='Question';}).forEach(function(n){
-    var li=el('li',null,'<b>'+esc(lab(n))+'</b>'+(n.definition?' — '+esc((n.definition.ru||n.definition.ko)):'')+(n.confidence==='low'?' <span class="badge no">Needs verification</span>':'')+(n.anchor?' <a href="'+n.anchor+'" style="color:var(--gfp,#5ee39c)">본문</a>':''));
+    var li=el('li',null,'<b>'+esc(lab(n))+'</b>'+(n.definition?' — '+esc((n.definition.ru||n.definition.ko)):'')+(n.confidence==='low'?' <span class="badge no">Needs verification</span>':'')+(n.anchor?' <a href="'+n.anchor+'" style="color:var(--gfp,#5ee39c)">в тексте</a>':''));
     qs.appendChild(li);});
   render();
 }
@@ -357,21 +357,21 @@ function mountExport(root){
   var verifiedAll=function(r){var v=r.lab&&r.lab.verified; return v&&Object.keys(v).every(function(k){return v[k];});};
   var vb=REF.filter(verifiedAll).length;
   var claims=KG.nodes.filter(function(n){return n.type==='Claim';});
-  var todo=[]; REF.forEach(function(r){var v=r.lab&&r.lab.verified||{}; Object.keys(v).forEach(function(k){if(!v[k])todo.push(r.id+' — '+k+' 미확인 (빈칸으로 둠)');});});
-  todo.push('Claims '+claims.length+'개의 원문 위치(쪽·그림 번호) — provenance.csv의 loc 칸이 비어 있음');
+  var todo=[]; REF.forEach(function(r){var v=r.lab&&r.lab.verified||{}; Object.keys(v).forEach(function(k){if(!v[k])todo.push(r.id+' — '+k+' не проверено (оставлено пустым)');});});
+  todo.push('Claims '+claims.length+': места в источнике (страница, номер рисунка) — столбец loc в provenance.csv пуст');
   todo.push('Page author name, license, and public URL — left blank in page_meta.json');
   var sup={}; KG.edges.forEach(function(e){ if(e.p==='lab:assertedIn'){var k=e.o.replace('lab:work/',''); (sup[k]=sup[k]||[]).push(e.s);} });
   KG.nodes.forEach(function(n){(n.source||[]).forEach(function(s){(sup[s.ref]=sup[s.ref]||[]); if(sup[s.ref].indexOf(n.id)<0)sup[s.ref].push(n.id);});});
   var N={}; KG.nodes.forEach(function(n){N[n.id]=n;});
-  root.innerHTML='<div class="say"><div class="who" style="background:var(--c-asst,#ff86b8)">조수</div><p>출처 없는 주장은 꾸러미에 넣지 않았어요. 사람이 확인할 항목 '+todo.length+'개는 아래에 있어요.</p></div>'+
+  root.innerHTML='<div class="say"><div class="who" style="background:var(--c-asst,#ff86b8)">Ассистент</div><p>I did not include claims without sources in the package. Items for a human to verify: '+todo.length+' are listed below.</p></div>'+
     '<div class="stats"><div><b>'+KG.nodes.length+'</b><span>Nodes</span></div><div><b>'+KG.edges.length+'</b><span>Relations</span></div><div><b>'+REF.length+'</b><span>References</span></div>'+
     '<div><b>'+Math.round(100*vb/Math.max(1,REF.length))+'%</b><span>References with fully verified bibliographic data</span></div>'+
     '<div><b>'+Math.round(100*claims.filter(function(n){return (n.source||[]).length;}).length/Math.max(1,claims.length))+'%</b><span>Claims with sources</span></div></div>'+
-    '<h3>이 페이지 인용하기</h3><div class="tools"><button class="tchip cf" data-f="text" aria-pressed="true" style="background:var(--gfp,#5ee39c);border-color:var(--gfp,#5ee39c)">일반 문장</button><button class="tchip cf" data-f="bib" aria-pressed="false">BibTeX</button><button class="tchip cf" data-f="ris" aria-pressed="false">RIS</button><button class="bt cp" type="button">복사</button></div><pre class="cite pc"></pre>'+
+    '<h3>Цитировать эту страницу</h3><div class="tools"><button class="tchip cf" data-f="text" aria-pressed="true" style="background:var(--gfp,#5ee39c);border-color:var(--gfp,#5ee39c)">Обычный текст</button><button class="tchip cf" data-f="bib" aria-pressed="false">BibTeX</button><button class="tchip cf" data-f="ris" aria-pressed="false">RIS</button><button class="bt cp" type="button">Копировать</button></div><pre class="cite pc"></pre>'+
     '<h3>References — verification badges and the concepts they support</h3><div class="refs list"></div>'+
     '<h3>Choose scope and format</h3><div class="tools sc" role="group" aria-label="Scope"></div><div class="tools"><button class="bt primary zip" type="button">Download package ZIP</button><span class="note zc"></span></div>'+
     '<div class="files"></div><p class="note">If you download individual files from the claude.ai screen, .txt is appended to the end of .bib, .ris, .ttl, and .jsonld names (just remove the trailing .txt to get the original format). Files inside the ZIP keep their original names.</p>'+
-    (META.seeAlso?'<p class="note">여러 페이지의 꾸러미를 합쳐 영역 지도와 맞대어 보려면 → <a style="color:var(--gfp,#5ee39c)" href="'+esc(META.seeAlso)+'"'+(/^https?:/.test(META.seeAlso)?' target="_blank" rel="noopener"':'')+'>Merge area maps (KG_00)</a></p>':'')+
+    (META.seeAlso?'<p class="note">Чтобы объединить пакеты нескольких страниц и сравнить с картой областей → <a style="color:var(--gfp,#5ee39c)" href="'+esc(META.seeAlso)+'"'+(/^https?:/.test(META.seeAlso)?' target="_blank" rel="noopener"':'')+'>Merge area maps (KG_00)</a></p>':'')+
     '<h3>Items for a human to verify</h3><ul class="todo">'+todo.map(function(t){return '<li>'+esc(t)+'</li>';}).join('')+'</ul>'+
     '<p class="note">Package version 1.0 · Created '+esc(META.date)+' · Registry '+esc(META.registry||'KG_00_registry (prototype)')+' · lab: prefix '+NS+' (provisional) · Skeleton topics (lab:topic/*) are the author\'s draft</p>';
   var fmt='text', pc=root.querySelector('.pc');
